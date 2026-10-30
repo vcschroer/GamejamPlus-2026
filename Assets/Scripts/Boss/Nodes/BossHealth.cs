@@ -1,0 +1,238 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+[RequireComponent(typeof(BossCore))]
+public class BossHealth : MonoBehaviour
+{
+    private BossCore core;
+
+    [Header("Efeito Visual de Dano & Partículas")]
+    [SerializeField] private ParticleSystem damageParticleSystemPrefab;
+    [SerializeField] private int damageParticleCount = 1;
+    [SerializeField] private ParticleSystem deathBatParticlesPrefab;
+    [SerializeField] private int deathBatParticleCount = 5;
+    [SerializeField] private float particleSpawnRadius = 1.5f;
+
+    [Header("Piscar Conforme a Vida")]
+    [SerializeField] private Color lowHealthBlinkColor = Color.red;
+    [SerializeField, Min(0.01f)] private float mediumHealthBlinkInterval = 0.65f;
+    [SerializeField, Min(0.01f)] private float lowHealthBlinkInterval = 0.15f;
+
+    [Header("Inclinação Visual e Cordas")]
+    [SerializeField] private float leftLeanAngle = 8f;
+    [SerializeField] private float staggerWobbleMultiplier = 1f;
+    [SerializeField] private float staggerWobbleAngle = 5f;
+    [SerializeField] private float staggerWobbleSpeed = 5f;
+
+    private Coroutine healthBlinkCoroutine;
+    private Color originalSpriteColor = Color.white;
+    private Transform spriteVisualTransform;
+    private Quaternion spriteBaseLocalRotation = Quaternion.identity;
+    private float currentLeanAngle;
+    private int lastHealthForVisuals = -1;
+
+    private void Awake()
+    {
+        core = GetComponent<BossCore>();
+        if (core.SpriteRenderer != null)
+        {
+            originalSpriteColor = core.SpriteRenderer.color;
+            spriteVisualTransform = core.SpriteRenderer.transform;
+            spriteBaseLocalRotation = spriteVisualTransform.localRotation;
+        }
+    }
+
+    private void Start()
+    {
+        UpdateHealthVisuals(forceUpdate: true);
+    }
+
+    public void TakeDamage(int damageAmount)
+    {
+        if (!core.IsStaggered)
+        {
+            Debug.Log("O Boss está protegido! Aguarde o Stagger para causar dano.");
+            return;
+        }
+
+        core.CurrentHealth = Mathf.Clamp(core.CurrentHealth - damageAmount, 0, core.MaxHealth);
+
+        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss dano");
+        if (core.BossEffects != null) core.BossEffects.TriggerDamage();
+
+        SpawnDamageParticleSystemRandomlyOnSprite();
+        UpdateHealthVisuals();
+
+        core.IsStaggered = false;
+        if (core.Animator != null) core.Animator.SetBool("IsStaggered", false);
+
+        transform.rotation = Quaternion.identity;
+        UpdateSpriteRotation();
+
+        if (core.CurrentHealth <= 0) Die();
+    }
+
+    private void SpawnDamageParticleSystemRandomlyOnSprite()
+    {
+        if (damageParticleSystemPrefab != null)
+        {
+            for (int i = 0; i < damageParticleCount; i++)
+            {
+                Vector3 spawnPos = transform.position + (Vector3)(Random.insideUnitCircle * particleSpawnRadius);
+
+                if (core.SpriteRenderer != null)
+                {
+                    Bounds spriteBounds = core.SpriteRenderer.bounds;
+                    float randomX = Random.Range(spriteBounds.min.x, spriteBounds.max.x);
+                    float randomY = Random.Range(spriteBounds.min.y, spriteBounds.max.y);
+                    spawnPos = new Vector3(randomX, randomY, transform.position.z);
+                }
+
+                ParticleSystem ps = Instantiate(damageParticleSystemPrefab, spawnPos, Quaternion.identity);
+                ps.Play();
+                Destroy(ps.gameObject, ps.main.duration + ps.main.startLifetime.constantMax);
+            }
+        }
+    }
+
+    public void UpdateHealthVisuals(bool forceUpdate = false)
+    {
+        int safeMaxHealth = Mathf.Max(1, core.MaxHealth);
+        core.CurrentHealth = Mathf.Clamp(core.CurrentHealth, 0, safeMaxHealth);
+
+        if (core.PuppetStrings != null)
+        {
+            core.PuppetStrings.SetHealth(core.CurrentHealth, safeMaxHealth);
+            currentLeanAngle = core.PuppetStrings.LeftStringLost ? leftLeanAngle * 2f : 0f;
+        }
+        else
+        {
+            currentLeanAngle = 0f;
+        }
+
+        if (!forceUpdate && lastHealthForVisuals == core.CurrentHealth) return;
+        lastHealthForVisuals = core.CurrentHealth;
+
+        if (healthBlinkCoroutine != null)
+        {
+            StopCoroutine(healthBlinkCoroutine);
+            healthBlinkCoroutine = null;
+        }
+
+        if (core.SpriteRenderer != null) core.SpriteRenderer.color = originalSpriteColor;
+
+        if (core.CurrentHealth > 0 && core.CurrentHealth < safeMaxHealth)
+            healthBlinkCoroutine = StartCoroutine(HealthBlinkRoutine());
+    }
+
+    private IEnumerator HealthBlinkRoutine()
+    {
+        float ratio = (float)core.CurrentHealth / Mathf.Max(1, core.MaxHealth);
+        float interval = ratio > (1f / 3f) ? mediumHealthBlinkInterval : lowHealthBlinkInterval;
+        bool useBlinkColor = false;
+
+        while (core.CurrentHealth > 0)
+        {
+            if (core.SpriteRenderer != null)
+            {
+                useBlinkColor = !useBlinkColor;
+                core.SpriteRenderer.color = useBlinkColor ? lowHealthBlinkColor : originalSpriteColor;
+            }
+            yield return new WaitForSeconds(interval);
+        }
+
+        if (core.SpriteRenderer != null) core.SpriteRenderer.color = originalSpriteColor;
+        healthBlinkCoroutine = null;
+    }
+
+    public void UpdateSpriteRotation()
+    {
+        if (spriteVisualTransform == null || spriteVisualTransform == transform) return;
+
+        float staggerWobble = core.IsStaggered
+            ? Mathf.Sin(Time.time * staggerWobbleSpeed) * staggerWobbleAngle * staggerWobbleMultiplier
+            : 0f;
+
+        spriteVisualTransform.localRotation = spriteBaseLocalRotation * Quaternion.Euler(0f, 0f, currentLeanAngle + staggerWobble);
+    }
+
+    private void Die()
+    {
+        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss morte");
+
+        if (deathBatParticlesPrefab != null)
+        {
+            for (int i = 0; i < deathBatParticleCount; i++)
+            {
+                Vector3 spawnPos = transform.position + (Vector3)(Random.insideUnitCircle * particleSpawnRadius);
+                if (core.SpriteRenderer != null)
+                {
+                    Bounds spriteBounds = core.SpriteRenderer.bounds;
+                    spawnPos = new Vector3(Random.Range(spriteBounds.min.x, spriteBounds.max.x), Random.Range(spriteBounds.min.y, spriteBounds.max.y), transform.position.z);
+                }
+
+                ParticleSystem batParticles = Instantiate(deathBatParticlesPrefab, spawnPos, Quaternion.identity);
+                batParticles.Play();
+                Destroy(batParticles.gameObject, batParticles.main.duration + batParticles.main.startLifetime.constantMax);
+            }
+        }
+
+        if (SceneManager.GetActiveScene().name == "Tutorial Game")
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        if (core.Animator != null)
+        {
+            core.Animator.SetBool("IsIntro", false);
+            core.Animator.SetBool("IsIdle", false);
+            core.Animator.SetBool("IsRangedAttacking", false);
+            core.Animator.SetBool("IsDashAttacking", false);
+            core.Animator.SetBool("IsJumpAttacking", false);
+            core.Animator.SetBool("IsStaggered", false);
+            core.Animator.SetBool("IsStaggerCharging", false);
+        }
+
+        if (healthBlinkCoroutine != null)
+        {
+            StopCoroutine(healthBlinkCoroutine);
+            healthBlinkCoroutine = null;
+        }
+
+        core.SetActiveCollider(null);
+        core.SetSpriteMaterial(core.NormalOutlineMaterial);
+
+        if (core.Rb != null) core.Rb.simulated = false;
+
+        StopAllCoroutines();
+        StartCoroutine(VictoryFadeAndLoadSceneRoutine());
+    }
+
+    private IEnumerator VictoryFadeAndLoadSceneRoutine()
+    {
+        if (core.VictoryFadePanel != null)
+        {
+            core.VictoryFadePanel.gameObject.SetActive(true);
+            float elapsed = 0f;
+            Color c = core.VictoryFadePanel.color;
+
+            while (elapsed < core.VictoryFadeDuration)
+            {
+                elapsed += Time.deltaTime;
+                c.a = Mathf.Clamp01(elapsed / core.VictoryFadeDuration);
+                core.VictoryFadePanel.color = c;
+                yield return null;
+            }
+            c.a = 1f;
+            core.VictoryFadePanel.color = c;
+        }
+        else
+        {
+            yield return new WaitForSeconds(1f);
+        }
+
+        SceneManager.LoadScene(core.VictorySceneName);
+    }
+}

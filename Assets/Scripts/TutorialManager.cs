@@ -53,7 +53,7 @@ public class TutorialManager : MonoBehaviour
             bossController.gameObject.SetActive(false);
         }
 
-        PlayerMovement[] initialPlayers = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+        PlayerHealth[] initialPlayers = FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None);
         foreach (var p in initialPlayers)
         {
             p.SetTutorialHealth(9999);
@@ -62,8 +62,8 @@ public class TutorialManager : MonoBehaviour
 
     private void Update()
     {
-        PlayerMovement[] players = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
-        foreach (var p in players)
+        PlayerHealth[] playersHealth = FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None);
+        foreach (var p in playersHealth)
         {
             if (!p.isTutorialMode)
             {
@@ -76,21 +76,22 @@ public class TutorialManager : MonoBehaviour
 
     private void CheckTutorialProgress()
     {
-        PlayerMovement[] players = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+        PlayerMovement[] playersMovement = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+        PlayerCore[] playersCore = FindObjectsByType<PlayerCore>(FindObjectsSortMode.None);
 
         switch (currentStep)
         {
             case TutorialStep.ConnectPlayers:
-                if (players.Length >= 2)
+                if (playersCore.Length >= 2)
                 {
                     AdvanceToStep(TutorialStep.Move);
                 }
                 break;
 
             case TutorialStep.Move:
-                if (players.Length < 2) break;
+                if (playersMovement.Length < 2) break;
                 bool movedCompleted = true;
-                foreach (var p in players)
+                foreach (var p in playersMovement)
                 {
                     if (!p.tutorialMoved)
                     {
@@ -105,9 +106,9 @@ public class TutorialManager : MonoBehaviour
                 break;
 
             case TutorialStep.Jump:
-                if (players.Length < 2) break;
+                if (playersMovement.Length < 2) break;
                 bool jumpedCompleted = true;
-                foreach (var p in players)
+                foreach (var p in playersMovement)
                 {
                     if (!p.tutorialJumped)
                     {
@@ -122,9 +123,9 @@ public class TutorialManager : MonoBehaviour
                 break;
 
             case TutorialStep.Dash:
-                if (players.Length < 2) break;
+                if (playersMovement.Length < 2) break;
                 bool dashedCompleted = true;
-                foreach (var p in players)
+                foreach (var p in playersMovement)
                 {
                     if (!p.tutorialDashed)
                     {
@@ -139,12 +140,12 @@ public class TutorialManager : MonoBehaviour
                 break;
 
             case TutorialStep.BombPass:
-                if (!bombSpawned && bombPrefab != null && players.Length > 0)
+                if (!bombSpawned && bombPrefab != null && playersCore.Length > 0)
                 {
-                    PlayerMovement randomPlayer = players[Random.Range(0, players.Length)];
+                    PlayerCore randomPlayer = playersCore[Random.Range(0, playersCore.Length)];
                     GameObject spawnedBomb = Instantiate(bombPrefab, randomPlayer.transform.position, Quaternion.identity);
 
-                    Bomb bombComponent = spawnedBomb.GetComponent<Bomb>();
+                    BombCore bombComponent = spawnedBomb.GetComponent<BombCore>();
                     if (bombComponent != null)
                     {
                         bombComponent.PickUp(randomPlayer.transform);

@@ -81,18 +81,20 @@ public class PlayerUI : MonoBehaviour
 
     private void CheckPlayersAndTriggerSpawnPopUps()
     {
-        GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
+        PlayerCore[] players = FindObjectsByType<PlayerCore>(FindObjectsSortMode.None);
 
-        if (!p1SpawnPopUpPlayed && players.Length >= 1)
+        foreach (var player in players)
         {
-            p1SpawnPopUpPlayed = true;
-            StartCoroutine(SpawnPopUpSequence(p1LifeIcons, reverseOrder: false));
-        }
-
-        if (!p2SpawnPopUpPlayed && players.Length >= 2)
-        {
-            p2SpawnPopUpPlayed = true;
-            StartCoroutine(SpawnPopUpSequence(p2LifeIcons, reverseOrder: true));
+            if (player.ID == PlayerCore.PlayerID.Player1 && !p1SpawnPopUpPlayed)
+            {
+                p1SpawnPopUpPlayed = true;
+                StartCoroutine(SpawnPopUpSequence(p1LifeIcons, reverseOrder: false));
+            }
+            else if (player.ID == PlayerCore.PlayerID.Player2 && !p2SpawnPopUpPlayed)
+            {
+                p2SpawnPopUpPlayed = true;
+                StartCoroutine(SpawnPopUpSequence(p2LifeIcons, reverseOrder: true));
+            }
         }
     }
 
@@ -156,13 +158,13 @@ public class PlayerUI : MonoBehaviour
         }
     }
 
-    public void UpdateHealth(PlayerMovement.PlayerID playerID, int currentHealth)
+    public void UpdateHealth(PlayerCore.PlayerID playerID, int currentHealth)
     {
-        if (playerID == PlayerMovement.PlayerID.Player1)
+        if (playerID == PlayerCore.PlayerID.Player1)
         {
             UpdatePlayer1Icons(currentHealth);
         }
-        else if (playerID == PlayerMovement.PlayerID.Player2)
+        else if (playerID == PlayerCore.PlayerID.Player2)
         {
             UpdatePlayer2Icons(currentHealth);
         }

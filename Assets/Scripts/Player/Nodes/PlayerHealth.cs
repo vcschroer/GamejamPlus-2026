@@ -1,0 +1,170 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+[RequireComponent(typeof(PlayerCore))]
+public class PlayerHealth : MonoBehaviour
+{
+    private PlayerCore core;
+
+    [SerializeField] private int maxHealth = 3;
+    private int currentHealth;
+    public int CurrentHealth => currentHealth;
+
+    public bool isTutorialMode = false;
+    [SerializeField] private Image[] lifeIcons;
+
+    [Header("Invulnerabilidade & Dano")]
+    [SerializeField] private float invulnerabilityDuration = 1f;
+    [SerializeField] private float bossKnockbackForce = 26f;
+    [SerializeField] private float bossKnockbackDuration = 0.3f;
+    [SerializeField] private float bossKnockbackUpward = 0.75f;
+    [SerializeField] private float playerKnockbackForce = 10f;
+    [SerializeField] private float playerKnockbackDuration = 0.15f;
+
+    [Header("Efeitos visuais de Vida Baixa")]
+    [SerializeField] private Color lowHealthBlinkColor = Color.red;
+    [Min(0.01f)][SerializeField] private float mediumHealthBlinkInterval = 0.65f;
+    [Min(0.01f)][SerializeField] private float lowHealthBlinkInterval = 0.15f;
+    [Min(0f)][SerializeField] private float healthBlinkTransitionSpeed = 12f;
+
+    private float healthBlinkTimer;
+    private bool healthBlinkOn;
+    private bool isInvulnerable = false;
+    private Coroutine invulnerabilityCoroutine;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
+    private void Awake()
+    {
+        core = GetComponent<PlayerCore>();
+        if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+
+        if (isTutorialMode) maxHealth = 9999;
+        currentHealth = maxHealth;
+        UpdateLifeUI();
+    }
+
+    private void Update()
+    {
+        UpdateHealthBlink();
+    }
+
+    public void SetTutorialHealth(int health)
+    {
+        isTutorialMode = true;
+        maxHealth = health;
+        currentHealth = health;
+        UpdateLifeUI();
+        if (PlayerUI.Instance != null)
+            PlayerUI.Instance.UpdateHealth(core.ID, currentHealth); 
+    }
+
+    public void TakeDamage(int damageAmount)
+    {
+        if (isTutorialMode || core.IsDead || isInvulnerable) return;
+        ApplyDamage(damageAmount);
+        if (!core.IsDead) StartInvulnerability(invulnerabilityDuration);
+    }
+
+    public void TakeBossDamage(int damageAmount, Vector2 bossPos, System.Action<Vector2, float, float> onKnockback)
+    {
+        if (isTutorialMode || core.IsDead || isInvulnerable) return;
+        ApplyDamage(damageAmount);
+        if (core.IsDead) return;
+
+        Vector2 direction = (Vector2)transform.position - bossPos;
+        if (direction.sqrMagnitude < 0.001f) direction = Vector2.right;
+        direction.Normalize();
+        direction.y = Mathf.Max(direction.y, bossKnockbackUpward);
+        direction.Normalize();
+
+        onKnockback?.Invoke(direction, bossKnockbackForce, bossKnockbackDuration);
+        StartInvulnerability(invulnerabilityDuration);
+    }
+
+    public void ApplyContactKnockback(Transform otherTransform, System.Action<Vector2, float, float> onKnockback)
+    {
+        Vector2 pushDir = (Vector2)transform.position - (Vector2)otherTransform.position;
+        if (pushDir.sqrMagnitude < 0.001f) pushDir = Vector2.right;
+        pushDir.Normalize();
+        pushDir.y = 0.4f;
+        pushDir.Normalize();
+
+        onKnockback?.Invoke(pushDir, playerKnockbackForce, playerKnockbackDuration);
+    }
+
+    private void ApplyDamage(int damageAmount)
+    {
+        currentHealth = Mathf.Clamp(currentHealth - damageAmount, 0, maxHealth);
+
+        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("Player dano");
+        if (GameEffectsManager.Instance != null) GameEffectsManager.Instance.TriggerPlayerDamageShake();
+        if (PlayerUI.Instance != null) PlayerUI.Instance.UpdateHealth(core.ID, currentHealth); 
+
+        healthBlinkTimer = 0f;
+        healthBlinkOn = false;
+        UpdateLifeUI();
+
+        if (currentHealth <= 0)
+        {
+            GetComponent<PlayerGhostDeath>()?.TriggerDeath();
+        }
+    }
+
+    public void ResetHealth()
+    {
+        currentHealth = maxHealth;
+        healthBlinkTimer = 0f;
+        healthBlinkOn = false;
+        UpdateLifeUI();
+        if (PlayerUI.Instance != null) PlayerUI.Instance.UpdateHealth(core.ID, currentHealth);
+        StartInvulnerability(3.5f);
+    }
+
+    private void StartInvulnerability(float duration)
+    {
+        if (invulnerabilityCoroutine != null) StopCoroutine(invulnerabilityCoroutine);
+        invulnerabilityCoroutine = StartCoroutine(InvulnerabilityRoutine(duration));
+    }
+
+    private IEnumerator InvulnerabilityRoutine(float duration)
+    {
+        isInvulnerable = true;
+        yield return new WaitForSeconds(duration);
+        isInvulnerable = false;
+        invulnerabilityCoroutine = null;
+    }
+
+    private void UpdateHealthBlink()
+    {
+        if (spriteRenderer == null || core.IsDead) return;
+        if (currentHealth >= maxHealth || currentHealth <= 0)
+        {
+            healthBlinkOn = false;
+            healthBlinkTimer = 0f;
+            spriteRenderer.color = core.PlayerColor;
+            return;
+        }
+
+        float interval = currentHealth == 1 ? lowHealthBlinkInterval : mediumHealthBlinkInterval;
+        healthBlinkTimer += Time.deltaTime;
+        if (healthBlinkTimer >= interval)
+        {
+            healthBlinkTimer = 0f;
+            healthBlinkOn = !healthBlinkOn;
+        }
+
+        Color targetColor = healthBlinkOn ? lowHealthBlinkColor : core.PlayerColor;
+        targetColor.a = 1f;
+        spriteRenderer.color = Color.Lerp(spriteRenderer.color, targetColor, Time.deltaTime * healthBlinkTransitionSpeed);
+    }
+
+    private void UpdateLifeUI()
+    {
+        if (lifeIcons == null) return;
+        for (int i = 0; i < lifeIcons.Length; i++)
+        {
+            if (lifeIcons[i] != null) lifeIcons[i].gameObject.SetActive(i < currentHealth);
+        }
+    }
+}
