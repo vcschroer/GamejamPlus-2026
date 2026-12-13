@@ -641,9 +641,9 @@ MonoBehaviour:
   bombGravityScale: 4
   headOffset: {x: 0, y: 1.2, z: 0}
   groundSlowdownFactor: 0.35
-  shuffleCount: 10
-  shuffleInterval: 0.3
-  decelerateShuffle: 1
+  shuffleCount: 0
+  shuffleInterval: 0
+  decelerateShuffle: 0
   respawnDelay: 1
   explosionParticlesPrefab: {fileID: 885554254461608347, guid: e30346ba2fc19664995b2c735ed34d16, type: 3}
   explosionParticleCount: 1
@@ -662,7 +662,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BombEffects
   spriteRenderer: {fileID: 2341536513777803765}
   bombLightObject: {fileID: 7190354483528258326}
-  startColor: {r: 0, g: 1, b: 0, a: 1}
+  startColor: {r: 0.7777885, g: 1, b: 0.759434, a: 1}
   middleColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   endColor: {r: 1, g: 0, b: 0, a: 1}
   bombSortingOrder: 10

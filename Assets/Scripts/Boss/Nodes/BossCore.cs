@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class BossCore : MonoBehaviour
 {
@@ -34,6 +33,7 @@ public class BossCore : MonoBehaviour
     public bool IsIntroFinished { get; set; } = false;
     public bool IsStaggered { get; set; } = false;
     public bool IsActing { get; set; } = false;
+    public bool IsPaperFlipping { get; set; } = false;
 
     [Header("Configurações de Vida")]
     [SerializeField] private int maxHealth = 10;
@@ -52,13 +52,9 @@ public class BossCore : MonoBehaviour
     public Material NormalOutlineMaterial => normalOutlineMaterial;
     public Material ThinOutlineMaterial => thinOutlineMaterial;
 
-    [Header("Tela de Vitória")]
-    [SerializeField] private Image victoryFadePanel;
-    [SerializeField] private float victoryFadeDuration = 1.5f;
-    [SerializeField] private string victorySceneName = "VictoryScene";
-    public Image VictoryFadePanel => victoryFadePanel;
-    public float VictoryFadeDuration => victoryFadeDuration;
-    public string VictorySceneName => victorySceneName;
+    [Header("Destino Após Derrotar Este Boss")]
+    [SerializeField] private string nextSceneAfterBoss = "Cutscene";
+    public string NextSceneAfterBoss => nextSceneAfterBoss;
 
     private void Awake()
     {

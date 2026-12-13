@@ -74,6 +74,8 @@ public class BossCombat : MonoBehaviour
     [Header("Ataque de Stagger 1: Queen Bee Dash")]
     [SerializeField] public float minQueenBeeDashSpeed = 14f;
     [SerializeField] public float maxQueenBeeDashSpeed = 24f;
+    [SerializeField] public float dashPaperFlipDuration = 0.16f;
+    [SerializeField] public bool spriteFacesLeftByDefault = false;
     [SerializeField] public TrailRenderer dashTrailRenderer;
     [SerializeField] public float dashWaveAmplitude = 0.6f;
     [SerializeField] public ParticleSystem dashImpactParticlesPrefab;
@@ -94,6 +96,7 @@ public class BossCombat : MonoBehaviour
     [SerializeField] public int jumpImpactParticleCount = 3;
     [SerializeField] public float jumpParticleVerticalOffset = 0.5f;
     [SerializeField] public float jumpParticleLineSpacing = 0.6f;
+
     [Header("Referência do Chão")]
     [SerializeField] public Transform groundPoint;
     [SerializeField] public LayerMask groundLayers = ~0;
@@ -465,6 +468,14 @@ public class BossCombat : MonoBehaviour
         }
     }
 
+    private float GetTargetYAngleForDirection(bool faceRight)
+    {
+        if (spriteFacesLeftByDefault)
+            return faceRight ? 180f : 0f;
+        else
+            return faceRight ? 0f : 180f;
+    }
+
     private IEnumerator QueenBeeDashAttack()
     {
         if (movement.FlightAreaCollider == null) yield break;
@@ -475,6 +486,8 @@ public class BossCombat : MonoBehaviour
         bool startFromLeft = true;
         float healthRatio = (float)core.CurrentHealth / Mathf.Max(1, core.MaxHealth);
         float baseDashSpeed = Mathf.Lerp(minQueenBeeDashSpeed, maxQueenBeeDashSpeed, 1f - healthRatio);
+
+        core.IsPaperFlipping = true;
 
         if (dashTrailRenderer != null) dashTrailRenderer.enabled = true;
         core.SetSpriteMaterial(core.ThinOutlineMaterial);
@@ -487,10 +500,14 @@ public class BossCombat : MonoBehaviour
             core.Animator.SetTrigger("TriggerDash");
         }
 
+        SetBossInstantFacing(true);
+
         for (int i = 0; i < yHeights.Length; i++)
         {
             if (core.IsStaggered || core.CurrentHealth <= 0)
             {
+                ResetBossPaperFlip(startFromLeft);
+                if (dashTrailRenderer != null) dashTrailRenderer.enabled = false;
                 core.SetSpriteMaterial(core.NormalOutlineMaterial);
                 yield break;
             }
@@ -500,15 +517,24 @@ public class BossCombat : MonoBehaviour
             float targetX = startFromLeft ? bounds.max.x + padding : bounds.min.x - padding;
 
             yield return MoveBossToPosition(new Vector2(startX, currentY), 0.25f);
-            if (core.SpriteRenderer != null) core.SpriteRenderer.flipX = !startFromLeft;
 
             float currentDashSpeed = Mathf.Lerp(baseDashSpeed, maxQueenBeeDashSpeed, (float)i / (yHeights.Length - 1));
             yield return MoveDynamicDash(new Vector2(targetX, currentY), currentDashSpeed, i);
 
+            if (i < yHeights.Length - 1)
+            {
+                bool nextFaceRight = !startFromLeft;
+                yield return StartCoroutine(PaperFlipBossRoutine(nextFaceRight));
+            }
+
             startFromLeft = !startFromLeft;
         }
 
+        bool lastDashFacedRight = !startFromLeft;
+        ResetBossPaperFlip(lastDashFacedRight);
+
         if (dashTrailRenderer != null) dashTrailRenderer.enabled = false;
+
         core.SetSpriteMaterial(core.NormalOutlineMaterial);
 
         if (core.BossEffects != null) core.BossEffects.TriggerImpact();
@@ -544,6 +570,55 @@ public class BossCombat : MonoBehaviour
         transform.position = targetKnockbackPos;
 
         TriggerStagger();
+    }
+
+    private void SetBossInstantFacing(bool faceRight)
+    {
+        if (core.SpriteRenderer == null) return;
+        core.SpriteRenderer.flipX = false;
+        float targetY = GetTargetYAngleForDirection(faceRight);
+        core.SpriteRenderer.transform.localRotation = Quaternion.Euler(0f, targetY, 0f);
+    }
+
+    private IEnumerator PaperFlipBossRoutine(bool faceRight)
+    {
+        if (core.SpriteRenderer == null) yield break;
+
+        Transform spriteTrans = core.SpriteRenderer.transform;
+        core.SpriteRenderer.flipX = false;
+
+        float currentY = spriteTrans.localEulerAngles.y;
+        float targetY = GetTargetYAngleForDirection(faceRight);
+
+        float elapsed = 0f;
+        float duration = Mathf.Max(0.01f, dashPaperFlipDuration);
+
+        while (elapsed < duration)
+        {
+            if (core.IsStaggered || core.CurrentHealth <= 0)
+            {
+                ResetBossPaperFlip(faceRight);
+                yield break;
+            }
+
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float smoothT = Mathf.SmoothStep(0f, 1f, t);
+            float angleY = Mathf.Lerp(currentY, targetY, smoothT);
+            spriteTrans.localRotation = Quaternion.Euler(0f, angleY, 0f);
+            yield return null;
+        }
+
+        spriteTrans.localRotation = Quaternion.Euler(0f, targetY, 0f);
+    }
+
+    private void ResetBossPaperFlip(bool wasFacingRight)
+    {
+        core.IsPaperFlipping = false;
+        if (core.SpriteRenderer == null) return;
+
+        core.SpriteRenderer.transform.localRotation = Quaternion.identity;
+        core.SpriteRenderer.flipX = spriteFacesLeftByDefault ? wasFacingRight : !wasFacingRight;
     }
 
     private IEnumerator MoveDynamicDash(Vector2 targetPosition, float speed, int dashIndex)
@@ -634,9 +709,9 @@ public class BossCombat : MonoBehaviour
             if (isFinalDive)
             {
                 if (core.Animator != null) core.Animator.SetBool("IsJumpAttacking", false);
-                core.SetSpriteMaterial(core.NormalOutlineMaterial);
 
                 yield return new WaitForSeconds(groundImpactShakeDuration);
+
                 TriggerStagger();
                 yield break;
             }
@@ -708,6 +783,7 @@ public class BossCombat : MonoBehaviour
     private IEnumerator StaggerRoutine()
     {
         core.IsStaggered = true;
+        core.SetSpriteMaterial(core.NormalOutlineMaterial);
 
         if (core.Animator != null)
         {
@@ -720,7 +796,11 @@ public class BossCombat : MonoBehaviour
 
         core.IsStaggered = false;
 
-        if (core.Animator != null) core.Animator.SetBool("IsStaggered", false);
+        if (core.Animator != null)
+        {
+            core.Animator.SetBool("IsStaggered", false);
+            core.Animator.SetBool("IsIdle", true);
+        }
 
         transform.rotation = Quaternion.identity;
         GetComponent<BossHealth>()?.UpdateSpriteRotation();

@@ -8,8 +8,10 @@ public class PlayerHealth : MonoBehaviour
     private PlayerCore core;
 
     [SerializeField] private int maxHealth = 3;
+    private int baseMaxHealth;
     private int currentHealth;
     public int CurrentHealth => currentHealth;
+    public int MaxHealth => maxHealth;
 
     public bool isTutorialMode = false;
     [SerializeField] private Image[] lifeIcons;
@@ -31,6 +33,7 @@ public class PlayerHealth : MonoBehaviour
     private float healthBlinkTimer;
     private bool healthBlinkOn;
     private bool isInvulnerable = false;
+    private bool isDashInvulnerable = false;
     private Coroutine invulnerabilityCoroutine;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
@@ -39,14 +42,42 @@ public class PlayerHealth : MonoBehaviour
         core = GetComponent<PlayerCore>();
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
+        baseMaxHealth = maxHealth;
         if (isTutorialMode) maxHealth = 9999;
         currentHealth = maxHealth;
         UpdateLifeUI();
     }
 
+    private void Start()
+    {
+        if (GameManager.Instance != null && !isTutorialMode)
+        {
+            GameManager.Instance.ApplyPowerUpsToPlayer(gameObject);
+        }
+    }
+
     private void Update()
     {
         UpdateHealthBlink();
+    }
+
+    public void ApplyExtraHealthBonus(int bonusHealth)
+    {
+        if (isTutorialMode) return;
+
+        maxHealth = baseMaxHealth + Mathf.Max(0, bonusHealth);
+        currentHealth = maxHealth;
+        UpdateLifeUI();
+
+        if (PlayerUI.Instance != null)
+        {
+            PlayerUI.Instance.UpdateHealth(core.ID, currentHealth);
+        }
+    }
+
+    public void SetDashInvulnerable(bool active)
+    {
+        isDashInvulnerable = active;
     }
 
     public void SetTutorialHealth(int health)
@@ -56,19 +87,19 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = health;
         UpdateLifeUI();
         if (PlayerUI.Instance != null)
-            PlayerUI.Instance.UpdateHealth(core.ID, currentHealth); 
+            PlayerUI.Instance.UpdateHealth(core.ID, currentHealth);
     }
 
     public void TakeDamage(int damageAmount)
     {
-        if (isTutorialMode || core.IsDead || isInvulnerable) return;
+        if (isTutorialMode || core.IsDead || isInvulnerable || isDashInvulnerable) return;
         ApplyDamage(damageAmount);
         if (!core.IsDead) StartInvulnerability(invulnerabilityDuration);
     }
 
     public void TakeBossDamage(int damageAmount, Vector2 bossPos, System.Action<Vector2, float, float> onKnockback)
     {
-        if (isTutorialMode || core.IsDead || isInvulnerable) return;
+        if (isTutorialMode || core.IsDead || isInvulnerable || isDashInvulnerable) return;
         ApplyDamage(damageAmount);
         if (core.IsDead) return;
 
@@ -99,7 +130,7 @@ public class PlayerHealth : MonoBehaviour
 
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("Player dano");
         if (GameEffectsManager.Instance != null) GameEffectsManager.Instance.TriggerPlayerDamageShake();
-        if (PlayerUI.Instance != null) PlayerUI.Instance.UpdateHealth(core.ID, currentHealth); 
+        if (PlayerUI.Instance != null) PlayerUI.Instance.UpdateHealth(core.ID, currentHealth);
 
         healthBlinkTimer = 0f;
         healthBlinkOn = false;

@@ -451,19 +451,26 @@ public class BombCore : MonoBehaviour
             return;
         }
 
-        PlayerMovement[] players = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
-        HashSet<PlayerMovement> damagedPlayers = new HashSet<PlayerMovement>();
 
-        foreach (PlayerMovement player in players)
+        if (isHeld && currentHolder != null)
         {
-            if (player == null || player.IsDead) continue;
-            if (damagedPlayers.Add(player)) player.TakeDamage(1);
+            PlayerMovement holderPlayer = currentHolder.GetComponent<PlayerMovement>();
+            if (holderPlayer != null && !holderPlayer.IsDead)
+            {
+                holderPlayer.TakeDamage(1);
+            }
+            holderPlayer?.DropBomb();
         }
-
-        if (currentHolder != null)
+        else
         {
-            PlayerMovement holder = currentHolder.GetComponent<PlayerMovement>();
-            if (holder != null) holder.DropBomb();
+            PlayerMovement[] players = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+            HashSet<PlayerMovement> damagedPlayers = new HashSet<PlayerMovement>();
+
+            foreach (PlayerMovement player in players)
+            {
+                if (player == null || player.IsDead) continue;
+                if (damagedPlayers.Add(player)) player.TakeDamage(1);
+            }
         }
 
         StartCoroutine(RespawnRoutine());

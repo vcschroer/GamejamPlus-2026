@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -43,32 +42,100 @@ public class CoopLobbyManager : MonoBehaviour
     private void OnPlayerJoined(PlayerInput playerInput)
     {
         joinedPlayers.Add(playerInput);
-        int playerIndex = joinedPlayers.Count;
+        bool isTutorialScene = SceneManager.GetActiveScene().name == tutorialSceneName;
 
-        Debug.Log($"Player {playerIndex} entrou usando o dispositivo: {playerInput.devices[0].displayName}");
+        int resolvedPlayerNumber = ResolvePlayerNumber(playerInput, isTutorialScene);
 
-        if (playerIndex == 1 && player1Spawn != null)
+        PlayerCore playerCore = playerInput.GetComponent<PlayerCore>();
+        if (playerCore != null)
         {
-            playerInput.transform.position = player1Spawn.position;
-        }
-        else if (playerIndex == 2 && player2Spawn != null)
-        {
-            playerInput.transform.position = player2Spawn.position;
+            PlayerCore.PlayerID targetID = resolvedPlayerNumber == 2
+                ? PlayerCore.PlayerID.Player2
+                : PlayerCore.PlayerID.Player1;
+
+            playerCore.SetPlayerID(targetID);
         }
 
-        if (SceneManager.GetActiveScene().name == tutorialSceneName)
+        Transform targetSpawn = resolvedPlayerNumber == 2 ? player2Spawn : player1Spawn;
+        if (targetSpawn != null)
+        {
+            playerInput.transform.position = targetSpawn.position;
+            Rigidbody2D rb = playerInput.GetComponent<Rigidbody2D>();
+            if (rb != null)
+            {
+                rb.position = targetSpawn.position;
+                rb.linearVelocity = Vector2.zero;
+            }
+            Physics2D.SyncTransforms();
+        }
+
+        InputDevice primaryDevice = GetPrimaryDevice(playerInput);
+
+        if (isTutorialScene)
         {
             PlayerMovement playerMovement = playerInput.GetComponent<PlayerMovement>();
             if (playerMovement != null)
             {
                 playerMovement.isTutorialMode = true;
             }
+
+            if (GameManager.Instance != null && primaryDevice != null)
+            {
+                GameManager.Instance.RegisterPlayerDevice(resolvedPlayerNumber, primaryDevice);
+            }
+        }
+        else if (GameManager.Instance != null)
+        {
+            if (primaryDevice != null && GameManager.Instance.GetDeviceForPlayer(resolvedPlayerNumber) == null)
+            {
+                GameManager.Instance.RegisterPlayerDevice(resolvedPlayerNumber, primaryDevice);
+            }
+
+            GameManager.Instance.ApplyPowerUpsToPlayer(playerInput.gameObject);
         }
 
         if (joinedPlayers.Count >= 2)
         {
             inputManager.DisableJoining();
         }
+    }
+
+    private int ResolvePlayerNumber(PlayerInput playerInput, bool isTutorialScene)
+    {
+        if (joinedPlayers.Count > 1)
+        {
+            PlayerCore firstCore = joinedPlayers[0].GetComponent<PlayerCore>();
+            if (firstCore != null)
+            {
+                return firstCore.ID == PlayerCore.PlayerID.Player1 ? 2 : 1;
+            }
+        }
+
+        if (!isTutorialScene && GameManager.Instance != null)
+        {
+            int matchedFromSave = GameManager.Instance.MatchPlayerNumberForDevices(playerInput.devices);
+            if (matchedFromSave == 1 || matchedFromSave == 2)
+            {
+                return matchedFromSave;
+            }
+        }
+
+        return joinedPlayers.Count;
+    }
+
+    private InputDevice GetPrimaryDevice(PlayerInput playerInput)
+    {
+        if (playerInput == null || playerInput.devices.Count == 0) return null;
+
+        for (int i = 0; i < playerInput.devices.Count; i++)
+        {
+            if (playerInput.devices[i] is Keyboard || playerInput.devices[i] is Gamepad)
+            {
+                return playerInput.devices[i];
+            }
+        }
+
+        return playerInput.devices[0];
     }
 
     private void OnPlayerLeft(PlayerInput playerInput)

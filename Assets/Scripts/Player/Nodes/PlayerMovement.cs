@@ -14,9 +14,6 @@ public class PlayerMovement : MonoBehaviour
     private PlayerHealth health;
     private PlayerGhostDeath ghostDeath;
 
-    // =========================================================================
-    // MÉTODOS DE PONTE (FACADE) PARA COMPATIBILIDADE COM BOMB, BOSS E TRACKERS
-    // =========================================================================
     public enum PlayerID { Player1, Player2 }
 
     public PlayerID ID => core != null && core.ID == PlayerCore.PlayerID.Player2 ? PlayerID.Player2 : PlayerID.Player1;
@@ -32,10 +29,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void Revive() => ghostDeath?.Revive();
     public void DropBomb() => carrier?.DropBomb();
-
     public void HoldBomb(BombCore bomb) => carrier?.HoldBomb(bomb);
-
-
 
     public bool isTutorialMode = false;
     public bool tutorialMoved = false;
@@ -43,40 +37,54 @@ public class PlayerMovement : MonoBehaviour
     public bool tutorialDashed = false;
 
     [Header("Movimentação")]
-    [SerializeField] private float moveSpeed = 12f;
-    [SerializeField] private float acceleration = 60f;
-    [SerializeField] private float deceleration = 60f;
+    [SerializeField] public float moveSpeed = 12f;
+    [SerializeField] public float acceleration = 60f;
+    [SerializeField] public float deceleration = 60f;
     private float horizontalInput;
 
+    [Header("Flip")]
+    [SerializeField] private Transform visualTransform;
+    [SerializeField] private float paperFlipDuration = 0.14f;
+    private Coroutine flipCoroutine;
+
     [Header("Pulos")]
-    [SerializeField] private float jumpForce = 14f;
-    [SerializeField] private float baseGravity = 4f;
-    [SerializeField] private float fallMultiplier = 2.5f;
-    [SerializeField] private float lowJumpMultiplier = 2f;
+    [SerializeField] public float jumpForce = 14f;
+    [SerializeField] public float baseGravity = 4f;
+    [SerializeField] public float fallMultiplier = 2.5f;
+    [SerializeField] public float lowJumpMultiplier = 2f;
     private int extraJumps;
-    [SerializeField] private int maxExtraJumps = 1;
+    [SerializeField] public int maxExtraJumps = 1;
+    private int baseMaxExtraJumps;
 
     [Header("Wall Slide & Jump")]
-    [SerializeField] private Transform wallCheck;
-    [SerializeField] private float wallCheckDistance = 0.4f;
-    [SerializeField] private LayerMask wallLayer;
-    [SerializeField] private float wallSlidingSpeed = 3f;
-    [SerializeField] private Vector2 wallJumpForce = new Vector2(14f, 16f);
+    [SerializeField] public Transform wallCheck;
+    [SerializeField] public float wallCheckDistance = 0.4f;
+    [SerializeField] public LayerMask wallLayer;
+    [SerializeField] public float wallSlidingSpeed = 3f;
+    [SerializeField] public Vector2 wallJumpForce = new Vector2(14f, 16f);
     private bool isTouchingWall;
     private bool isWallSliding;
     private Vector3 wallCheckInitialLocalPosition;
 
     [Header("Dash")]
-    [SerializeField] private float dashPower = 24f;
-    [SerializeField] private float dashTime = 0.15f;
-    [SerializeField] private float dashCooldown = 0.4f;
+    [SerializeField] public float dashPower = 24f;
+    [SerializeField] public float dashTime = 0.15f;
+    [SerializeField] public float dashCooldown = 0.4f;
     private bool canDash = true;
     private bool isDashing;
 
+    [Header("Power-Up: Dash Invulnerável")]
+    [SerializeField] private bool hasInvulnerableDash = false;
+    [SerializeField] private float invulnerableDashCooldown = 2.5f;
+    private float nextInvulnerableDashTime = 0f;
+
+    public bool IsInvulnerableDashReady => hasInvulnerableDash && Time.time >= nextInvulnerableDashTime;
+    public float InvulnerableDashCooldownRemaining => Mathf.Max(0f, nextInvulnerableDashTime - Time.time);
+
     [Header("Chão")]
-    [SerializeField] private Transform groundCheck;
-    [SerializeField] private float groundCheckRadius = 0.2f;
-    [SerializeField] private LayerMask groundLayer;
+    [SerializeField] public Transform groundCheck;
+    [SerializeField] public float groundCheckRadius = 0.2f;
+    [SerializeField] public LayerMask groundLayer;
     private bool isGrounded;
 
     [Header("Knockback")]
@@ -84,8 +92,10 @@ public class PlayerMovement : MonoBehaviour
     private Coroutine knockbackCoroutine;
 
     [Header("Animação e Efeitos")]
-    [SerializeField] private Animator animator;
-    [SerializeField] private PlayerEffects playerEffects;
+    [SerializeField] public Animator animator;
+    [SerializeField] public PlayerEffects playerEffects;
+
+    private bool isSubscribed = false;
 
     private void Awake()
     {
@@ -94,30 +104,86 @@ public class PlayerMovement : MonoBehaviour
         health = GetComponent<PlayerHealth>();
         ghostDeath = GetComponent<PlayerGhostDeath>();
 
+        baseMaxExtraJumps = maxExtraJumps;
+
         if (animator == null) animator = GetComponentInChildren<Animator>();
-        if (playerEffects == null) playerEffects = GetComponent<PlayerEffects>();
+        if (playerEffects == null) playerEffects = GetComponentInChildren<PlayerEffects>();
 
-        core.Rb.gravityScale = baseGravity;
-        if (wallCheck != null) wallCheckInitialLocalPosition = wallCheck.localPosition;
+        if (visualTransform == null)
+        {
+            SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
+            if (sr != null && sr.transform != transform)
+            {
+                visualTransform = sr.transform;
+            }
+        }
+    }
 
-        carrier.Init(StartKnockback);
+    private void Start()
+    {
+        if (core != null && core.Rb != null)
+        {
+            core.Rb.gravityScale = baseGravity;
+        }
+
+        if (wallCheck != null)
+        {
+            wallCheckInitialLocalPosition = wallCheck.localPosition;
+        }
+
+        if (carrier != null)
+        {
+            carrier.Init(StartKnockback);
+        }
+
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ApplyPowerUpsToPlayer(gameObject);
+        }
+    }
+
+    public void ApplyPowerUpModifiers(int bonusExtraJumps, bool enableInvulnerableDash, float invulnCooldown)
+    {
+        maxExtraJumps = baseMaxExtraJumps + Mathf.Max(0, bonusExtraJumps);
+        extraJumps = maxExtraJumps;
+
+        hasInvulnerableDash = enableInvulnerableDash;
+        invulnerableDashCooldown = invulnCooldown;
     }
 
     private void OnEnable()
     {
-        if (core.JumpAction != null) core.JumpAction.performed += OnJumpPerformed;
-        if (core.DashAction != null) core.DashAction.performed += OnDashPerformed;
+        isSubscribed = false;
     }
 
     private void OnDisable()
     {
-        if (core.JumpAction != null) core.JumpAction.performed -= OnJumpPerformed;
-        if (core.DashAction != null) core.DashAction.performed -= OnDashPerformed;
+        UnsubscribeInputs();
+    }
+
+    private void UnsubscribeInputs()
+    {
+        if (isSubscribed && core != null)
+        {
+            if (core.JumpAction != null) core.JumpAction.performed -= OnJumpPerformed;
+            if (core.DashAction != null) core.DashAction.performed -= OnDashPerformed;
+            isSubscribed = false;
+        }
     }
 
     private void Update()
     {
-        if (core.IsDead || isDashing) return;
+        if (!isSubscribed && core != null)
+        {
+            if (core.JumpAction != null && core.DashAction != null)
+            {
+                core.JumpAction.performed += OnJumpPerformed;
+                core.DashAction.performed += OnDashPerformed;
+                isSubscribed = true;
+            }
+        }
+
+        if (core == null || core.IsDead || isDashing) return;
 
         Vector2 moveInput = core.MoveAction != null ? core.MoveAction.ReadValue<Vector2>() : Vector2.zero;
         if (moveInput.sqrMagnitude > 0.01f) tutorialMoved = true;
@@ -126,8 +192,8 @@ public class PlayerMovement : MonoBehaviour
 
         if (!isKnockbacked)
         {
-            if (horizontalInput > 0 && !core.FacingRight) core.SetFacing(true, wallCheck, wallCheckInitialLocalPosition);
-            else if (horizontalInput < 0 && core.FacingRight) core.SetFacing(false, wallCheck, wallCheckInitialLocalPosition);
+            if (horizontalInput > 0 && !core.FacingRight) FlipPlayer(true);
+            else if (horizontalInput < 0 && core.FacingRight) FlipPlayer(false);
         }
 
         CheckSurroundings();
@@ -136,7 +202,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (core.IsDead || isDashing) return;
+        if (core == null || core.IsDead || isDashing) return;
 
         if (isKnockbacked)
         {
@@ -162,6 +228,46 @@ public class PlayerMovement : MonoBehaviour
         {
             animator.SetFloat("Speed", Mathf.Abs(core.Rb.linearVelocity.x));
         }
+    }
+
+    private void FlipPlayer(bool faceRight)
+    {
+        core.SetFacing(faceRight, wallCheck, wallCheckInitialLocalPosition);
+
+        if (visualTransform != null)
+        {
+            if (flipCoroutine != null) StopCoroutine(flipCoroutine);
+            flipCoroutine = StartCoroutine(PaperFlipRoutine(faceRight));
+        }
+    }
+
+    private IEnumerator PaperFlipRoutine(bool faceRight)
+    {
+        float targetYAngle = faceRight ? 0f : 180f;
+
+        Vector3 currentScale = visualTransform.localScale;
+        visualTransform.localScale = new Vector3(Mathf.Abs(currentScale.x), currentScale.y, currentScale.z);
+
+        SpriteRenderer sr = visualTransform.GetComponent<SpriteRenderer>();
+        if (sr != null) sr.flipX = false;
+
+        Quaternion startRot = visualTransform.localRotation;
+        Quaternion endRot = Quaternion.Euler(0f, targetYAngle, 0f);
+
+        float elapsed = 0f;
+        while (elapsed < paperFlipDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / paperFlipDuration);
+
+            float smoothT = Mathf.SmoothStep(0f, 1f, t);
+            visualTransform.localRotation = Quaternion.Slerp(startRot, endRot, smoothT);
+
+            yield return null;
+        }
+
+        visualTransform.localRotation = endRot;
+        flipCoroutine = null;
     }
 
     private void ApplyCustomGravity()
@@ -200,7 +306,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnJumpPerformed(InputAction.CallbackContext context)
     {
-        if (core.IsDead || isDashing || isKnockbacked) return;
+        if (core == null || core.IsDead || isDashing || isKnockbacked) return;
         Jump();
     }
 
@@ -221,7 +327,7 @@ public class PlayerMovement : MonoBehaviour
             core.Rb.linearVelocity = new Vector2(wallJumpForce.x * wallDir, wallJumpForce.y);
             isWallSliding = false;
             if (animator != null) animator.SetBool("IsWallSliding", false);
-            core.SetFacing(!core.FacingRight, wallCheck, wallCheckInitialLocalPosition);
+            FlipPlayer(!core.FacingRight);
 
             if (playerEffects != null) playerEffects.TriggerJump();
             PlayDust();
@@ -248,7 +354,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnDashPerformed(InputAction.CallbackContext context)
     {
-        if (core.IsDead || isDashing || isKnockbacked) return;
+        if (core == null || core.IsDead || isDashing || isKnockbacked || !canDash) return;
         StartCoroutine(PerformDash());
     }
 
@@ -260,6 +366,14 @@ public class PlayerMovement : MonoBehaviour
         isWallSliding = false;
         if (animator != null) animator.SetBool("IsWallSliding", false);
 
+        bool activatedInvulnerability = false;
+        if (hasInvulnerableDash && Time.time >= nextInvulnerableDashTime)
+        {
+            activatedInvulnerability = true;
+            nextInvulnerableDashTime = Time.time + invulnerableDashCooldown;
+            if (health != null) health.SetDashInvulnerable(true);
+        }
+
         float originalGrav = core.Rb.gravityScale;
         core.Rb.gravityScale = 0f;
         PlayDust();
@@ -267,12 +381,17 @@ public class PlayerMovement : MonoBehaviour
         Vector2 moveInput = core.MoveAction != null ? core.MoveAction.ReadValue<Vector2>() : Vector2.zero;
         Vector2 dashDir = moveInput.sqrMagnitude > 0.01f ? moveInput.normalized : new Vector2(core.FacingRight ? 1f : -1f, 0f);
 
-        if (dashDir.x > 0f && !core.FacingRight) core.SetFacing(true, wallCheck, wallCheckInitialLocalPosition);
-        else if (dashDir.x < 0f && core.FacingRight) core.SetFacing(false, wallCheck, wallCheckInitialLocalPosition);
+        if (dashDir.x > 0f && !core.FacingRight) FlipPlayer(true);
+        else if (dashDir.x < 0f && core.FacingRight) FlipPlayer(false);
 
         core.Rb.linearVelocity = dashDir * dashPower;
 
         yield return new WaitForSeconds(dashTime);
+
+        if (activatedInvulnerability && health != null)
+        {
+            health.SetDashInvulnerable(false);
+        }
 
         core.Rb.gravityScale = originalGrav;
         isDashing = false;
@@ -282,7 +401,7 @@ public class PlayerMovement : MonoBehaviour
 
     public void StartKnockback(Vector2 dir, float force, float duration)
     {
-        if (core.IsDead) return;
+        if (core == null || core.IsDead) return;
         if (knockbackCoroutine != null) StopCoroutine(knockbackCoroutine);
         knockbackCoroutine = StartCoroutine(KnockbackRoutine(dir, force, duration));
     }
@@ -306,7 +425,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (core.IsDead) return;
+        if (core == null || core.IsDead) return;
 
         PlayerMovement otherPlayer = collision.collider.GetComponent<PlayerMovement>() ?? collision.collider.GetComponentInParent<PlayerMovement>();
         if (otherPlayer != null && otherPlayer != this)

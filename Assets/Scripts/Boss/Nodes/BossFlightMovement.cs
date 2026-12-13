@@ -49,6 +49,7 @@ public class BossFlightMovement : MonoBehaviour, IBossMovement
 
     private void OnEnable()
     {
+        core.IsIntroFinished = false;
         transform.position = startIntroPosition;
         if (introRoutineInstance != null) StopCoroutine(introRoutineInstance);
         introRoutineInstance = StartCoroutine(BossIntroRoutine());
@@ -58,10 +59,8 @@ public class BossFlightMovement : MonoBehaviour, IBossMovement
     {
         if (core.Animator != null) core.Animator.SetBool("IsIntro", true);
 
-        float safetyTimer = 0f;
-        while (FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None).Length < 2 && safetyTimer < 3f)
+        while (FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None).Length < 2)
         {
-            safetyTimer += Time.deltaTime;
             yield return null;
         }
 

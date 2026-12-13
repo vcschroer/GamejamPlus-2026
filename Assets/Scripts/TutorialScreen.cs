@@ -12,7 +12,7 @@ public class TutorialScreen : MonoBehaviour
     [SerializeField] private float cooldownTime = 1.0f;
 
     [Header("Cena de Destino")]
-    [SerializeField] private string nextSceneName;
+    [SerializeField] private string nextSceneName = "Map";
 
     private int currentIndex = -1;
     private bool canProceed = true;
@@ -112,6 +112,10 @@ public class TutorialScreen : MonoBehaviour
     {
         isTransitioning = true;
 
+        string targetMap = string.IsNullOrEmpty(nextSceneName)
+            ? (GameManager.Instance != null ? GameManager.Instance.DefaultMapSceneName : "Map")
+            : nextSceneName;
+
         SceneTransition transition = SceneTransition.Instance;
         if (transition == null)
         {
@@ -120,13 +124,20 @@ public class TutorialScreen : MonoBehaviour
 
         if (transition != null)
         {
-            yield return StartCoroutine(transition.PlayOutroAndDoAction(() => {
-                SceneManager.LoadScene(nextSceneName);
+            yield return StartCoroutine(transition.PlayOutroAndDoAction(() =>
+            {
+                if (GameManager.Instance != null)
+                    GameManager.Instance.CompleteTutorialAndGoToMap(targetMap);
+                else
+                    SceneManager.LoadScene(targetMap);
             }));
         }
         else
         {
-            SceneManager.LoadScene(nextSceneName);
+            if (GameManager.Instance != null)
+                GameManager.Instance.CompleteTutorialAndGoToMap(targetMap);
+            else
+                SceneManager.LoadScene(targetMap);
         }
     }
 }

@@ -207,32 +207,16 @@ public class BossHealth : MonoBehaviour
         if (core.Rb != null) core.Rb.simulated = false;
 
         StopAllCoroutines();
-        StartCoroutine(VictoryFadeAndLoadSceneRoutine());
-    }
 
-    private IEnumerator VictoryFadeAndLoadSceneRoutine()
-    {
-        if (core.VictoryFadePanel != null)
+        string nextScene = string.IsNullOrEmpty(core.NextSceneAfterBoss) ? "Map" : core.NextSceneAfterBoss;
+
+        if (GameManager.Instance != null)
         {
-            core.VictoryFadePanel.gameObject.SetActive(true);
-            float elapsed = 0f;
-            Color c = core.VictoryFadePanel.color;
-
-            while (elapsed < core.VictoryFadeDuration)
-            {
-                elapsed += Time.deltaTime;
-                c.a = Mathf.Clamp01(elapsed / core.VictoryFadeDuration);
-                core.VictoryFadePanel.color = c;
-                yield return null;
-            }
-            c.a = 1f;
-            core.VictoryFadePanel.color = c;
+            GameManager.Instance.OnBossDefeated(nextScene);
         }
         else
         {
-            yield return new WaitForSeconds(1f);
+            SceneManager.LoadScene(nextScene);
         }
-
-        SceneManager.LoadScene(core.VictorySceneName);
     }
 }

@@ -15,8 +15,6 @@ public class TutorialManager : MonoBehaviour
 
     [SerializeField] private List<TutorialStage> tutorialStages = new List<TutorialStage>();
     [SerializeField] private float fadeDuration = 0.5f;
-
-    [SerializeField] private string nextSceneName = "GameScene";
     [SerializeField] private float loadNextSceneDelay = 2f;
 
     [SerializeField] private GameObject bombPrefab;
@@ -195,6 +193,20 @@ public class TutorialManager : MonoBehaviour
         StartCoroutine(TransitionStepRoutine(previousIndex, currentIndex));
     }
 
+    private string GetDestinationSceneFromBoss()
+    {
+        if (bossController != null)
+        {
+            BossCore bossCore = bossController.GetComponent<BossCore>();
+            if (bossCore != null && !string.IsNullOrEmpty(bossCore.NextSceneAfterBoss))
+            {
+                return bossCore.NextSceneAfterBoss;
+            }
+        }
+
+        return GameManager.Instance != null ? GameManager.Instance.DefaultMapSceneName : "Map";
+    }
+
     private IEnumerator TransitionStepRoutine(int prevIndex, int currIndex)
     {
         if (prevIndex < tutorialStages.Count && tutorialStages[prevIndex].stageGameObject != null)
@@ -222,16 +234,24 @@ public class TutorialManager : MonoBehaviour
 
             yield return new WaitForSeconds(loadNextSceneDelay);
 
+            string destinationScene = GetDestinationSceneFromBoss();
+
             if (SceneTransition.Instance != null)
             {
                 yield return StartCoroutine(SceneTransition.Instance.PlayOutroAndDoAction(() =>
                 {
-                    SceneManager.LoadScene(nextSceneName);
+                    if (GameManager.Instance != null)
+                        GameManager.Instance.CompleteTutorialAndGoToMap(destinationScene);
+                    else
+                        SceneManager.LoadScene(destinationScene);
                 }));
             }
             else
             {
-                SceneManager.LoadScene(nextSceneName);
+                if (GameManager.Instance != null)
+                    GameManager.Instance.CompleteTutorialAndGoToMap(destinationScene);
+                else
+                    SceneManager.LoadScene(destinationScene);
             }
         }
     }

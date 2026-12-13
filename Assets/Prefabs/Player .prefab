@@ -110,10 +110,6 @@ GameObject:
   - component: {fileID: 3147281079116911758}
   - component: {fileID: 7801703579377416504}
   - component: {fileID: 872611794502179383}
-  - component: {fileID: 1595603966191587224}
-  - component: {fileID: 3140232244952783782}
-  - component: {fileID: 5873012062027696119}
-  - component: {fileID: 5642018933993480169}
   m_Layer: 3
   m_Name: 'Player '
   m_TagString: Player
@@ -188,6 +184,8 @@ MonoBehaviour:
   moveSpeed: 10
   acceleration: 60
   deceleration: 60
+  visualTransform: {fileID: 6751954671375323930}
+  paperFlipDuration: 0.25
   jumpForce: 16
   baseGravity: 4
   fallMultiplier: 2.5
@@ -323,7 +321,7 @@ MonoBehaviour:
   bossKnockbackUpward: 0.75
   playerKnockbackForce: 10
   playerKnockbackDuration: 0.15
-  lowHealthBlinkColor: {r: 1, g: 0, b: 0, a: 1}
+  lowHealthBlinkColor: {r: 1, g: 0.8352941, b: 0.8352941, a: 1}
   mediumHealthBlinkInterval: 0.65
   lowHealthBlinkInterval: 0.15
   healthBlinkTransitionSpeed: 12
@@ -347,9 +345,12 @@ MonoBehaviour:
   ghostFloatSpeed: 0.8
   ghostWobbleFrequency: 3
   ghostWobbleAmount: 0.4
+  bossRepelDistance: 2.5
+  bossRepelSmoothSpeed: 3
   restrictGhostArea: 1
   ghostMinBounds: {x: -10, y: -4}
   ghostMaxBounds: {x: 10, y: 6}
+  boundsReturnSpeed: 5
 --- !u!114 &3147281079116911758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -490,100 +491,6 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
---- !u!114 &1595603966191587224
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1314629105629285440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 01242b35bd81f994d987a38f75f9954b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerCore
-  playerID: 0
-  player1Color: {r: 0.2, g: 0.6, b: 1, a: 1}
-  player2Color: {r: 1, g: 0.2, b: 0.3, a: 1}
-  spriteRenderer: {fileID: 0}
-  animator: {fileID: 0}
-  playerEffects: {fileID: 0}
-  Dust: {fileID: 0}
-  player1Sprite: {fileID: 0}
-  player1AnimatorController: {fileID: 0}
-  player2Sprite: {fileID: 0}
-  player2AnimatorController: {fileID: 0}
---- !u!114 &3140232244952783782
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1314629105629285440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c5355d3ee38fc7c4384daa19fbaefc00, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerCarrier
-  aimArrow: {fileID: 0}
-  aimOrbitRadius: 1.2
-  maxAimTime: 3
-  minThrowSpeed: 18
-  maxThrowSpeed: 36
-  throwKnockbackForce: 12
-  knockbackDuration: 0.2
-  scaleKnockbackWithCharge: 1
-  aimGravityScale: 0.2
-  maxAimFallSpeed: 0.6
-  playerEffects: {fileID: 0}
---- !u!114 &5873012062027696119
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1314629105629285440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 998ac03ec2735e5429caac774225eb72, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  maxHealth: 3
-  isTutorialMode: 0
-  lifeIcons: []
-  invulnerabilityDuration: 1
-  bossKnockbackForce: 26
-  bossKnockbackDuration: 0.3
-  bossKnockbackUpward: 0.75
-  playerKnockbackForce: 10
-  playerKnockbackDuration: 0.15
-  lowHealthBlinkColor: {r: 1, g: 0, b: 0, a: 1}
-  mediumHealthBlinkInterval: 0.65
-  lowHealthBlinkInterval: 0.15
-  healthBlinkTransitionSpeed: 12
-  spriteRenderer: {fileID: 0}
---- !u!114 &5642018933993480169
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1314629105629285440}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 18afae7b8f6f534459e07bb42d4f4d91, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerGhostDeath
-  spriteRenderer: {fileID: 0}
-  animator: {fileID: 0}
-  carrier: {fileID: 0}
-  ghostDuration: 12
-  ghostFloatSpeed: 0.8
-  ghostWobbleFrequency: 3
-  ghostWobbleAmount: 0.4
-  restrictGhostArea: 1
-  ghostMinBounds: {x: -10, y: -4}
-  ghostMaxBounds: {x: 10, y: 6}
 --- !u!1 &3026300831021003623
 GameObject:
   m_ObjectHideFlags: 0

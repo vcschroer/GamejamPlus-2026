@@ -16,9 +16,16 @@ public class PlayerGhostDeath : MonoBehaviour
     [SerializeField] private float ghostFloatSpeed = 0.8f;
     [SerializeField] private float ghostWobbleFrequency = 3f;
     [SerializeField] private float ghostWobbleAmount = 0.4f;
+
+    [Header("Afastamento Suave do Boss e Limites")]
+    [SerializeField] private float bossRepelDistance = 2.5f;
+    [SerializeField] private float bossRepelSmoothSpeed = 3f;
     [SerializeField] private bool restrictGhostArea = true;
     [SerializeField] private Vector2 ghostMinBounds = new Vector2(-10f, -4f);
     [SerializeField] private Vector2 ghostMaxBounds = new Vector2(10f, 6f);
+    [SerializeField] private float boundsReturnSpeed = 5f;
+
+    private Coroutine deathRoutine;
 
     private void Awake()
     {
@@ -43,20 +50,16 @@ public class PlayerGhostDeath : MonoBehaviour
         animator?.SetBool("IsWallSliding", false);
         carrier.CancelAimingOnDeath();
 
-        PlayerCore[] existingPlayers = FindObjectsByType<PlayerCore>(FindObjectsSortMode.None);
-        foreach (PlayerCore p in existingPlayers)
+        if (core.PlayerCollider != null)
         {
-            Collider2D otherCol = p.GetComponent<Collider2D>();
-            if (p != this && otherCol != null && core.PlayerCollider != null)
-            {
-                Physics2D.IgnoreCollision(core.PlayerCollider, otherCol, true);
-            }
+            core.PlayerCollider.isTrigger = true;
         }
 
         core.Rb.linearVelocity = Vector2.zero;
         core.Rb.gravityScale = 0f;
 
-        StartCoroutine(DeathAndGhostRoutine());
+        if (deathRoutine != null) StopCoroutine(deathRoutine);
+        deathRoutine = StartCoroutine(DeathAndGhostRoutine());
     }
 
     private IEnumerator DeathAndGhostRoutine()
@@ -78,27 +81,54 @@ public class PlayerGhostDeath : MonoBehaviour
         }
         transform.localScale = originalScale;
 
+        Vector2 repelOffset = Vector2.zero;
+        BossController boss = FindFirstObjectByType<BossController>();
+        if (boss != null)
+        {
+            Vector2 awayFromBoss = (Vector2)transform.position - (Vector2)boss.transform.position;
+            if (awayFromBoss.magnitude < bossRepelDistance)
+            {
+                Vector2 dir = awayFromBoss.sqrMagnitude > 0.001f ? awayFromBoss.normalized : Vector2.up;
+                dir = (dir + Vector2.up * 0.5f).normalized;
+                repelOffset = dir * (bossRepelDistance - awayFromBoss.magnitude);
+            }
+        }
+
         float ghostElapsed = 0f;
         Color startColor = spriteRenderer != null ? spriteRenderer.color : Color.white;
-        Vector3 startPos = transform.position;
+        Vector3 baseAnchorPos = transform.position;
+        Vector3 currentRepelApplied = Vector3.zero;
 
         while (core.IsDead)
         {
-            ghostElapsed += Time.deltaTime;
+            float dt = Time.deltaTime;
+            ghostElapsed += dt;
             float progress = ghostElapsed / ghostDuration;
+
+            currentRepelApplied = Vector3.Lerp(currentRepelApplied, (Vector3)repelOffset, dt * bossRepelSmoothSpeed);
+
+            if (restrictGhostArea)
+            {
+                Vector3 clampedAnchor = new Vector3(
+                    Mathf.Clamp(baseAnchorPos.x, ghostMinBounds.x, ghostMaxBounds.x),
+                    Mathf.Clamp(baseAnchorPos.y, ghostMinBounds.y, ghostMaxBounds.y),
+                    baseAnchorPos.z
+                );
+                baseAnchorPos = Vector3.MoveTowards(baseAnchorPos, clampedAnchor, boundsReturnSpeed * dt);
+            }
 
             float hWobble = Mathf.Sin(ghostElapsed * ghostWobbleFrequency) * ghostWobbleAmount;
             float vOffset = ghostElapsed * ghostFloatSpeed + Mathf.Cos(ghostElapsed * ghostWobbleFrequency * 0.5f) * 0.1f;
 
-            Vector3 currentPos = new Vector3(startPos.x + hWobble, startPos.y + vOffset, startPos.z);
+            Vector3 targetPos = baseAnchorPos + currentRepelApplied + new Vector3(hWobble, vOffset, 0f);
 
             if (restrictGhostArea)
             {
-                currentPos.x = Mathf.Clamp(currentPos.x, ghostMinBounds.x, ghostMaxBounds.x);
-                currentPos.y = Mathf.Clamp(currentPos.y, ghostMinBounds.y, ghostMaxBounds.y);
+                targetPos.x = Mathf.Clamp(targetPos.x, ghostMinBounds.x, ghostMaxBounds.x);
+                targetPos.y = Mathf.Min(targetPos.y, ghostMaxBounds.y);
             }
 
-            transform.position = currentPos;
+            transform.position = targetPos;
             float alpha = Mathf.Lerp(0.8f, 0f, progress);
 
             if (spriteRenderer != null)
@@ -114,6 +144,7 @@ public class PlayerGhostDeath : MonoBehaviour
                 {
                     PlayerDeathTracker.Instance.RegisterGhostTimeExpired(playerMovement);
                 }
+                deathRoutine = null;
                 yield break;
             }
 
@@ -126,6 +157,12 @@ public class PlayerGhostDeath : MonoBehaviour
         if (!core.IsDead) return;
         core.IsDead = false;
 
+        if (deathRoutine != null)
+        {
+            StopCoroutine(deathRoutine);
+            deathRoutine = null;
+        }
+
         if (animator != null) animator.SetBool("IsDead", false);
 
         if (PlayerDeathTracker.Instance != null && playerMovement != null)
@@ -135,18 +172,16 @@ public class PlayerGhostDeath : MonoBehaviour
         {
             spriteRenderer.enabled = true;
             spriteRenderer.sortingOrder = 0;
+            Color c = spriteRenderer.color;
+            c.a = 1f;
+            spriteRenderer.color = c;
         }
 
         GetComponent<PlayerHealth>()?.ResetHealth();
 
-        PlayerCore[] allPlayers = FindObjectsByType<PlayerCore>(FindObjectsSortMode.None);
-        foreach (PlayerCore p in allPlayers)
+        if (core.PlayerCollider != null)
         {
-            Collider2D otherCol = p.GetComponent<Collider2D>();
-            if (p != this && otherCol != null && core.PlayerCollider != null)
-            {
-                Physics2D.IgnoreCollision(core.PlayerCollider, otherCol, false);
-            }
+            core.PlayerCollider.isTrigger = false;
         }
 
         core.Rb.gravityScale = 4f;

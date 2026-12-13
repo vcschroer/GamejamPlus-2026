@@ -28,7 +28,6 @@ public class PlayerCore : MonoBehaviour
     [SerializeField] private Sprite player2Sprite;
     [SerializeField] private RuntimeAnimatorController player2AnimatorController;
 
-    // Componentes em cache
     public Rigidbody2D Rb { get; private set; }
     public PlayerInput PlayerInput { get; private set; }
     public Collider2D PlayerCollider { get; private set; }
@@ -39,6 +38,7 @@ public class PlayerCore : MonoBehaviour
 
     public bool IsDead { get; set; } = false;
     public bool FacingRight { get; set; } = true;
+    private bool idAssignedExternally = false;
 
     private void Awake()
     {
@@ -48,7 +48,7 @@ public class PlayerCore : MonoBehaviour
 
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         if (animator == null) animator = GetComponentInChildren<Animator>();
-        if (playerEffects == null) playerEffects = GetComponent<PlayerEffects>();
+        if (playerEffects == null) playerEffects = GetComponentInChildren<PlayerEffects>();
 
         if (PlayerInput != null && PlayerInput.actions != null)
         {
@@ -58,7 +58,23 @@ public class PlayerCore : MonoBehaviour
             AttackAction = PlayerInput.actions["Attack"];
         }
 
-        AutoAssignPlayerID();
+        if (!idAssignedExternally)
+        {
+            AutoAssignPlayerID();
+        }
+    }
+
+    public void SetPlayerID(PlayerID newID)
+    {
+        idAssignedExternally = true;
+        playerID = newID;
+        ApplyVisuals();
+
+        PlayerHealth health = GetComponent<PlayerHealth>();
+        if (health != null && PlayerUI.Instance != null)
+        {
+            PlayerUI.Instance.UpdateHealth(playerID, health.CurrentHealth);
+        }
     }
 
     private void AutoAssignPlayerID()
@@ -93,6 +109,11 @@ public class PlayerCore : MonoBehaviour
         {
             if (player2Sprite != null && animator == null) spriteRenderer.sprite = player2Sprite;
             if (player2AnimatorController != null && animator != null) animator.runtimeAnimatorController = player2AnimatorController;
+        }
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.color = PlayerColor;
         }
     }
 

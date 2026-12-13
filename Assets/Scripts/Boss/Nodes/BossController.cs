@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(BossCore))]
-[RequireComponent(typeof(BossFlightMovement))] 
+[RequireComponent(typeof(BossFlightMovement))]
 [RequireComponent(typeof(BossCombat))]
 [RequireComponent(typeof(BossHealth))]
 public class BossController : MonoBehaviour
@@ -40,7 +40,11 @@ public class BossController : MonoBehaviour
     private void FixedUpdate()
     {
         movement?.UpdateMovement();
-        health.UpdateSpriteRotation();
+
+        if (core != null && !core.IsPaperFlipping)
+        {
+            health.UpdateSpriteRotation();
+        }
     }
 
     public void OnBombBounce()
