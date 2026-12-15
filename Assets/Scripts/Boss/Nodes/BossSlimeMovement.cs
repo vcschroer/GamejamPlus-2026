@@ -1,0 +1,399 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+[RequireComponent(typeof(BossCore))]
+public class BossSlimeMovement : MonoBehaviour, IBossMovement
+{
+    private BossCore core;
+
+    [Header("Introdução do Slime")]
+    [SerializeField] private float introDelay = 2f;
+    [SerializeField] private Vector2 startIntroPosition = new Vector2(0f, 10f);
+    [SerializeField] private Vector2 endIntroPosition = new Vector2(0f, -2f);
+    [SerializeField] private float introDropDuration = 0.65f;
+    [SerializeField] private float introRoarDuration = 1.2f;
+    [SerializeField] private float introShakeDuration = 0.45f;
+    [SerializeField] private float introShakeIntensity = 0.25f;
+
+    [Header("Área da Arena & Chão")]
+    [SerializeField] private Collider2D arenaAreaCollider;
+    [SerializeField] private Transform groundPoint;
+    [SerializeField] private LayerMask groundLayers = ~0;
+    [SerializeField] private string groundTag = "Ground";
+    [SerializeField] private float groundRaycastDistance = 50f;
+    [SerializeField] private bool autoDetectHalfHeight = true;
+    [SerializeField] private float groundSurfaceOffset = 0.0f;
+
+    [Header("Saltos de Movimentação")]
+    [SerializeField] private float minHopDuration = 0.4f;
+    [SerializeField] private float maxHopDuration = 0.7f;
+    [SerializeField] private float minHopHeight = 1.6f;
+    [SerializeField] private float maxHopHeight = 3.2f;
+    [SerializeField] private float maxHopCooldown = 1.4f;
+    [SerializeField] private float minHopCooldown = 0.4f;
+    [SerializeField] private float minHopHorizontalDistance = 2.8f;
+    [SerializeField] private float maxHopHorizontalDistance = 6.5f;
+
+    [Header("Squash & Stretch do Slime")]
+    [SerializeField] private Vector2 jumpStretchScale = new Vector2(0.82f, 1.22f);
+    [SerializeField] private Vector2 landSquashScale = new Vector2(1.28f, 0.74f);
+    [SerializeField] private float scaleRecoverySpeed = 12f;
+
+    [Header("Comportamento de Perseguição")]
+    [Range(0f, 1f)]
+    [SerializeField] private float chasePlayerChance = 0.65f;
+
+    private Vector2 currentTargetPos;
+    private float hopCooldownTimer;
+    private bool isHopping = false;
+    private Vector3 baseVisualScale = Vector3.one;
+    private Coroutine introRoutineInstance;
+    private Coroutine hopRoutineInstance;
+
+    public Collider2D FlightAreaCollider => arenaAreaCollider;
+
+    private void Awake()
+    {
+        core = GetComponent<BossCore>();
+        if (core.SpriteRenderer != null)
+        {
+            baseVisualScale = core.SpriteRenderer.transform.localScale;
+        }
+    }
+
+    private void OnEnable()
+    {
+        core.IsIntroFinished = false;
+        isHopping = false;
+        transform.position = startIntroPosition;
+
+        if (introRoutineInstance != null) StopCoroutine(introRoutineInstance);
+        introRoutineInstance = StartCoroutine(SlimeIntroRoutine());
+    }
+
+    private void OnDisable()
+    {
+        if (introRoutineInstance != null) StopCoroutine(introRoutineInstance);
+        if (hopRoutineInstance != null) StopCoroutine(hopRoutineInstance);
+        isHopping = false;
+    }
+
+    private IEnumerator SlimeIntroRoutine()
+    {
+        if (core.Animator != null) core.Animator.SetBool("IsIntro", true);
+
+        while (FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None).Length < 2)
+        {
+            yield return null;
+        }
+
+        yield return new WaitForSeconds(introDelay);
+
+        float landingY = GetGroundYAtX(endIntroPosition.x);
+        Vector2 finalIntroPos = new Vector2(endIntroPosition.x, landingY);
+
+        float elapsed = 0f;
+        while (elapsed < introDropDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, introDropDuration));
+            float fallT = t * t;
+            transform.position = Vector2.Lerp(startIntroPosition, finalIntroPos, fallT);
+            yield return null;
+        }
+        transform.position = finalIntroPos;
+
+        ApplyVisualSquash(landSquashScale);
+
+        if (core.Animator != null)
+        {
+            core.Animator.SetBool("IsIntro", false);
+            core.Animator.SetBool("IsRangedAttacking", true);
+        }
+
+        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss morte");
+        if (GameEffectsManager.Instance != null) GameEffectsManager.Instance.TriggerCameraShake(introShakeDuration, introShakeIntensity);
+        if (core.BossEffects != null) core.BossEffects.TriggerImpact();
+
+        yield return new WaitForSeconds(introRoarDuration);
+
+        if (core.Animator != null)
+        {
+            core.Animator.SetBool("IsRangedAttacking", false);
+            core.Animator.SetBool("IsIdle", true);
+        }
+
+        core.IsIntroFinished = true;
+        ChooseNextFlightTarget();
+
+        GetComponent<IBossCombat>()?.StartBehaviorLoop();
+    }
+
+    public void InitializeMovement() { }
+
+    public void UpdateMovement()
+    {
+        RecoverVisualScale();
+
+        if (!core.IsIntroFinished) return;
+
+        if (core.IsStaggered || core.IsActing)
+        {
+            if (isHopping && hopRoutineInstance != null)
+            {
+                StopCoroutine(hopRoutineInstance);
+                hopRoutineInstance = null;
+                isHopping = false;
+            }
+            if (core.Animator != null && core.IsActing)
+            {
+                core.Animator.SetBool("IsIdle", false);
+            }
+            return;
+        }
+
+        if (core.Animator != null) core.Animator.SetBool("IsIdle", true);
+
+        Transform nearestPlayer = GetNearestPlayerTransform();
+        if (core.SpriteRenderer != null && nearestPlayer != null)
+        {
+            core.SpriteRenderer.flipX = nearestPlayer.position.x < transform.position.x;
+        }
+
+        if (!isHopping)
+        {
+            hopCooldownTimer -= Time.fixedDeltaTime;
+            if (hopCooldownTimer <= 0f)
+            {
+                ChooseNextFlightTarget();
+                hopRoutineInstance = StartCoroutine(SlimeHopRoutine(currentTargetPos));
+            }
+        }
+    }
+
+    private IEnumerator SlimeHopRoutine(Vector2 targetPos)
+    {
+        isHopping = true;
+
+        float healthRatio = (float)core.CurrentHealth / Mathf.Max(1, core.MaxHealth);
+        float rageFactor = 1f - healthRatio;
+
+        float duration = Mathf.Lerp(maxHopDuration, minHopDuration, rageFactor);
+        float arcHeight = Mathf.Lerp(minHopHeight, maxHopHeight, rageFactor);
+
+        Vector2 startPos = core.Rb != null ? core.Rb.position : (Vector2)transform.position;
+        targetPos.y = GetGroundYAtX(targetPos.x);
+
+        ApplyVisualSquash(jumpStretchScale);
+        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss meelee");
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            if (core.IsStaggered || core.IsActing || core.CurrentHealth <= 0)
+            {
+                isHopping = false;
+                yield break;
+            }
+
+            elapsed += Time.fixedDeltaTime;
+            float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, duration));
+
+            Vector2 linearPos = Vector2.Lerp(startPos, targetPos, t);
+            float verticalArc = Mathf.Sin(t * Mathf.PI) * arcHeight;
+            Vector2 nextPos = new Vector2(linearPos.x, linearPos.y + verticalArc);
+
+            if (core.Rb != null)
+                core.Rb.MovePosition(nextPos);
+            else
+                transform.position = nextPos;
+
+            yield return new WaitForFixedUpdate();
+        }
+
+        if (core.Rb != null)
+            core.Rb.MovePosition(targetPos);
+        else
+            transform.position = targetPos;
+
+        ApplyVisualSquash(landSquashScale);
+        if (core.BossEffects != null) core.BossEffects.TriggerImpact();
+
+        hopCooldownTimer = Mathf.Lerp(maxHopCooldown, minHopCooldown, rageFactor);
+        isHopping = false;
+        hopRoutineInstance = null;
+    }
+
+    public void ChooseNextFlightTarget()
+    {
+        float currentX = core.Rb != null ? core.Rb.position.x : transform.position.x;
+        float halfWidth = GetSlimeHalfWidth();
+        float minX = currentX - maxHopHorizontalDistance;
+        float maxX = currentX + maxHopHorizontalDistance;
+
+        if (arenaAreaCollider != null)
+        {
+            Bounds bounds = arenaAreaCollider.bounds;
+            minX = bounds.min.x + halfWidth;
+            maxX = bounds.max.x - halfWidth;
+        }
+
+        float minStep = Mathf.Max(0.5f, minHopHorizontalDistance);
+        float maxStep = Mathf.Max(minStep, maxHopHorizontalDistance);
+
+        List<PlayerMovement> alivePlayers = GetAlivePlayersList();
+        float healthRatio = (float)core.CurrentHealth / Mathf.Max(1, core.MaxHealth);
+        float adjustedChaseChance = Mathf.Lerp(chasePlayerChance * 1.4f, chasePlayerChance, healthRatio);
+
+        float chosenDirection = Random.value > 0.5f ? 1f : -1f;
+        float stepDistance = Random.Range(minStep, maxStep);
+
+        if (alivePlayers.Count > 0 && Random.value < adjustedChaseChance)
+        {
+            PlayerMovement targetPlayer = GetNearestPlayer();
+            if (targetPlayer == null) targetPlayer = alivePlayers[Random.Range(0, alivePlayers.Count)];
+
+            float deltaToPlayer = targetPlayer.transform.position.x - currentX;
+            if (Mathf.Abs(deltaToPlayer) >= minStep)
+            {
+                chosenDirection = Mathf.Sign(deltaToPlayer);
+                stepDistance = Mathf.Clamp(Mathf.Abs(deltaToPlayer), minStep, maxStep);
+            }
+            else
+            {
+                chosenDirection = deltaToPlayer >= 0f ? -1f : 1f;
+                stepDistance = minStep;
+            }
+        }
+
+        float desiredX = currentX + (chosenDirection * stepDistance);
+
+        if (desiredX < minX)
+        {
+            desiredX = Mathf.Min(maxX, currentX + stepDistance);
+        }
+        else if (desiredX > maxX)
+        {
+            desiredX = Mathf.Max(minX, currentX - stepDistance);
+        }
+
+        desiredX = Mathf.Clamp(desiredX, minX, maxX);
+        float groundY = GetGroundYAtX(desiredX);
+
+        currentTargetPos = new Vector2(desiredX, groundY);
+    }
+
+    public float GetSlimeHalfHeight()
+    {
+        if (!autoDetectHalfHeight) return groundSurfaceOffset;
+
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null && col.bounds.extents.y > 0.05f)
+        {
+            return col.bounds.extents.y + groundSurfaceOffset;
+        }
+
+        if (core.SpriteRenderer != null && core.SpriteRenderer.bounds.extents.y > 0.05f)
+        {
+            return core.SpriteRenderer.bounds.extents.y + groundSurfaceOffset;
+        }
+
+        return 0.8f + groundSurfaceOffset;
+    }
+
+    public float GetSlimeHalfWidth()
+    {
+        Collider2D col = GetComponent<Collider2D>();
+        if (col != null && col.bounds.extents.x > 0.05f)
+        {
+            return col.bounds.extents.x;
+        }
+
+        if (core.SpriteRenderer != null && core.SpriteRenderer.bounds.extents.x > 0.05f)
+        {
+            return core.SpriteRenderer.bounds.extents.x;
+        }
+
+        return 0.8f;
+    }
+
+    public float GetGroundYAtX(float targetX)
+    {
+        float heightOffset = GetSlimeHalfHeight();
+
+        if (groundPoint != null) return groundPoint.position.y + heightOffset;
+
+        Vector2 rayOrigin = new Vector2(targetX, transform.position.y + groundRaycastDistance * 0.5f);
+        RaycastHit2D[] hits = Physics2D.RaycastAll(rayOrigin, Vector2.down, groundRaycastDistance, groundLayers);
+        float closestGroundY = float.NegativeInfinity;
+
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider == null || hit.transform == transform || hit.transform.IsChildOf(transform)) continue;
+            if (!string.IsNullOrEmpty(groundTag) && !hit.collider.CompareTag(groundTag)) continue;
+            if (hit.point.y > closestGroundY) closestGroundY = hit.point.y;
+        }
+
+        if (!float.IsNegativeInfinity(closestGroundY)) return closestGroundY + heightOffset;
+        if (arenaAreaCollider != null) return arenaAreaCollider.bounds.min.y + heightOffset;
+        return transform.position.y;
+    }
+
+    private void ApplyVisualSquash(Vector2 scaleMultiplier)
+    {
+        if (core.SpriteRenderer == null) return;
+        core.SpriteRenderer.transform.localScale = new Vector3(
+            baseVisualScale.x * scaleMultiplier.x,
+            baseVisualScale.y * scaleMultiplier.y,
+            baseVisualScale.z
+        );
+    }
+
+    private void RecoverVisualScale()
+    {
+        if (core.SpriteRenderer == null) return;
+        core.SpriteRenderer.transform.localScale = Vector3.Lerp(
+            core.SpriteRenderer.transform.localScale,
+            baseVisualScale,
+            Time.fixedDeltaTime * scaleRecoverySpeed
+        );
+    }
+
+    public List<PlayerMovement> GetAlivePlayersList()
+    {
+        PlayerMovement[] players = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+        List<PlayerMovement> aliveList = new List<PlayerMovement>();
+        foreach (PlayerMovement p in players)
+        {
+            if (p != null && !p.IsDead) aliveList.Add(p);
+        }
+        return aliveList;
+    }
+
+    public PlayerMovement GetNearestPlayer()
+    {
+        List<PlayerMovement> alivePlayers = GetAlivePlayersList();
+        if (alivePlayers.Count == 0) return null;
+
+        PlayerMovement nearest = alivePlayers[0];
+        float minDst = Vector2.Distance(transform.position, nearest.transform.position);
+
+        for (int i = 1; i < alivePlayers.Count; i++)
+        {
+            float dst = Vector2.Distance(transform.position, alivePlayers[i].transform.position);
+            if (dst < minDst)
+            {
+                minDst = dst;
+                nearest = alivePlayers[i];
+            }
+        }
+        return nearest;
+    }
+
+    public Transform GetNearestPlayerTransform()
+    {
+        PlayerMovement nearest = GetNearestPlayer();
+        return nearest != null ? nearest.transform : null;
+    }
+}

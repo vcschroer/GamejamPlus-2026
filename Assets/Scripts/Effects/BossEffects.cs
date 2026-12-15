@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -11,10 +10,10 @@ public class BossEffects : MonoBehaviour
     [Header("Configurações de Squash & Stretch")]
     [SerializeField] private float squashDuration = 0.1f;
 
-    [SerializeField] private Vector2 attackScale = new Vector2(1.3f, 0.7f);
-    [SerializeField] private Vector2 dashScale = new Vector2(0.7f, 1.3f);
-    [SerializeField] private Vector2 impactScale = new Vector2(1.3f, 0.7f);
-    [SerializeField] private Vector2 damageScale = new Vector2(0.8f, 1.2f);
+    [SerializeField] private Vector2 attackScale = new Vector2(1.22f, 0.78f);
+    [SerializeField] private Vector2 dashScale = new Vector2(0.78f, 1.22f);
+    [SerializeField] private Vector2 impactScale = new Vector2(1.28f, 0.72f);
+    [SerializeField] private Vector2 damageScale = new Vector2(0.82f, 1.18f);
 
     private Vector3 originalScale;
     private Coroutine currentRoutine;
@@ -23,7 +22,12 @@ public class BossEffects : MonoBehaviour
     private void Awake()
     {
         if (spriteTransform == null)
-            spriteTransform = transform;
+        {
+            if (spriteRenderer != null)
+                spriteTransform = spriteRenderer.transform;
+            else
+                spriteTransform = transform;
+        }
 
         if (spriteRenderer == null)
             spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -60,24 +64,21 @@ public class BossEffects : MonoBehaviour
         flashRoutine = StartCoroutine(FlashRoutine());
     }
 
-    private void PlayEffect(Vector2 targetScale)
+    private void PlayEffect(Vector2 targetMultiplier)
     {
         if (currentRoutine != null)
             StopCoroutine(currentRoutine);
 
-        currentRoutine = StartCoroutine(SquashRoutine(targetScale));
+        currentRoutine = StartCoroutine(SquashRoutine(targetMultiplier));
     }
 
-    private IEnumerator SquashRoutine(Vector2 targetScale)
+    private IEnumerator SquashRoutine(Vector2 targetMultiplier)
     {
         float timer = 0f;
 
-        float xSign = Mathf.Sign(originalScale.x);
-        float ySign = Mathf.Sign(originalScale.y);
-
         Vector3 targetVector = new Vector3(
-            targetScale.x * xSign,
-            targetScale.y * ySign,
+            originalScale.x * targetMultiplier.x,
+            originalScale.y * targetMultiplier.y,
             originalScale.z
         );
 
@@ -86,15 +87,8 @@ public class BossEffects : MonoBehaviour
         while (timer < squashDuration)
         {
             timer += Time.deltaTime;
-
-            float t = Mathf.Clamp01(timer / squashDuration);
-
-            spriteTransform.localScale = Vector3.Lerp(
-                startScale,
-                targetVector,
-                t
-            );
-
+            float t = Mathf.Clamp01(timer / Mathf.Max(0.001f, squashDuration));
+            spriteTransform.localScale = Vector3.Lerp(startScale, targetVector, t);
             yield return null;
         }
 
@@ -103,15 +97,8 @@ public class BossEffects : MonoBehaviour
         while (timer < squashDuration)
         {
             timer += Time.deltaTime;
-
-            float t = Mathf.Clamp01(timer / squashDuration);
-
-            spriteTransform.localScale = Vector3.Lerp(
-                targetVector,
-                originalScale,
-                t
-            );
-
+            float t = Mathf.Clamp01(timer / Mathf.Max(0.001f, squashDuration));
+            spriteTransform.localScale = Vector3.Lerp(targetVector, originalScale, t);
             yield return null;
         }
 

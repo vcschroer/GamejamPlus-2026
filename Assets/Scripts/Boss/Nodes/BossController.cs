@@ -1,14 +1,12 @@
 using UnityEngine;
 
 [RequireComponent(typeof(BossCore))]
-[RequireComponent(typeof(BossFlightMovement))]
-[RequireComponent(typeof(BossCombat))]
 [RequireComponent(typeof(BossHealth))]
 public class BossController : MonoBehaviour
 {
     private BossCore core;
     private IBossMovement movement;
-    private BossCombat combat;
+    private IBossCombat combat;
     private BossHealth health;
 
     public bool IsStaggered => core != null && core.IsStaggered;
@@ -22,7 +20,7 @@ public class BossController : MonoBehaviour
     {
         core = GetComponent<BossCore>();
         movement = GetComponent<IBossMovement>();
-        combat = GetComponent<BossCombat>();
+        combat = GetComponent<IBossCombat>();
         health = GetComponent<BossHealth>();
 
         movement?.InitializeMovement();
@@ -33,7 +31,7 @@ public class BossController : MonoBehaviour
         if (forceStaggerTest && !core.IsStaggered)
         {
             forceStaggerTest = false;
-            combat.TriggerStagger();
+            combat?.TriggerStagger();
         }
     }
 

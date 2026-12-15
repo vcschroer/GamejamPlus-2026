@@ -43,7 +43,6 @@ public class PlayerHealth : MonoBehaviour
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
         baseMaxHealth = maxHealth;
-        if (isTutorialMode) maxHealth = 9999;
         currentHealth = maxHealth;
         UpdateLifeUI();
     }
@@ -82,7 +81,6 @@ public class PlayerHealth : MonoBehaviour
 
     public void SetTutorialHealth(int health)
     {
-        isTutorialMode = true;
         maxHealth = health;
         currentHealth = health;
         UpdateLifeUI();
@@ -92,14 +90,14 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damageAmount)
     {
-        if (isTutorialMode || core.IsDead || isInvulnerable || isDashInvulnerable) return;
+        if (core.IsDead || isInvulnerable || isDashInvulnerable) return;
         ApplyDamage(damageAmount);
         if (!core.IsDead) StartInvulnerability(invulnerabilityDuration);
     }
 
     public void TakeBossDamage(int damageAmount, Vector2 bossPos, System.Action<Vector2, float, float> onKnockback)
     {
-        if (isTutorialMode || core.IsDead || isInvulnerable || isDashInvulnerable) return;
+        if (core.IsDead || isInvulnerable || isDashInvulnerable) return;
         ApplyDamage(damageAmount);
         if (core.IsDead) return;
 

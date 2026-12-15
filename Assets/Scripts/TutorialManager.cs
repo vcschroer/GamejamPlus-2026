@@ -51,25 +51,40 @@ public class TutorialManager : MonoBehaviour
             bossController.gameObject.SetActive(false);
         }
 
-        PlayerHealth[] initialPlayers = FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None);
-        foreach (var p in initialPlayers)
-        {
-            p.SetTutorialHealth(9999);
-        }
+        ResetAllPlayersActionFlags();
     }
 
     private void Update()
     {
-        PlayerHealth[] playersHealth = FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None);
-        foreach (var p in playersHealth)
+        EnforceCurrentStepFlagsOnly();
+        CheckTutorialProgress();
+    }
+
+    private void ResetAllPlayersActionFlags()
+    {
+        PlayerMovement[] playersMovement = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+        foreach (var p in playersMovement)
         {
-            if (!p.isTutorialMode)
+            if (p != null)
             {
-                p.SetTutorialHealth(9999);
+                p.tutorialMoved = false;
+                p.tutorialJumped = false;
+                p.tutorialDashed = false;
             }
         }
+    }
 
-        CheckTutorialProgress();
+    private void EnforceCurrentStepFlagsOnly()
+    {
+        PlayerMovement[] playersMovement = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+        foreach (var p in playersMovement)
+        {
+            if (p == null) continue;
+
+            if (currentStep != TutorialStep.Move) p.tutorialMoved = false;
+            if (currentStep != TutorialStep.Jump) p.tutorialJumped = false;
+            if (currentStep != TutorialStep.Dash) p.tutorialDashed = false;
+        }
     }
 
     private void CheckTutorialProgress()
@@ -189,6 +204,8 @@ public class TutorialManager : MonoBehaviour
         int previousIndex = (int)currentStep;
         currentStep = nextStep;
         int currentIndex = (int)currentStep;
+
+        ResetAllPlayersActionFlags();
 
         StartCoroutine(TransitionStepRoutine(previousIndex, currentIndex));
     }

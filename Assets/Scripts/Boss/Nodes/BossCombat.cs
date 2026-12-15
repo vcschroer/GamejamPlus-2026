@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(BossCore))]
-[RequireComponent(typeof(BossFlightMovement))]
-public class BossCombat : MonoBehaviour
+public class BossCombat : MonoBehaviour, IBossCombat
 {
     private BossCore core;
     private IBossMovement movement;
@@ -208,7 +207,7 @@ public class BossCombat : MonoBehaviour
                 if (core.CurrentHealth <= 0) yield break;
             }
 
-            movement.ChooseNextFlightTarget();
+            movement?.ChooseNextFlightTarget();
 
             float healthRatio = (float)core.CurrentHealth / Mathf.Max(1, core.MaxHealth);
             float rageFactor = 1f - healthRatio;
@@ -329,7 +328,7 @@ public class BossCombat : MonoBehaviour
         float healthRatio = (float)core.CurrentHealth / Mathf.Max(1, core.MaxHealth);
         int count = Mathf.Max(1, Mathf.RoundToInt(Mathf.Lerp(minArcProjectileCount, maxArcProjectileCount, 1f - healthRatio)));
 
-        Transform nearestPlayer = movement.GetNearestPlayerTransform();
+        Transform nearestPlayer = movement != null ? movement.GetNearestPlayerTransform() : null;
         Vector2 baseDir = nearestPlayer != null ? ((Vector2)(nearestPlayer.position - firePoint.position)).normalized : Vector2.right;
 
         float baseAngle = Mathf.Atan2(baseDir.y, baseDir.x) * Mathf.Rad2Deg;
@@ -370,7 +369,7 @@ public class BossCombat : MonoBehaviour
                 }
                 yield break;
             }
-            Transform nearestPlayer = movement.GetNearestPlayerTransform();
+            Transform nearestPlayer = movement != null ? movement.GetNearestPlayerTransform() : null;
 
             if (nearestPlayer != null && firePoint != null && projectilePrefab != null)
             {
@@ -478,7 +477,7 @@ public class BossCombat : MonoBehaviour
 
     private IEnumerator QueenBeeDashAttack()
     {
-        if (movement.FlightAreaCollider == null) yield break;
+        if (movement == null || movement.FlightAreaCollider == null) yield break;
         Bounds bounds = movement.FlightAreaCollider.bounds;
         float padding = 0.5f;
 
@@ -666,17 +665,17 @@ public class BossCombat : MonoBehaviour
             if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss meelee");
 
             bool isFinalDive = i == totalPoints - 1;
-            PlayerMovement targetPlayer = movement.GetNearestPlayer();
+            PlayerMovement targetPlayer = movement != null ? movement.GetNearestPlayer() : null;
             float targetX = targetPlayer != null ? targetPlayer.transform.position.x : transform.position.x;
 
-            if (movement.FlightAreaCollider != null)
+            if (movement != null && movement.FlightAreaCollider != null)
                 targetX = Mathf.Clamp(targetX, movement.FlightAreaCollider.bounds.min.x + 0.5f, movement.FlightAreaCollider.bounds.max.x - 0.5f);
 
             float landingY = GetGroundLandingY(targetX);
             if (core.SpriteRenderer != null) core.SpriteRenderer.flipX = targetX < transform.position.x;
 
             float apexY = landingY + Mathf.Max(1f, isFinalDive ? finalDivePreparationHeight : jumpHeight);
-            if (movement.FlightAreaCollider != null) apexY = Mathf.Min(apexY, movement.FlightAreaCollider.bounds.max.y - 0.5f);
+            if (movement != null && movement.FlightAreaCollider != null) apexY = Mathf.Min(apexY, movement.FlightAreaCollider.bounds.max.y - 0.5f);
 
             float progressFactor = (float)i / Mathf.Max(1, totalPoints - 1);
             float ascentDuration = isFinalDive ? finalDivePreparationDuration : Mathf.Lerp(jumpDuration, jumpDuration * 0.45f, progressFactor);
@@ -742,7 +741,7 @@ public class BossCombat : MonoBehaviour
         }
 
         if (!float.IsNegativeInfinity(closestGroundY)) return closestGroundY + groundImpactHeight;
-        if (movement.FlightAreaCollider != null) return movement.FlightAreaCollider.bounds.min.y + groundImpactHeight;
+        if (movement != null && movement.FlightAreaCollider != null) return movement.FlightAreaCollider.bounds.min.y + groundImpactHeight;
         return transform.position.y;
     }
 
