@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
 using UnityEngine.UI;
 
 public class TutorialManager : MonoBehaviour
@@ -15,13 +14,9 @@ public class TutorialManager : MonoBehaviour
 
     [SerializeField] private List<TutorialStage> tutorialStages = new List<TutorialStage>();
     [SerializeField] private float fadeDuration = 0.5f;
-    [SerializeField] private float loadNextSceneDelay = 2f;
 
     [SerializeField] private GameObject bombPrefab;
     [SerializeField] private BossController bossController;
-
-    [Header("Texto de Vitória do Tutorial")]
-    [SerializeField] private GameObject tutorialVictoryTextObject;
 
     private enum TutorialStep { ConnectPlayers, Move, Jump, Dash, BombPass, BossStagger, Completed }
     private TutorialStep currentStep = TutorialStep.ConnectPlayers;
@@ -39,11 +34,6 @@ public class TutorialManager : MonoBehaviour
                 tutorialStages[i].stageGameObject.SetActive(i == 0);
                 SetObjectAlpha(tutorialStages[i].stageGameObject, i == 0 ? 1f : 0f);
             }
-        }
-
-        if (tutorialVictoryTextObject != null)
-        {
-            tutorialVictoryTextObject.SetActive(false);
         }
 
         if (bossController != null)
@@ -210,20 +200,6 @@ public class TutorialManager : MonoBehaviour
         StartCoroutine(TransitionStepRoutine(previousIndex, currentIndex));
     }
 
-    private string GetDestinationSceneFromBoss()
-    {
-        if (bossController != null)
-        {
-            BossCore bossCore = bossController.GetComponent<BossCore>();
-            if (bossCore != null && !string.IsNullOrEmpty(bossCore.NextSceneAfterBoss))
-            {
-                return bossCore.NextSceneAfterBoss;
-            }
-        }
-
-        return GameManager.Instance != null ? GameManager.Instance.DefaultMapSceneName : "Map";
-    }
-
     private IEnumerator TransitionStepRoutine(int prevIndex, int currIndex)
     {
         if (prevIndex < tutorialStages.Count && tutorialStages[prevIndex].stageGameObject != null)
@@ -238,38 +214,6 @@ public class TutorialManager : MonoBehaviour
             nextObj.SetActive(true);
             SetObjectAlpha(nextObj, 0f);
             yield return StartCoroutine(FadeObjectAlpha(nextObj, 0f, 1f));
-        }
-
-        if (currIndex >= tutorialStages.Count)
-        {
-            if (tutorialVictoryTextObject != null)
-            {
-                tutorialVictoryTextObject.SetActive(true);
-                SetObjectAlpha(tutorialVictoryTextObject, 0f);
-                yield return StartCoroutine(FadeObjectAlpha(tutorialVictoryTextObject, 0f, 1f));
-            }
-
-            yield return new WaitForSeconds(loadNextSceneDelay);
-
-            string destinationScene = GetDestinationSceneFromBoss();
-
-            if (SceneTransition.Instance != null)
-            {
-                yield return StartCoroutine(SceneTransition.Instance.PlayOutroAndDoAction(() =>
-                {
-                    if (GameManager.Instance != null)
-                        GameManager.Instance.CompleteTutorialAndGoToMap(destinationScene);
-                    else
-                        SceneManager.LoadScene(destinationScene);
-                }));
-            }
-            else
-            {
-                if (GameManager.Instance != null)
-                    GameManager.Instance.CompleteTutorialAndGoToMap(destinationScene);
-                else
-                    SceneManager.LoadScene(destinationScene);
-            }
         }
     }
 

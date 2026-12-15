@@ -104,7 +104,7 @@ GameObject:
   - component: {fileID: 6195875327544823741}
   - component: {fileID: 1164434225429199631}
   m_Layer: 0
-  m_Name: Boss
+  m_Name: Murr Sego
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -147,10 +147,10 @@ MonoBehaviour:
   spriteTransform: {fileID: 2849719097457892915}
   spriteRenderer: {fileID: 5104063493224198059}
   squashDuration: 0.1
-  attackScale: {x: 0.1, y: 0.1}
-  dashScale: {x: 0.1, y: 0.1}
-  impactScale: {x: 0.1, y: 0.1}
-  damageScale: {x: 0.1, y: 0.1}
+  attackScale: {x: 0.9, y: 0.9}
+  dashScale: {x: 0.95, y: 0.9}
+  impactScale: {x: 0.95, y: 0.9}
+  damageScale: {x: 0.95, y: 0.9}
 --- !u!114 &2590415788243739549
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -332,9 +332,7 @@ MonoBehaviour:
   jumpCollider: {fileID: 6497277134397714418}
   normalOutlineMaterial: {fileID: 2100000, guid: 7ff4ef38f55c55d48a7dc35b51dd73eb, type: 2}
   thinOutlineMaterial: {fileID: 2100000, guid: d5bef0da0e6f93f4993c548b14e9695a, type: 2}
-  victoryFadePanel: {fileID: 0}
-  victoryFadeDuration: 1.5
-  victorySceneName: VictoryScene
+  nextSceneAfterBoss: Cutscene
 --- !u!114 &71924309223557029
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -347,7 +345,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bcc5471e1dbe8c24bb6cf2829b92b514, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossFlightMovement
-  introDelay: 2
+  introDelay: 1.5
   startIntroPosition: {x: 0, y: 20}
   endIntroPosition: {x: 0, y: 3}
   introMoveDuration: 1.5
@@ -385,13 +383,13 @@ MonoBehaviour:
   normalAttacksBeforeDash: 5
   staggerChargeDuration: 1.2
   staggerChargeShakeIntensity: 0.05
-  staggerChargeBlinkColor: {r: 1, g: 0.6179246, b: 0.6179246, a: 1}
+  staggerChargeBlinkColor: {r: 1, g: 0.8349056, b: 0.8349056, a: 1}
   staggerChargeBlinkInterval: 0.05
   staggerDuration: 3.5
   staggerKnockbackForce: 3
   staggerKnockbackDuration: 0.35
   staggerKnockbackHeight: 0.5
-  maxTimeBetweenAttacks: 3.5
+  maxTimeBetweenAttacks: 2
   minTimeBetweenAttacks: 1
   arcAttackDuration: 1.2
   burstAttackDuration: 1.5
@@ -417,6 +415,8 @@ MonoBehaviour:
   circleWaveRotationOffset: 10
   minQueenBeeDashSpeed: 14
   maxQueenBeeDashSpeed: 24
+  dashPaperFlipDuration: 0.1
+  spriteFacesLeftByDefault: 0
   dashTrailRenderer: {fileID: 6796682790831637416}
   dashWaveAmplitude: 0.6
   dashImpactParticlesPrefab: {fileID: 4236202958813998823, guid: b5bf3054807f15b4a8d24189f3b99a9b, type: 3}
@@ -459,7 +459,7 @@ MonoBehaviour:
   deathBatParticlesPrefab: {fileID: 8879693362172605645, guid: 72cfccc989639c741b07f8f65bcfc7e5, type: 3}
   deathBatParticleCount: 5
   particleSpawnRadius: 1.5
-  lowHealthBlinkColor: {r: 1, g: 0.6179246, b: 0.6179246, a: 1}
+  lowHealthBlinkColor: {r: 1, g: 0.8352941, b: 0.8352941, a: 1}
   mediumHealthBlinkInterval: 0.65
   lowHealthBlinkInterval: 0.15
   leftLeanAngle: 8

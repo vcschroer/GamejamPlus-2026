@@ -178,12 +178,6 @@ public class BossHealth : MonoBehaviour
             }
         }
 
-        if (SceneManager.GetActiveScene().name == "Tutorial Game")
-        {
-            Destroy(gameObject);
-            return;
-        }
-
         if (core.Animator != null)
         {
             core.Animator.SetBool("IsIntro", false);
@@ -212,7 +206,10 @@ public class BossHealth : MonoBehaviour
 
         if (GameManager.Instance != null)
         {
-            GameManager.Instance.OnBossDefeated(nextScene);
+            if (SceneManager.GetActiveScene().name == "Tutorial Game")
+                GameManager.Instance.CompleteTutorialAndGoToMap(nextScene);
+            else
+                GameManager.Instance.OnBossDefeated(nextScene);
         }
         else
         {

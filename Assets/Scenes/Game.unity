@@ -8086,16 +8086,20 @@ PrefabInstance:
     m_TransformParent: {fileID: 1992045095}
     m_Modifications:
     - target: {fileID: 71924309223557029, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: introDelay
-      value: 1.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 71924309223557029, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: flightAreaCollider
       value: 
       objectReference: {fileID: 1881601372}
     - target: {fileID: 933093052283154934, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: m_Name
-      value: Boss
+      value: Murr Sego
+      objectReference: {fileID: 0}
+    - target: {fileID: 2068828388003130400, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 4.710234
+      objectReference: {fileID: 0}
+    - target: {fileID: 2068828388003130400, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4.6575003
       objectReference: {fileID: 0}
     - target: {fileID: 2068828388003130400, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8139,80 +8143,40 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2654092912204597596, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: dashScale.x
-      value: 0.15
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 2654092912204597596, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: dashScale.y
-      value: 0.1
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 2654092912204597596, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: attackScale.x
-      value: 0.1
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 2654092912204597596, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: attackScale.y
-      value: 0.1
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 2654092912204597596, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: damageScale.x
-      value: 0.15
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 2654092912204597596, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: damageScale.y
-      value: 0.1
+      value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 2654092912204597596, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: impactScale.x
-      value: 0.15
+      value: 0.95
       objectReference: {fileID: 0}
     - target: {fileID: 2654092912204597596, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: impactScale.y
-      value: 0.1
+      value: 0.9
       objectReference: {fileID: 0}
-    - target: {fileID: 6195875327544823741, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: lowHealthBlinkColor.b
-      value: 0.8352941
-      objectReference: {fileID: 0}
-    - target: {fileID: 6195875327544823741, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: lowHealthBlinkColor.g
-      value: 0.8352941
-      objectReference: {fileID: 0}
-    - target: {fileID: 7860126419820089786, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: victoryFadePanel
-      value: 
-      objectReference: {fileID: 1203566464}
     - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: groundPoint
       value: 
       objectReference: {fileID: 1525601569}
-    - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: dashPaperFlipDuration
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: maxTimeBetweenAttacks
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: normalAttacksBeforeDash
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: staggerChargeBlinkColor.b
-      value: 0.8349056
-      objectReference: {fileID: 0}
-    - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: staggerChargeBlinkColor.g
-      value: 0.8349056
-      objectReference: {fileID: 0}
-    - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: staggerChargeBlinkColor.r
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
-      propertyPath: staggerChargeShakeIntensity
-      value: 0.05
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
