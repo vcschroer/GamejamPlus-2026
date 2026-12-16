@@ -4,8 +4,17 @@ Shader "Custom/SpriteHullOutline"
     {
         [PerRendererData] _MainTex ("Sprite Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1,1,1,1)
-        _OutlineColor ("Outline Color", Color) = (1,1,1,1)
-        _OutlineThickness ("Outline Thickness", Range(1, 10)) = 5
+
+        [Header(Borda Interna Papel)]
+        _OutlineColor ("Inner Outline Color", Color) = (0.98, 0.96, 0.90, 1)
+        _OutlineThickness ("Inner Thickness", Range(0, 15)) = 5
+
+        [Header(Borda Externa Preta)]
+        _OuterBorderColor ("Outer Border Color", Color) = (0.1, 0.08, 0.08, 1)
+        _OuterBorderThickness ("Outer Border Thickness", Range(0, 8)) = 1.5
+
+        [Header(Suavizacao)]
+        _EdgeSoftness ("Edge Smoothness", Range(0.1, 3.0)) = 1.0
     }
 
     SubShader
@@ -48,6 +57,10 @@ Shader "Custom/SpriteHullOutline"
             fixed4 _Color;
             fixed4 _OutlineColor;
             float _OutlineThickness;
+            fixed4 _OuterBorderColor;
+            float _OuterBorderThickness;
+            float _EdgeSoftness;
+
             sampler2D _MainTex;
             float4 _MainTex_TexelSize;
 
@@ -64,38 +77,55 @@ Shader "Custom/SpriteHullOutline"
             {
                 fixed4 texColor = tex2D(_MainTex, IN.texcoord) * IN.color;
 
-                if (texColor.a > 0.1)
+                float innerRadius = _OutlineThickness;
+                float totalRadius = _OutlineThickness + _OuterBorderThickness;
+
+                if (totalRadius <= 0.001)
                 {
                     return texColor;
                 }
 
-                float alphaFound = 0;
-                float thick = _OutlineThickness;
+                float minDist = totalRadius + _EdgeSoftness + 1.0;
+                const int RINGS = 6;
+                const int SECTORS = 24;
+                float ringStep = totalRadius / (float)RINGS;
 
-                for (int x = -6; x <= 6; x++)
+                for (int r = 1; r <= RINGS; r++)
                 {
-                    for (int y = -6; y <= 6; y++)
-                    {
-                        if (x == 0 && y == 0) continue;
+                    float dist = r * ringStep;
+                    if (dist - ringStep > minDist) break;
 
-                        float2 offset = float2(x, y) * _MainTex_TexelSize.xy * (thick * 0.4);
+                    for (int s = 0; s < SECTORS; s++)
+                    {
+                        float angle = (6.2831853 * s) / (float)SECTORS;
+                        float2 dir = float2(cos(angle), sin(angle));
+                        float2 offset = dir * dist * _MainTex_TexelSize.xy;
+
                         float neighborAlpha = tex2D(_MainTex, IN.texcoord + offset).a;
-                        
-                        if (neighborAlpha > 0.1)
+                        if (neighborAlpha > 0.05)
                         {
-                            alphaFound = 1.0;
-                            break;
+                            float subPixelDist = dist + (1.0 - neighborAlpha) * ringStep;
+                            if (subPixelDist < minDist)
+                            {
+                                minDist = subPixelDist;
+                            }
                         }
                     }
-                    if (alphaFound > 0.0) break;
                 }
 
-                if (alphaFound > 0.0)
-                {
-                    return fixed4(_OutlineColor.rgb, _OutlineColor.a);
-                }
+                float aa = max(0.05, _EdgeSoftness * 0.5);
 
-                return texColor;
+                float outerMask = 1.0 - smoothstep(totalRadius - aa, totalRadius + aa, minDist);
+                float borderBlend = smoothstep(innerRadius - aa, innerRadius + aa, minDist);
+
+                fixed4 outlineCol = lerp(_OutlineColor, _OuterBorderColor, borderBlend);
+                outlineCol.a *= outerMask * IN.color.a;
+
+                float spriteMask = smoothstep(0.15, 0.55, texColor.a);
+                fixed4 finalColor = lerp(outlineCol, texColor, spriteMask);
+                finalColor.a = max(outlineCol.a, texColor.a);
+
+                return finalColor;
             }
             ENDCG
         }
