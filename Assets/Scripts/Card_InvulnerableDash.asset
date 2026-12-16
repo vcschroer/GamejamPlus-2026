@@ -18,5 +18,6 @@ MonoBehaviour:
   description: "Fica invulner\xE1vel a danos durante o dash (possui tempo de recarga)."
   intValue: 1
   cooldownValue: 2.5
-  cardArtwork: {fileID: 460635616559352624, guid: abc2852d5e77a9f448bc98f04da57590, type: 3}
-  icon: {fileID: 21300000, guid: c7c377f351b547041bdf74a566ccec6d, type: 3}
+  player1Icon: {fileID: -5874368923108816539, guid: 9eae14bcf1396c2408d523be458ef408, type: 3}
+  player2Icon: {fileID: -4515333797722726817, guid: 949ef92a428ff6346b23ea269104cb15, type: 3}
+  icon: {fileID: -5874368923108816539, guid: 9eae14bcf1396c2408d523be458ef408, type: 3}

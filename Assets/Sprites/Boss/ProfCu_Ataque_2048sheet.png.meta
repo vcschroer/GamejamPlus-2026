@@ -1,0 +1,1287 @@
+fileFormatVersion: 2
+guid: e855c6d4361fb254784ebe61119affc4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7913163727863703753
+    second: ProfCu_Ataque_2048sheet_0
+  - first:
+      213: 7587874345511255933
+    second: ProfCu_Ataque_2048sheet_1
+  - first:
+      213: -6998488163380243874
+    second: ProfCu_Ataque_2048sheet_2
+  - first:
+      213: 3542538225787549216
+    second: ProfCu_Ataque_2048sheet_3
+  - first:
+      213: -7180051020984934168
+    second: ProfCu_Ataque_2048sheet_4
+  - first:
+      213: -8122515103432972243
+    second: ProfCu_Ataque_2048sheet_5
+  - first:
+      213: -4599269907711444623
+    second: ProfCu_Ataque_2048sheet_6
+  - first:
+      213: 4745379270389341985
+    second: ProfCu_Ataque_2048sheet_7
+  - first:
+      213: 7325344944574975521
+    second: ProfCu_Ataque_2048sheet_8
+  - first:
+      213: -1736537464574556683
+    second: ProfCu_Ataque_2048sheet_9
+  - first:
+      213: -814345849579518874
+    second: ProfCu_Ataque_2048sheet_10
+  - first:
+      213: 2348330116365235197
+    second: ProfCu_Ataque_2048sheet_11
+  - first:
+      213: 7908560175590075974
+    second: ProfCu_Ataque_2048sheet_12
+  - first:
+      213: -3336630282126454814
+    second: ProfCu_Ataque_2048sheet_13
+  - first:
+      213: 4897459848612818001
+    second: ProfCu_Ataque_2048sheet_14
+  - first:
+      213: -7916823120499616699
+    second: ProfCu_Ataque_2048sheet_15
+  - first:
+      213: 506158887567466258
+    second: ProfCu_Ataque_2048sheet_16
+  - first:
+      213: -3589288206297390203
+    second: ProfCu_Ataque_2048sheet_17
+  - first:
+      213: 166836278716069181
+    second: ProfCu_Ataque_2048sheet_18
+  - first:
+      213: 3065172960311396643
+    second: ProfCu_Ataque_2048sheet_19
+  - first:
+      213: 6934593357185766338
+    second: ProfCu_Ataque_2048sheet_20
+  - first:
+      213: 2877810755772074921
+    second: ProfCu_Ataque_2048sheet_21
+  - first:
+      213: -7861861040315209388
+    second: ProfCu_Ataque_2048sheet_22
+  - first:
+      213: -5283841941868713997
+    second: ProfCu_Ataque_2048sheet_23
+  - first:
+      213: 2675463533476403614
+    second: ProfCu_Ataque_2048sheet_24
+  - first:
+      213: 6137679999908026674
+    second: ProfCu_Ataque_2048sheet_25
+  - first:
+      213: 4268444351611036647
+    second: ProfCu_Ataque_2048sheet_26
+  - first:
+      213: -6078376632029640184
+    second: ProfCu_Ataque_2048sheet_27
+  - first:
+      213: 1336351974059625039
+    second: ProfCu_Ataque_2048sheet_28
+  - first:
+      213: -5047315688563101169
+    second: ProfCu_Ataque_2048sheet_29
+  - first:
+      213: -2514059797123986814
+    second: ProfCu_Ataque_2048sheet_30
+  - first:
+      213: -9189918153589797833
+    second: ProfCu_Ataque_2048sheet_31
+  - first:
+      213: 6466527274627310551
+    second: ProfCu_Ataque_2048sheet_32
+  - first:
+      213: 103256184737589237
+    second: ProfCu_Ataque_2048sheet_33
+  - first:
+      213: -4828932515829248646
+    second: ProfCu_Ataque_2048sheet_34
+  - first:
+      213: -5700982715473346706
+    second: ProfCu_Ataque_2048sheet_35
+  - first:
+      213: 6646799420235086989
+    second: ProfCu_Ataque_2048sheet_36
+  - first:
+      213: -6978282676163752244
+    second: ProfCu_Ataque_2048sheet_37
+  - first:
+      213: 1458624511731610703
+    second: ProfCu_Ataque_2048sheet_38
+  - first:
+      213: 8600503178172862350
+    second: ProfCu_Ataque_2048sheet_39
+  - first:
+      213: 5194901964163121694
+    second: ProfCu_Ataque_2048sheet_40
+  - first:
+      213: -2659013416151794438
+    second: ProfCu_Ataque_2048sheet_41
+  - first:
+      213: -9023378093370637541
+    second: ProfCu_Ataque_2048sheet_42
+  - first:
+      213: 7817304549278231026
+    second: ProfCu_Ataque_2048sheet_43
+  - first:
+      213: -1607485797964808380
+    second: ProfCu_Ataque_2048sheet_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_0
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 6267
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c862d81c7431dd60800000000000000
+      internalID: 7913163727863703753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_1
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 6812
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7f7f74d38b8d4960800000000000000
+      internalID: 7587874345511255933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_2
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 6835
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52d1f0581060ee90800000000000000
+      internalID: -6998488163380243874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_3
+      rect:
+        serializedVersion: 2
+        x: 2579
+        y: 6267
+        width: 991
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0263f474fbf992130800000000000000
+      internalID: 3542538225787549216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_4
+      rect:
+        serializedVersion: 2
+        x: 3561
+        y: 6812
+        width: 14
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0230153a55b5c90800000000000000
+      internalID: -7180051020984934168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_5
+      rect:
+        serializedVersion: 2
+        x: 3567
+        y: 6835
+        width: 13
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28e1216c87074f80800000000000000
+      internalID: -8122515103432972243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_6
+      rect:
+        serializedVersion: 2
+        x: 4665
+        y: 6267
+        width: 984
+        height: 834
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17937bc036c1c20c0800000000000000
+      internalID: -4599269907711444623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_7
+      rect:
+        serializedVersion: 2
+        x: 5642
+        y: 6801
+        width: 15
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12f1f08ed49fad140800000000000000
+      internalID: 4745379270389341985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_8
+      rect:
+        serializedVersion: 2
+        x: 5649
+        y: 6824
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12e489e6a6ad8a560800000000000000
+      internalID: 7325344944574975521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_9
+      rect:
+        serializedVersion: 2
+        x: 6730
+        y: 6267
+        width: 1000
+        height: 817
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f540e4606496e7e0800000000000000
+      internalID: -1736537464574556683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_10
+      rect:
+        serializedVersion: 2
+        x: 7731
+        y: 6812
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 664cf7fa3ccd2b4f0800000000000000
+      internalID: -814345849579518874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_11
+      rect:
+        serializedVersion: 2
+        x: 7721
+        y: 6790
+        width: 16
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df33d418cc1f69020800000000000000
+      internalID: 2348330116365235197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_12
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 4219
+        width: 997
+        height: 821
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64ee8de0499d0cd60800000000000000
+      internalID: 7908560175590075974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_13
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 4745
+        width: 16
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef8a07cf68e1b1d0800000000000000
+      internalID: -3336630282126454814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1583
+        y: 4767
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15c2e42d8c547f340800000000000000
+      internalID: 4897459848612818001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_15
+      rect:
+        serializedVersion: 2
+        x: 2631
+        y: 4219
+        width: 995
+        height: 825
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5445509215bc12290800000000000000
+      internalID: -7916823120499616699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_16
+      rect:
+        serializedVersion: 2
+        x: 3618
+        y: 4747
+        width: 15
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21f9d5593dc360700800000000000000
+      internalID: 506158887567466258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_17
+      rect:
+        serializedVersion: 2
+        x: 3627
+        y: 4769
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583252ba469403ec0800000000000000
+      internalID: -3589288206297390203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_18
+      rect:
+        serializedVersion: 2
+        x: 4677
+        y: 4219
+        width: 993
+        height: 828
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d35f48826b8b05200800000000000000
+      internalID: 166836278716069181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_19
+      rect:
+        serializedVersion: 2
+        x: 5662
+        y: 4750
+        width: 16
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3294e72419ea98a20800000000000000
+      internalID: 3065172960311396643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_20
+      rect:
+        serializedVersion: 2
+        x: 5671
+        y: 4772
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c357d4daef9c3060800000000000000
+      internalID: 6934593357185766338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_21
+      rect:
+        serializedVersion: 2
+        x: 6724
+        y: 4219
+        width: 991
+        height: 832
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9abc79492a900f720800000000000000
+      internalID: 2877810755772074921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_22
+      rect:
+        serializedVersion: 2
+        x: 7706
+        y: 4752
+        width: 16
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 459678aa90f05e290800000000000000
+      internalID: -7861861040315209388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_23
+      rect:
+        serializedVersion: 2
+        x: 7715
+        y: 4774
+        width: 12
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f7ea95bfb50ca6b0800000000000000
+      internalID: -5283841941868713997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_24
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 2171
+        width: 988
+        height: 836
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e995f5298e7212520800000000000000
+      internalID: 2675463533476403614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_25
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 2707
+        width: 16
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239998be07b6d2550800000000000000
+      internalID: 6137679999908026674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_26
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 2729
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e36c49c58f8c3b30800000000000000
+      internalID: 4268444351611036647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_27
+      rect:
+        serializedVersion: 2
+        x: 2624
+        y: 2171
+        width: 986
+        height: 840
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a86d468a445aba0800000000000000
+      internalID: -6078376632029640184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_28
+      rect:
+        serializedVersion: 2
+        x: 3603
+        y: 2709
+        width: 15
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a47b44a0dab8210800000000000000
+      internalID: 1336351974059625039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_29
+      rect:
+        serializedVersion: 2
+        x: 3611
+        y: 2731
+        width: 12
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f02b0f18f1554f9b0800000000000000
+      internalID: -5047315688563101169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_30
+      rect:
+        serializedVersion: 2
+        x: 4670
+        y: 2171
+        width: 984
+        height: 843
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a85504fe34c1dd0800000000000000
+      internalID: -2514059797123986814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_31
+      rect:
+        serializedVersion: 2
+        x: 5647
+        y: 2711
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ccd5c212ad67080800000000000000
+      internalID: -9189918153589797833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_32
+      rect:
+        serializedVersion: 2
+        x: 5654
+        y: 2734
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d3298e8b48bdb950800000000000000
+      internalID: 6466527274627310551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_33
+      rect:
+        serializedVersion: 2
+        x: 6714
+        y: 2171
+        width: 988
+        height: 847
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f76524f3f6de6100800000000000000
+      internalID: 103256184737589237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_34
+      rect:
+        serializedVersion: 2
+        x: 7691
+        y: 2714
+        width: 15
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d0aad267f2cfcb0800000000000000
+      internalID: -4828932515829248646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_35
+      rect:
+        serializedVersion: 2
+        x: 7700
+        y: 2736
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6fb195ec6a02e0b0800000000000000
+      internalID: -5700982715473346706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_36
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 123
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c72604bdc2e3c50800000000000000
+      internalID: 6646799420235086989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_37
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 668
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cce4ff8e0e8282f90800000000000000
+      internalID: -6978282676163752244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_38
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 691
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44b07ae3431e3410800000000000000
+      internalID: 1458624511731610703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_39
+      rect:
+        serializedVersion: 2
+        x: 2614
+        y: 123
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f8c98b2102b5770800000000000000
+      internalID: 8600503178172862350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_40
+      rect:
+        serializedVersion: 2
+        x: 3591
+        y: 668
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e120ce800dff71840800000000000000
+      internalID: 5194901964163121694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_41
+      rect:
+        serializedVersion: 2
+        x: 3598
+        y: 691
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc3645d269491bd0800000000000000
+      internalID: -2659013416151794438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_42
+      rect:
+        serializedVersion: 2
+        x: 4662
+        y: 123
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b130a969e6586c280800000000000000
+      internalID: -9023378093370637541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_43
+      rect:
+        serializedVersion: 2
+        x: 5639
+        y: 668
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f926c8d115ac7c60800000000000000
+      internalID: 7817304549278231026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Ataque_2048sheet_44
+      rect:
+        serializedVersion: 2
+        x: 5646
+        y: 691
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f72defe2011b9e0800000000000000
+      internalID: -1607485797964808380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ProfCu_Ataque_2048sheet_0: 7913163727863703753
+      ProfCu_Ataque_2048sheet_1: 7587874345511255933
+      ProfCu_Ataque_2048sheet_10: -814345849579518874
+      ProfCu_Ataque_2048sheet_11: 2348330116365235197
+      ProfCu_Ataque_2048sheet_12: 7908560175590075974
+      ProfCu_Ataque_2048sheet_13: -3336630282126454814
+      ProfCu_Ataque_2048sheet_14: 4897459848612818001
+      ProfCu_Ataque_2048sheet_15: -7916823120499616699
+      ProfCu_Ataque_2048sheet_16: 506158887567466258
+      ProfCu_Ataque_2048sheet_17: -3589288206297390203
+      ProfCu_Ataque_2048sheet_18: 166836278716069181
+      ProfCu_Ataque_2048sheet_19: 3065172960311396643
+      ProfCu_Ataque_2048sheet_2: -6998488163380243874
+      ProfCu_Ataque_2048sheet_20: 6934593357185766338
+      ProfCu_Ataque_2048sheet_21: 2877810755772074921
+      ProfCu_Ataque_2048sheet_22: -7861861040315209388
+      ProfCu_Ataque_2048sheet_23: -5283841941868713997
+      ProfCu_Ataque_2048sheet_24: 2675463533476403614
+      ProfCu_Ataque_2048sheet_25: 6137679999908026674
+      ProfCu_Ataque_2048sheet_26: 4268444351611036647
+      ProfCu_Ataque_2048sheet_27: -6078376632029640184
+      ProfCu_Ataque_2048sheet_28: 1336351974059625039
+      ProfCu_Ataque_2048sheet_29: -5047315688563101169
+      ProfCu_Ataque_2048sheet_3: 3542538225787549216
+      ProfCu_Ataque_2048sheet_30: -2514059797123986814
+      ProfCu_Ataque_2048sheet_31: -9189918153589797833
+      ProfCu_Ataque_2048sheet_32: 6466527274627310551
+      ProfCu_Ataque_2048sheet_33: 103256184737589237
+      ProfCu_Ataque_2048sheet_34: -4828932515829248646
+      ProfCu_Ataque_2048sheet_35: -5700982715473346706
+      ProfCu_Ataque_2048sheet_36: 6646799420235086989
+      ProfCu_Ataque_2048sheet_37: -6978282676163752244
+      ProfCu_Ataque_2048sheet_38: 1458624511731610703
+      ProfCu_Ataque_2048sheet_39: 8600503178172862350
+      ProfCu_Ataque_2048sheet_4: -7180051020984934168
+      ProfCu_Ataque_2048sheet_40: 5194901964163121694
+      ProfCu_Ataque_2048sheet_41: -2659013416151794438
+      ProfCu_Ataque_2048sheet_42: -9023378093370637541
+      ProfCu_Ataque_2048sheet_43: 7817304549278231026
+      ProfCu_Ataque_2048sheet_44: -1607485797964808380
+      ProfCu_Ataque_2048sheet_5: -8122515103432972243
+      ProfCu_Ataque_2048sheet_6: -4599269907711444623
+      ProfCu_Ataque_2048sheet_7: 4745379270389341985
+      ProfCu_Ataque_2048sheet_8: 7325344944574975521
+      ProfCu_Ataque_2048sheet_9: -1736537464574556683
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

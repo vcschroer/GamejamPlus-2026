@@ -1,0 +1,2145 @@
+fileFormatVersion: 2
+guid: 1e5134ecd07512745a82873a38d78cef
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7290592419042625704
+    second: ProfCu_Pulo_2048sheet_0
+  - first:
+      213: -7860557083279393779
+    second: ProfCu_Pulo_2048sheet_1
+  - first:
+      213: -5821955217361135091
+    second: ProfCu_Pulo_2048sheet_2
+  - first:
+      213: 4723941096934660132
+    second: ProfCu_Pulo_2048sheet_3
+  - first:
+      213: 6112356853902834276
+    second: ProfCu_Pulo_2048sheet_4
+  - first:
+      213: 8006334034411769879
+    second: ProfCu_Pulo_2048sheet_5
+  - first:
+      213: -1729467417994563925
+    second: ProfCu_Pulo_2048sheet_6
+  - first:
+      213: -6058273669006220072
+    second: ProfCu_Pulo_2048sheet_7
+  - first:
+      213: 8954862033548682536
+    second: ProfCu_Pulo_2048sheet_8
+  - first:
+      213: 9161556665015709617
+    second: ProfCu_Pulo_2048sheet_9
+  - first:
+      213: 362971024199657948
+    second: ProfCu_Pulo_2048sheet_10
+  - first:
+      213: 3363601372920502955
+    second: ProfCu_Pulo_2048sheet_11
+  - first:
+      213: -1177505676610055370
+    second: ProfCu_Pulo_2048sheet_12
+  - first:
+      213: -2494141644930923958
+    second: ProfCu_Pulo_2048sheet_13
+  - first:
+      213: -5664801667852131309
+    second: ProfCu_Pulo_2048sheet_14
+  - first:
+      213: -4184030734644132503
+    second: ProfCu_Pulo_2048sheet_15
+  - first:
+      213: 4814835377709585100
+    second: ProfCu_Pulo_2048sheet_16
+  - first:
+      213: -6670942780602474538
+    second: ProfCu_Pulo_2048sheet_17
+  - first:
+      213: 4318024299049164733
+    second: ProfCu_Pulo_2048sheet_18
+  - first:
+      213: 3880008744446386239
+    second: ProfCu_Pulo_2048sheet_19
+  - first:
+      213: 7971434523135655627
+    second: ProfCu_Pulo_2048sheet_20
+  - first:
+      213: 8579450738752042861
+    second: ProfCu_Pulo_2048sheet_21
+  - first:
+      213: -7827435587052185694
+    second: ProfCu_Pulo_2048sheet_22
+  - first:
+      213: 8797773911018492140
+    second: ProfCu_Pulo_2048sheet_23
+  - first:
+      213: 1978004973337394672
+    second: ProfCu_Pulo_2048sheet_24
+  - first:
+      213: -4383113072761274049
+    second: ProfCu_Pulo_2048sheet_25
+  - first:
+      213: -323592172792321933
+    second: ProfCu_Pulo_2048sheet_26
+  - first:
+      213: -1983638207645450323
+    second: ProfCu_Pulo_2048sheet_27
+  - first:
+      213: 6996912244837546135
+    second: ProfCu_Pulo_2048sheet_28
+  - first:
+      213: 2179524051470830914
+    second: ProfCu_Pulo_2048sheet_29
+  - first:
+      213: 4766198671093687604
+    second: ProfCu_Pulo_2048sheet_30
+  - first:
+      213: -3211938032503475522
+    second: ProfCu_Pulo_2048sheet_31
+  - first:
+      213: 4687631208196696300
+    second: ProfCu_Pulo_2048sheet_32
+  - first:
+      213: -3647260729662048780
+    second: ProfCu_Pulo_2048sheet_33
+  - first:
+      213: -7790294462121035145
+    second: ProfCu_Pulo_2048sheet_34
+  - first:
+      213: -7368237618681646597
+    second: ProfCu_Pulo_2048sheet_35
+  - first:
+      213: -4803008320270552365
+    second: ProfCu_Pulo_2048sheet_36
+  - first:
+      213: 4090574005171077408
+    second: ProfCu_Pulo_2048sheet_37
+  - first:
+      213: 453926299595041615
+    second: ProfCu_Pulo_2048sheet_38
+  - first:
+      213: 6674407860979956969
+    second: ProfCu_Pulo_2048sheet_39
+  - first:
+      213: -5813338366846155417
+    second: ProfCu_Pulo_2048sheet_40
+  - first:
+      213: -8585531002006032543
+    second: ProfCu_Pulo_2048sheet_41
+  - first:
+      213: -4454123754733771278
+    second: ProfCu_Pulo_2048sheet_42
+  - first:
+      213: 7635553750390059658
+    second: ProfCu_Pulo_2048sheet_43
+  - first:
+      213: -491141212030620974
+    second: ProfCu_Pulo_2048sheet_44
+  - first:
+      213: -6381565754693169953
+    second: ProfCu_Pulo_2048sheet_45
+  - first:
+      213: 7691179452212959601
+    second: ProfCu_Pulo_2048sheet_46
+  - first:
+      213: -5112915487998184411
+    second: ProfCu_Pulo_2048sheet_47
+  - first:
+      213: -8378794439948742987
+    second: ProfCu_Pulo_2048sheet_48
+  - first:
+      213: -523197791667605913
+    second: ProfCu_Pulo_2048sheet_49
+  - first:
+      213: 7335293921020532849
+    second: ProfCu_Pulo_2048sheet_50
+  - first:
+      213: -1424769436075383526
+    second: ProfCu_Pulo_2048sheet_51
+  - first:
+      213: -3195410845064613572
+    second: ProfCu_Pulo_2048sheet_52
+  - first:
+      213: -6832957640503678363
+    second: ProfCu_Pulo_2048sheet_53
+  - first:
+      213: 1209051731356419322
+    second: ProfCu_Pulo_2048sheet_54
+  - first:
+      213: 2647266246035301012
+    second: ProfCu_Pulo_2048sheet_55
+  - first:
+      213: -4616687548224314359
+    second: ProfCu_Pulo_2048sheet_56
+  - first:
+      213: -7679493093514903582
+    second: ProfCu_Pulo_2048sheet_57
+  - first:
+      213: 2685943838280022884
+    second: ProfCu_Pulo_2048sheet_58
+  - first:
+      213: -8518079165418326268
+    second: ProfCu_Pulo_2048sheet_59
+  - first:
+      213: 711106752517559247
+    second: ProfCu_Pulo_2048sheet_60
+  - first:
+      213: -457758070393351850
+    second: ProfCu_Pulo_2048sheet_61
+  - first:
+      213: 2634013555903058825
+    second: ProfCu_Pulo_2048sheet_62
+  - first:
+      213: 2813313677760466043
+    second: ProfCu_Pulo_2048sheet_63
+  - first:
+      213: -1536538402165318578
+    second: ProfCu_Pulo_2048sheet_64
+  - first:
+      213: 5652945974284114859
+    second: ProfCu_Pulo_2048sheet_65
+  - first:
+      213: -8598909762702522327
+    second: ProfCu_Pulo_2048sheet_66
+  - first:
+      213: 3597832883524973733
+    second: ProfCu_Pulo_2048sheet_67
+  - first:
+      213: 2633237178435149605
+    second: ProfCu_Pulo_2048sheet_68
+  - first:
+      213: -2537461683426577613
+    second: ProfCu_Pulo_2048sheet_69
+  - first:
+      213: 1944274049019428976
+    second: ProfCu_Pulo_2048sheet_70
+  - first:
+      213: 2271561274924560696
+    second: ProfCu_Pulo_2048sheet_71
+  - first:
+      213: 1945320607896165943
+    second: ProfCu_Pulo_2048sheet_72
+  - first:
+      213: -4259535261320811103
+    second: ProfCu_Pulo_2048sheet_73
+  - first:
+      213: 3016382141807214872
+    second: ProfCu_Pulo_2048sheet_74
+  - first:
+      213: -2929939467569445132
+    second: ProfCu_Pulo_2048sheet_75
+  - first:
+      213: -2656126327689222059
+    second: ProfCu_Pulo_2048sheet_76
+  - first:
+      213: -1330932009066300755
+    second: ProfCu_Pulo_2048sheet_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_0
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 6267
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 857fec472dc92da90800000000000000
+      internalID: -7290592419042625704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_1
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 6835
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c7372daf0b9e290800000000000000
+      internalID: -7860557083279393779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_2
+      rect:
+        serializedVersion: 2
+        x: 2614
+        y: 6267
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a15fa6392443fa0800000000000000
+      internalID: -5821955217361135091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_3
+      rect:
+        serializedVersion: 2
+        x: 3598
+        y: 6835
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428d8ae266fce8140800000000000000
+      internalID: 4723941096934660132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_4
+      rect:
+        serializedVersion: 2
+        x: 4662
+        y: 6267
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46a7d498c2473d450800000000000000
+      internalID: 6112356853902834276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_5
+      rect:
+        serializedVersion: 2
+        x: 5639
+        y: 6830
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710db3a82663c1f60800000000000000
+      internalID: 8006334034411769879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_6
+      rect:
+        serializedVersion: 2
+        x: 5646
+        y: 6853
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae62d3eb82bff7e0800000000000000
+      internalID: -1729467417994563925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_7
+      rect:
+        serializedVersion: 2
+        x: 6644
+        y: 6253
+        width: 1108
+        height: 833
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d428c63230bceba0800000000000000
+      internalID: -6058273669006220072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_8
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 6812
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8252d4a139f064c70800000000000000
+      internalID: 8954862033548682536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_9
+      rect:
+        serializedVersion: 2
+        x: 3591
+        y: 6812
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bfafdf2f33642f70800000000000000
+      internalID: 9161556665015709617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_10
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 6572
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd92e213938890500800000000000000
+      internalID: 362971024199657948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_11
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 6574
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baa51f6a0a9edae20800000000000000
+      internalID: 3363601372920502955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_12
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 6568
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633d6a863d8a8afe0800000000000000
+      internalID: -1177505676610055370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_13
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 6572
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4242627367036dd0800000000000000
+      internalID: -2494141644930923958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_14
+      rect:
+        serializedVersion: 2
+        x: 2068
+        y: 6574
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31422a085e49261b0800000000000000
+      internalID: -5664801667852131309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_15
+      rect:
+        serializedVersion: 2
+        x: 2073
+        y: 6568
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 965483cf6365fe5c0800000000000000
+      internalID: -4184030734644132503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_16
+      rect:
+        serializedVersion: 2
+        x: 4113
+        y: 6572
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc21d54144bb1d240800000000000000
+      internalID: 4814835377709585100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_17
+      rect:
+        serializedVersion: 2
+        x: 4116
+        y: 6574
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6df9b3d92ec0c63a0800000000000000
+      internalID: -6670942780602474538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_18
+      rect:
+        serializedVersion: 2
+        x: 4121
+        y: 6568
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf945cd834bceb30800000000000000
+      internalID: 4318024299049164733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_19
+      rect:
+        serializedVersion: 2
+        x: 6164
+        y: 6551
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30e22a556f88d530800000000000000
+      internalID: 3880008744446386239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_20
+      rect:
+        serializedVersion: 2
+        x: 6161
+        y: 6549
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce39cdd67930ae60800000000000000
+      internalID: 7971434523135655627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_21
+      rect:
+        serializedVersion: 2
+        x: 6169
+        y: 6545
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d673743bdf4501770800000000000000
+      internalID: 8579450738752042861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_22
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 4205
+        width: 1108
+        height: 833
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a7d08b1ecc5f5390800000000000000
+      internalID: -7827435587052185694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_23
+      rect:
+        serializedVersion: 2
+        x: 2634
+        y: 4216
+        width: 964
+        height: 907
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0d47c62c8f71a70800000000000000
+      internalID: 8797773911018492140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_24
+      rect:
+        serializedVersion: 2
+        x: 3591
+        y: 4824
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd3bb71b09437b10800000000000000
+      internalID: 1978004973337394672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_25
+      rect:
+        serializedVersion: 2
+        x: 3598
+        y: 4847
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3181bf02ed0c23c0800000000000000
+      internalID: -4383113072761274049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_26
+      rect:
+        serializedVersion: 2
+        x: 4682
+        y: 4216
+        width: 964
+        height: 907
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 378ed9022ae528bf0800000000000000
+      internalID: -323592172792321933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_27
+      rect:
+        serializedVersion: 2
+        x: 6730
+        y: 4216
+        width: 964
+        height: 907
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf76665f83b874e0800000000000000
+      internalID: -1983638207645450323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_28
+      rect:
+        serializedVersion: 2
+        x: 5639
+        y: 4788
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7987f1e8d960a1160800000000000000
+      internalID: 6996912244837546135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_29
+      rect:
+        serializedVersion: 2
+        x: 5646
+        y: 4811
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24dc653c3993f3e10800000000000000
+      internalID: 2179524051470830914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_30
+      rect:
+        serializedVersion: 2
+        x: 7687
+        y: 4788
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4356a7f5070f42240800000000000000
+      internalID: 4766198671093687604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_31
+      rect:
+        serializedVersion: 2
+        x: 7694
+        y: 4811
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb230148067ec63d0800000000000000
+      internalID: -3211938032503475522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_32
+      rect:
+        serializedVersion: 2
+        x: 4113
+        y: 4613
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce8699a6fbfcd0140800000000000000
+      internalID: 4687631208196696300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_33
+      rect:
+        serializedVersion: 2
+        x: 4116
+        y: 4615
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5f24db0b3526dc0800000000000000
+      internalID: -3647260729662048780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_34
+      rect:
+        serializedVersion: 2
+        x: 4121
+        y: 4609
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77a3591267053e390800000000000000
+      internalID: -7790294462121035145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_35
+      rect:
+        serializedVersion: 2
+        x: 6164
+        y: 4593
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf17fc5ace2ceb990800000000000000
+      internalID: -7368237618681646597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_36
+      rect:
+        serializedVersion: 2
+        x: 6161
+        y: 4591
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d237015169485db0800000000000000
+      internalID: -4803008320270552365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_37
+      rect:
+        serializedVersion: 2
+        x: 6169
+        y: 4587
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0214ba98263a4c830800000000000000
+      internalID: 4090574005171077408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_38
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 4546
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4be191809bac4600800000000000000
+      internalID: 453926299595041615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_39
+      rect:
+        serializedVersion: 2
+        x: 2068
+        y: 4548
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecf8c7469240ac50800000000000000
+      internalID: 6674407860979956969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_40
+      rect:
+        serializedVersion: 2
+        x: 2073
+        y: 4541
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7654cf44e8fd25fa0800000000000000
+      internalID: -5813338366846155417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_41
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 4478
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16fa351ba011ad880800000000000000
+      internalID: -8585531002006032543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_42
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 4480
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5e6754b06cf22c0800000000000000
+      internalID: -4454123754733771278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_43
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 4474
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a82b66b5eafe6f960800000000000000
+      internalID: 7635553750390059658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_44
+      rect:
+        serializedVersion: 2
+        x: 2626
+        y: 4361
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2da2c5a7bad1f29f0800000000000000
+      internalID: -491141212030620974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_45
+      rect:
+        serializedVersion: 2
+        x: 4674
+        y: 4361
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc47b0d1cf1077a0800000000000000
+      internalID: -6381565754693169953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_46
+      rect:
+        serializedVersion: 2
+        x: 6722
+        y: 4361
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 179dfe056fe8cba60800000000000000
+      internalID: 7691179452212959601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_47
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 2168
+        width: 964
+        height: 907
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524764bf3764b09b0800000000000000
+      internalID: -5112915487998184411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_48
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 2740
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5be46d089da88bb80800000000000000
+      internalID: -8378794439948742987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_49
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 2763
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e2268616a3db8f0800000000000000
+      internalID: -523197791667605913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_50
+      rect:
+        serializedVersion: 2
+        x: 2614
+        y: 2171
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178d28505f23cc560800000000000000
+      internalID: 7335293921020532849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_51
+      rect:
+        serializedVersion: 2
+        x: 3598
+        y: 2739
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a15a4e32fb33a3ce0800000000000000
+      internalID: -1424769436075383526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_52
+      rect:
+        serializedVersion: 2
+        x: 4662
+        y: 2171
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c313e7434ce97a3d0800000000000000
+      internalID: -3195410845064613572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_53
+      rect:
+        serializedVersion: 2
+        x: 5646
+        y: 2739
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56aac708a357c21a0800000000000000
+      internalID: -6832957640503678363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_54
+      rect:
+        serializedVersion: 2
+        x: 6710
+        y: 2171
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af40292d42a67c010800000000000000
+      internalID: 1209051731356419322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_55
+      rect:
+        serializedVersion: 2
+        x: 7694
+        y: 2739
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 492e0dcff9afcb420800000000000000
+      internalID: 2647266246035301012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_56
+      rect:
+        serializedVersion: 2
+        x: 3591
+        y: 2716
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904ee19922b3eefb0800000000000000
+      internalID: -4616687548224314359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_57
+      rect:
+        serializedVersion: 2
+        x: 5639
+        y: 2716
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef7af918b5fc6590800000000000000
+      internalID: -7679493093514903582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_58
+      rect:
+        serializedVersion: 2
+        x: 7687
+        y: 2716
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b745fa0b3664520800000000000000
+      internalID: 2685943838280022884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_59
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 2521
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 407b5983124b9c980800000000000000
+      internalID: -8518079165418326268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_60
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 2523
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc3d035e2db5ed900800000000000000
+      internalID: 711106752517559247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_61
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 2516
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 651d225d577b5a9f0800000000000000
+      internalID: -457758070393351850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_62
+      rect:
+        serializedVersion: 2
+        x: 2068
+        y: 2500
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9835a2d9f55ed8420800000000000000
+      internalID: 2634013555903058825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_63
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 2498
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7c09a462e5ea0720800000000000000
+      internalID: 2813313677760466043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_64
+      rect:
+        serializedVersion: 2
+        x: 2073
+        y: 2494
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4c9033d67e1daae0800000000000000
+      internalID: -1536538402165318578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_65
+      rect:
+        serializedVersion: 2
+        x: 4116
+        y: 2478
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: babddabb96c437e40800000000000000
+      internalID: 5652945974284114859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_66
+      rect:
+        serializedVersion: 2
+        x: 6164
+        y: 2478
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9284a7a31298aa880800000000000000
+      internalID: -8598909762702522327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_67
+      rect:
+        serializedVersion: 2
+        x: 4113
+        y: 2476
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4b9b702f11ee130800000000000000
+      internalID: 3597832883524973733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_68
+      rect:
+        serializedVersion: 2
+        x: 4121
+        y: 2472
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f9af523432b8420800000000000000
+      internalID: 2633237178435149605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_69
+      rect:
+        serializedVersion: 2
+        x: 6161
+        y: 2476
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 333b1300b0029ccd0800000000000000
+      internalID: -2537461683426577613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_70
+      rect:
+        serializedVersion: 2
+        x: 6169
+        y: 2472
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07040d542f27bfa10800000000000000
+      internalID: 1944274049019428976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_71
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 2313
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831796db1f4368f10800000000000000
+      internalID: 2271561274924560696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_72
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 123
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73ed5ef39ca2ffa10800000000000000
+      internalID: 1945320607896165943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_73
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 668
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ade8b07f3713e4c0800000000000000
+      internalID: -4259535261320811103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_74
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 691
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811404593975cd920800000000000000
+      internalID: 3016382141807214872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_75
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 428
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f64026e393c657d0800000000000000
+      internalID: -2929939467569445132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_76
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 430
+        width: 27
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558658f7d2b832bd0800000000000000
+      internalID: -2656126327689222059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Pulo_2048sheet_77
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 424
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daaf76ba364978de0800000000000000
+      internalID: -1330932009066300755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ProfCu_Pulo_2048sheet_0: -7290592419042625704
+      ProfCu_Pulo_2048sheet_1: -7860557083279393779
+      ProfCu_Pulo_2048sheet_10: 362971024199657948
+      ProfCu_Pulo_2048sheet_11: 3363601372920502955
+      ProfCu_Pulo_2048sheet_12: -1177505676610055370
+      ProfCu_Pulo_2048sheet_13: -2494141644930923958
+      ProfCu_Pulo_2048sheet_14: -5664801667852131309
+      ProfCu_Pulo_2048sheet_15: -4184030734644132503
+      ProfCu_Pulo_2048sheet_16: 4814835377709585100
+      ProfCu_Pulo_2048sheet_17: -6670942780602474538
+      ProfCu_Pulo_2048sheet_18: 4318024299049164733
+      ProfCu_Pulo_2048sheet_19: 3880008744446386239
+      ProfCu_Pulo_2048sheet_2: -5821955217361135091
+      ProfCu_Pulo_2048sheet_20: 7971434523135655627
+      ProfCu_Pulo_2048sheet_21: 8579450738752042861
+      ProfCu_Pulo_2048sheet_22: -7827435587052185694
+      ProfCu_Pulo_2048sheet_23: 8797773911018492140
+      ProfCu_Pulo_2048sheet_24: 1978004973337394672
+      ProfCu_Pulo_2048sheet_25: -4383113072761274049
+      ProfCu_Pulo_2048sheet_26: -323592172792321933
+      ProfCu_Pulo_2048sheet_27: -1983638207645450323
+      ProfCu_Pulo_2048sheet_28: 6996912244837546135
+      ProfCu_Pulo_2048sheet_29: 2179524051470830914
+      ProfCu_Pulo_2048sheet_3: 4723941096934660132
+      ProfCu_Pulo_2048sheet_30: 4766198671093687604
+      ProfCu_Pulo_2048sheet_31: -3211938032503475522
+      ProfCu_Pulo_2048sheet_32: 4687631208196696300
+      ProfCu_Pulo_2048sheet_33: -3647260729662048780
+      ProfCu_Pulo_2048sheet_34: -7790294462121035145
+      ProfCu_Pulo_2048sheet_35: -7368237618681646597
+      ProfCu_Pulo_2048sheet_36: -4803008320270552365
+      ProfCu_Pulo_2048sheet_37: 4090574005171077408
+      ProfCu_Pulo_2048sheet_38: 453926299595041615
+      ProfCu_Pulo_2048sheet_39: 6674407860979956969
+      ProfCu_Pulo_2048sheet_4: 6112356853902834276
+      ProfCu_Pulo_2048sheet_40: -5813338366846155417
+      ProfCu_Pulo_2048sheet_41: -8585531002006032543
+      ProfCu_Pulo_2048sheet_42: -4454123754733771278
+      ProfCu_Pulo_2048sheet_43: 7635553750390059658
+      ProfCu_Pulo_2048sheet_44: -491141212030620974
+      ProfCu_Pulo_2048sheet_45: -6381565754693169953
+      ProfCu_Pulo_2048sheet_46: 7691179452212959601
+      ProfCu_Pulo_2048sheet_47: -5112915487998184411
+      ProfCu_Pulo_2048sheet_48: -8378794439948742987
+      ProfCu_Pulo_2048sheet_49: -523197791667605913
+      ProfCu_Pulo_2048sheet_5: 8006334034411769879
+      ProfCu_Pulo_2048sheet_50: 7335293921020532849
+      ProfCu_Pulo_2048sheet_51: -1424769436075383526
+      ProfCu_Pulo_2048sheet_52: -3195410845064613572
+      ProfCu_Pulo_2048sheet_53: -6832957640503678363
+      ProfCu_Pulo_2048sheet_54: 1209051731356419322
+      ProfCu_Pulo_2048sheet_55: 2647266246035301012
+      ProfCu_Pulo_2048sheet_56: -4616687548224314359
+      ProfCu_Pulo_2048sheet_57: -7679493093514903582
+      ProfCu_Pulo_2048sheet_58: 2685943838280022884
+      ProfCu_Pulo_2048sheet_59: -8518079165418326268
+      ProfCu_Pulo_2048sheet_6: -1729467417994563925
+      ProfCu_Pulo_2048sheet_60: 711106752517559247
+      ProfCu_Pulo_2048sheet_61: -457758070393351850
+      ProfCu_Pulo_2048sheet_62: 2634013555903058825
+      ProfCu_Pulo_2048sheet_63: 2813313677760466043
+      ProfCu_Pulo_2048sheet_64: -1536538402165318578
+      ProfCu_Pulo_2048sheet_65: 5652945974284114859
+      ProfCu_Pulo_2048sheet_66: -8598909762702522327
+      ProfCu_Pulo_2048sheet_67: 3597832883524973733
+      ProfCu_Pulo_2048sheet_68: 2633237178435149605
+      ProfCu_Pulo_2048sheet_69: -2537461683426577613
+      ProfCu_Pulo_2048sheet_7: -6058273669006220072
+      ProfCu_Pulo_2048sheet_70: 1944274049019428976
+      ProfCu_Pulo_2048sheet_71: 2271561274924560696
+      ProfCu_Pulo_2048sheet_72: 1945320607896165943
+      ProfCu_Pulo_2048sheet_73: -4259535261320811103
+      ProfCu_Pulo_2048sheet_74: 3016382141807214872
+      ProfCu_Pulo_2048sheet_75: -2929939467569445132
+      ProfCu_Pulo_2048sheet_76: -2656126327689222059
+      ProfCu_Pulo_2048sheet_77: -1330932009066300755
+      ProfCu_Pulo_2048sheet_8: 8954862033548682536
+      ProfCu_Pulo_2048sheet_9: 9161556665015709617
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

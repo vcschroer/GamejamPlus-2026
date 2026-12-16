@@ -54,6 +54,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
     [SerializeField] private int minArcProjectiles = 1;
     [SerializeField] private int maxArcProjectiles = 3;
     [SerializeField] private float arcWindupDuration = 0.45f;
+    [SerializeField] private float arcAttackAnimHoldTime = 0.75f;
     [SerializeField] private float arcProjectileGravityScale = 1.6f;
     [SerializeField] private float minArcFlightTime = 1.05f;
     [SerializeField] private float maxArcFlightTime = 1.45f;
@@ -70,6 +71,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
     [SerializeField] private ParticleSystem jumpImpactParticlesPrefab;
     [SerializeField] private int jumpImpactParticleCount = 3;
     [SerializeField] private float jumpParticleLineSpacing = 0.6f;
+    [SerializeField] private float jumpImpactPropsMultiplier = 1.3f;
 
     [Header("Ataque de Stagger: Ricochete na Arena")]
     [SerializeField] private float minRicochetSpeed = 16f;
@@ -86,6 +88,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
     [SerializeField] private TrailRenderer ricochetTrailRenderer;
     [SerializeField] private ParticleSystem ricochetBounceParticlesPrefab;
     [SerializeField] private float ricochetFallToGroundDuration = 0.25f;
+    [SerializeField] private float ricochetFloorPropsMultiplier = 1.1f;
 
     [Header("Referência do Chão e Paredes")]
     [SerializeField] private Transform groundPoint;
@@ -202,7 +205,6 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
         if (core.Animator != null)
         {
-            core.Animator.speed = 1f;
             core.Animator.SetBool("IsIdle", false);
             core.Animator.SetBool("IsStaggerCharging", true);
         }
@@ -248,7 +250,6 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
     {
         if (core.Animator != null)
         {
-            core.Animator.speed = 1f;
             core.Animator.SetBool("IsIdle", false);
             core.Animator.SetBool("IsRangedAttacking", true);
         }
@@ -260,6 +261,11 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
         {
             if (core.CurrentHealth <= 0 || core.IsStaggered)
             {
+                if (core.Animator != null)
+                {
+                    core.Animator.SetBool("IsRangedAttacking", false);
+                    core.Animator.SetBool("IsIdle", true);
+                }
                 yield break;
             }
 
@@ -277,7 +283,23 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
         if (core.BossEffects != null) core.BossEffects.TriggerAttack();
         FireCurvedArcProjectiles();
 
-        yield return new WaitForSeconds(0.22f);
+        float holdElapsed = 0f;
+        float minHold = Mathf.Max(0.1f, arcAttackAnimHoldTime);
+        while (holdElapsed < minHold)
+        {
+            if (core.CurrentHealth <= 0 || core.IsStaggered)
+            {
+                if (core.Animator != null)
+                {
+                    core.Animator.SetBool("IsRangedAttacking", false);
+                    core.Animator.SetBool("IsIdle", true);
+                }
+                yield break;
+            }
+
+            holdElapsed += Time.deltaTime;
+            yield return null;
+        }
 
         if (core.Animator != null)
         {
@@ -369,9 +391,8 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
     {
         if (core.Animator != null)
         {
-            core.Animator.speed = 1f;
             core.Animator.SetBool("IsIdle", false);
-            core.Animator.SetBool("IsJumpAttacking", true);
+            core.Animator.SetBool("IsStaggerCharging", true);
         }
 
         if (core.BossEffects != null) core.BossEffects.TriggerAttack();
@@ -385,6 +406,11 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
             if (core.CurrentHealth <= 0 || core.IsStaggered)
             {
                 if (core.SpriteRenderer != null) core.SpriteRenderer.color = Color.white;
+                if (core.Animator != null)
+                {
+                    core.Animator.SetBool("IsStaggerCharging", false);
+                    core.Animator.SetBool("IsIdle", true);
+                }
                 yield break;
             }
 
@@ -412,6 +438,11 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
         if (core.SpriteRenderer != null) core.SpriteRenderer.color = Color.white;
 
+        if (core.Animator != null)
+        {
+            core.Animator.SetBool("IsStaggerCharging", false);
+        }
+
         PlayerMovement targetPlayer = movement != null ? movement.GetNearestPlayer() : null;
         float targetX = targetPlayer != null ? targetPlayer.transform.position.x : transform.position.x;
 
@@ -433,7 +464,6 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss meelee");
         if (core.Animator != null)
         {
-            core.Animator.speed = 1f;
             core.Animator.ResetTrigger("TriggerJump");
             core.Animator.SetTrigger("TriggerJump");
         }
@@ -443,6 +473,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
         {
             if (core.CurrentHealth <= 0 || core.IsStaggered)
             {
+                if (core.Animator != null) core.Animator.SetBool("IsIdle", true);
                 yield break;
             }
 
@@ -467,6 +498,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
             transform.position = endPos;
 
         if (core.BossEffects != null) core.BossEffects.TriggerImpact();
+        if (SlimeArenaPropsEffects.Instance != null) SlimeArenaPropsEffects.Instance.TriggerHeavySlimeImpact(jumpImpactPropsMultiplier);
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss dano");
 
         float bottomY = endPos.y - (slimeMovement != null ? slimeMovement.GetSlimeHalfHeight() : 0.5f);
@@ -476,7 +508,6 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
         if (core.Animator != null)
         {
-            core.Animator.SetBool("IsJumpAttacking", false);
             core.Animator.SetBool("IsIdle", true);
         }
 
@@ -549,9 +580,9 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
         if (core.Animator != null)
         {
-            core.Animator.speed = 1f;
             core.Animator.SetBool("IsIdle", false);
-            core.Animator.SetBool("IsDashAttacking", true);
+            core.Animator.ResetTrigger("TriggerDash");
+            core.Animator.SetTrigger("TriggerDash");
         }
 
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss meelee");
@@ -594,6 +625,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
             Vector2 currentBoxCenter = currentTransformPos + centerOffset;
             float stepDist = speed * dt;
             bool bouncedThisStep = false;
+            bool hitFloorThisStep = false;
             Vector2 exactImpactPoint = currentBoxCenter;
 
             RaycastHit2D[] hits = Physics2D.BoxCastAll(currentBoxCenter, boxSize, 0f, direction, stepDist, arenaObstacleLayers);
@@ -641,6 +673,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
                     if (n.y > 0f)
                     {
                         velocity.y = floorLaunchSpeed + Random.Range(-1.5f, 2.5f);
+                        hitFloorThisStep = true;
                     }
                     else
                     {
@@ -691,6 +724,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
                     exactImpactPoint = new Vector2(currentBoxCenter.x, bounds.min.y);
                     velocity.y = floorLaunchSpeed + Random.Range(-1.5f, 2.5f);
                     bouncedThisStep = true;
+                    hitFloorThisStep = true;
                 }
                 else if (currentBoxCenter.y >= maxY && velocity.y > 0f)
                 {
@@ -716,7 +750,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
             if (bouncedThisStep)
             {
                 bounceCount++;
-                OnRicochetBounce(exactImpactPoint);
+                OnRicochetBounce(exactImpactPoint, hitFloorThisStep);
             }
 
             yield return new WaitForFixedUpdate();
@@ -745,19 +779,27 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
         else transform.position = dropEnd;
 
         if (core.BossEffects != null) core.BossEffects.TriggerImpact();
+        if (SlimeArenaPropsEffects.Instance != null) SlimeArenaPropsEffects.Instance.TriggerHeavySlimeImpact(ricochetFloorPropsMultiplier);
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss dano");
-
-        if (core.Animator != null)
-        {
-            core.Animator.SetBool("IsDashAttacking", false);
-            core.Animator.SetBool("IsStaggered", true);
-        }
 
         TriggerStagger();
     }
 
-    private void OnRicochetBounce(Vector2 exactImpactPoint)
+    private void OnRicochetBounce(Vector2 exactImpactPoint, bool hitFloor)
     {
+        if (hitFloor)
+        {
+            if (core.Animator != null)
+            {
+                core.Animator.ResetTrigger("TriggerDash");
+                core.Animator.SetTrigger("TriggerDash");
+            }
+            if (SlimeArenaPropsEffects.Instance != null)
+            {
+                SlimeArenaPropsEffects.Instance.TriggerHeavySlimeImpact(ricochetFloorPropsMultiplier);
+            }
+        }
+
         if (core.BossEffects != null) core.BossEffects.TriggerImpact();
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss meelee");
 
@@ -783,7 +825,6 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
         if (core.Animator != null)
         {
-            core.Animator.speed = 1f;
             core.Animator.SetBool("IsIdle", false);
             core.Animator.SetBool("IsStaggered", true);
         }

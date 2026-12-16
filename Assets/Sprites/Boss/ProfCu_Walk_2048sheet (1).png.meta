@@ -1,0 +1,739 @@
+fileFormatVersion: 2
+guid: d77f494b55288064487ca577ed5824bc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8178658443102825097
+    second: ProfCu_Walk_2048sheet (1)_0
+  - first:
+      213: -1644427059046256215
+    second: ProfCu_Walk_2048sheet (1)_1
+  - first:
+      213: -5492274844169121366
+    second: ProfCu_Walk_2048sheet (1)_2
+  - first:
+      213: 5197626715372130511
+    second: ProfCu_Walk_2048sheet (1)_3
+  - first:
+      213: -5262724758707079863
+    second: ProfCu_Walk_2048sheet (1)_4
+  - first:
+      213: -140197537727307773
+    second: ProfCu_Walk_2048sheet (1)_5
+  - first:
+      213: 5681923651602882794
+    second: ProfCu_Walk_2048sheet (1)_6
+  - first:
+      213: 3879759237300730949
+    second: ProfCu_Walk_2048sheet (1)_7
+  - first:
+      213: 1738474584337712850
+    second: ProfCu_Walk_2048sheet (1)_8
+  - first:
+      213: 7240501103784470078
+    second: ProfCu_Walk_2048sheet (1)_9
+  - first:
+      213: -5011687765501352655
+    second: ProfCu_Walk_2048sheet (1)_10
+  - first:
+      213: 6145282708673629835
+    second: ProfCu_Walk_2048sheet (1)_11
+  - first:
+      213: 5269762504223425680
+    second: ProfCu_Walk_2048sheet (1)_12
+  - first:
+      213: -3150094075671169225
+    second: ProfCu_Walk_2048sheet (1)_13
+  - first:
+      213: 198638423535959950
+    second: ProfCu_Walk_2048sheet (1)_14
+  - first:
+      213: 3664457098344255332
+    second: ProfCu_Walk_2048sheet (1)_15
+  - first:
+      213: 1081641002656595236
+    second: ProfCu_Walk_2048sheet (1)_16
+  - first:
+      213: -1215897717924189075
+    second: ProfCu_Walk_2048sheet (1)_17
+  - first:
+      213: -2470925837759653126
+    second: ProfCu_Walk_2048sheet (1)_18
+  - first:
+      213: -2377561194834752731
+    second: ProfCu_Walk_2048sheet (1)_19
+  - first:
+      213: 4463498844261927117
+    second: ProfCu_Walk_2048sheet (1)_20
+  - first:
+      213: -1426621498821782017
+    second: ProfCu_Walk_2048sheet (1)_21
+  - first:
+      213: 8328614362511451695
+    second: ProfCu_Walk_2048sheet (1)_22
+  - first:
+      213: 7034752167541273700
+    second: ProfCu_Walk_2048sheet (1)_23
+  - first:
+      213: -162460259271049167
+    second: ProfCu_Walk_2048sheet (1)_24
+  - first:
+      213: -5139316142174460050
+    second: ProfCu_Walk_2048sheet (1)_25
+  - first:
+      213: -4973908087684322190
+    second: ProfCu_Walk_2048sheet (1)_26
+  - first:
+      213: -2731182229837083001
+    second: ProfCu_Walk_2048sheet (1)_27
+  - first:
+      213: -619436094162360137
+    second: ProfCu_Walk_2048sheet (1)_28
+  - first:
+      213: 4638487670232307471
+    second: ProfCu_Walk_2048sheet (1)_29
+  - first:
+      213: 2680625215504406948
+    second: ProfCu_Walk_2048sheet (1)_30
+  - first:
+      213: 5211490205305302949
+    second: ProfCu_Walk_2048sheet (1)_31
+  - first:
+      213: 3164640965861190423
+    second: ProfCu_Walk_2048sheet (1)_32
+  - first:
+      213: 3590822736838604354
+    second: ProfCu_Walk_2048sheet (1)_33
+  - first:
+      213: 2270408308919612727
+    second: ProfCu_Walk_2048sheet (1)_34
+  - first:
+      213: 6474040956351636106
+    second: ProfCu_Walk_2048sheet (1)_35
+  - first:
+      213: 7387234080056808808
+    second: ProfCu_Walk_2048sheet (1)_36
+  - first:
+      213: -7612053160165710011
+    second: ProfCu_Walk_2048sheet (1)_37
+  - first:
+      213: 223421638068900972
+    second: ProfCu_Walk_2048sheet (1)_38
+  - first:
+      213: -2311216437821303279
+    second: ProfCu_Walk_2048sheet (1)_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_0
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 6267
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98aa468858e608170800000000000000
+      internalID: 8178658443102825097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_1
+      rect:
+        serializedVersion: 2
+        x: 1543
+        y: 6812
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a1f1866d42dd29e0800000000000000
+      internalID: -1644427059046256215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_2
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 6835
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa15c78e02587c3b0800000000000000
+      internalID: -5492274844169121366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_3
+      rect:
+        serializedVersion: 2
+        x: 2614
+        y: 6267
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc016dc95fda12840800000000000000
+      internalID: 5197626715372130511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_4
+      rect:
+        serializedVersion: 2
+        x: 3591
+        y: 6812
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9457c9e07bb07f6b0800000000000000
+      internalID: -5262724758707079863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_5
+      rect:
+        serializedVersion: 2
+        x: 3598
+        y: 6835
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 300216d051bed0ef0800000000000000
+      internalID: -140197537727307773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_6
+      rect:
+        serializedVersion: 2
+        x: 4662
+        y: 6267
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae02eaef47f3ade40800000000000000
+      internalID: 5681923651602882794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_7
+      rect:
+        serializedVersion: 2
+        x: 5639
+        y: 6812
+        width: 15
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54cb951787ca7d530800000000000000
+      internalID: 3879759237300730949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_8
+      rect:
+        serializedVersion: 2
+        x: 5646
+        y: 6835
+        width: 13
+        height: 30
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d68e727c6d402810800000000000000
+      internalID: 1738474584337712850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_9
+      rect:
+        serializedVersion: 2
+        x: 6756
+        y: 6262
+        width: 1017
+        height: 840
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e36a5ee546d6b7460800000000000000
+      internalID: 7240501103784470078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_10
+      rect:
+        serializedVersion: 2
+        x: 7764
+        y: 6800
+        width: 16
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 135ee14c788e27ab0800000000000000
+      internalID: -5011687765501352655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_11
+      rect:
+        serializedVersion: 2
+        x: 7774
+        y: 6823
+        width: 12
+        height: 29
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e87de701e684550800000000000000
+      internalID: 6145282708673629835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_12
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 4209
+        width: 1061
+        height: 829
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09409e2c315f12940800000000000000
+      internalID: 5269762504223425680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_14
+      rect:
+        serializedVersion: 2
+        x: 2679
+        y: 4212
+        width: 1049
+        height: 818
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8fba910894b1c200800000000000000
+      internalID: 198638423535959950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_17
+      rect:
+        serializedVersion: 2
+        x: 4711
+        y: 4216
+        width: 1039
+        height: 806
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6cabe7b773402fe0800000000000000
+      internalID: -1215897717924189075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_19
+      rect:
+        serializedVersion: 2
+        x: 6743
+        y: 4219
+        width: 1027
+        height: 795
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52b0f1ea0b4310fd0800000000000000
+      internalID: -2377561194834752731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_25
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 2171
+        width: 1010
+        height: 814
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e67a24da23b7da8b0800000000000000
+      internalID: -5139316142174460050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_27
+      rect:
+        serializedVersion: 2
+        x: 2629
+        y: 2171
+        width: 995
+        height: 832
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78e83bd7b34e81ad0800000000000000
+      internalID: -2731182229837083001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_29
+      rect:
+        serializedVersion: 2
+        x: 4662
+        y: 2171
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f07d937d5f73f5040800000000000000
+      internalID: 4638487670232307471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_32
+      rect:
+        serializedVersion: 2
+        x: 6710
+        y: 2171
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b2ec301301beb20800000000000000
+      internalID: 3164640965861190423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Walk_2048sheet (1)_37
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 123
+        width: 984
+        height: 851
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 547eee03bfd8c5690800000000000000
+      internalID: -7612053160165710011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a3df17b36b7a7784b8a9e7fe833ded2e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ProfCu_Walk_2048sheet (1)_0: 8178658443102825097
+      ProfCu_Walk_2048sheet (1)_1: -1644427059046256215
+      ProfCu_Walk_2048sheet (1)_10: -5011687765501352655
+      ProfCu_Walk_2048sheet (1)_11: 6145282708673629835
+      ProfCu_Walk_2048sheet (1)_12: 5269762504223425680
+      ProfCu_Walk_2048sheet (1)_13: -3150094075671169225
+      ProfCu_Walk_2048sheet (1)_14: 198638423535959950
+      ProfCu_Walk_2048sheet (1)_15: 3664457098344255332
+      ProfCu_Walk_2048sheet (1)_16: 1081641002656595236
+      ProfCu_Walk_2048sheet (1)_17: -1215897717924189075
+      ProfCu_Walk_2048sheet (1)_18: -2470925837759653126
+      ProfCu_Walk_2048sheet (1)_19: -2377561194834752731
+      ProfCu_Walk_2048sheet (1)_2: -5492274844169121366
+      ProfCu_Walk_2048sheet (1)_20: 4463498844261927117
+      ProfCu_Walk_2048sheet (1)_21: -1426621498821782017
+      ProfCu_Walk_2048sheet (1)_22: 8328614362511451695
+      ProfCu_Walk_2048sheet (1)_23: 7034752167541273700
+      ProfCu_Walk_2048sheet (1)_24: -162460259271049167
+      ProfCu_Walk_2048sheet (1)_25: -5139316142174460050
+      ProfCu_Walk_2048sheet (1)_26: -4973908087684322190
+      ProfCu_Walk_2048sheet (1)_27: -2731182229837083001
+      ProfCu_Walk_2048sheet (1)_28: -619436094162360137
+      ProfCu_Walk_2048sheet (1)_29: 4638487670232307471
+      ProfCu_Walk_2048sheet (1)_3: 5197626715372130511
+      ProfCu_Walk_2048sheet (1)_30: 2680625215504406948
+      ProfCu_Walk_2048sheet (1)_31: 5211490205305302949
+      ProfCu_Walk_2048sheet (1)_32: 3164640965861190423
+      ProfCu_Walk_2048sheet (1)_33: 3590822736838604354
+      ProfCu_Walk_2048sheet (1)_34: 2270408308919612727
+      ProfCu_Walk_2048sheet (1)_35: 6474040956351636106
+      ProfCu_Walk_2048sheet (1)_36: 7387234080056808808
+      ProfCu_Walk_2048sheet (1)_37: -7612053160165710011
+      ProfCu_Walk_2048sheet (1)_38: 223421638068900972
+      ProfCu_Walk_2048sheet (1)_39: -2311216437821303279
+      ProfCu_Walk_2048sheet (1)_4: -5262724758707079863
+      ProfCu_Walk_2048sheet (1)_5: -140197537727307773
+      ProfCu_Walk_2048sheet (1)_6: 5681923651602882794
+      ProfCu_Walk_2048sheet (1)_7: 3879759237300730949
+      ProfCu_Walk_2048sheet (1)_8: 1738474584337712850
+      ProfCu_Walk_2048sheet (1)_9: 7240501103784470078
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

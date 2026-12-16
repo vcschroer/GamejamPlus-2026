@@ -1,0 +1,455 @@
+fileFormatVersion: 2
+guid: 2a676aee6798e104ab7cc1dc9e398356
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7521973666994909696
+    second: ProfCu_Stagger_2048sheet_0
+  - first:
+      213: 3355902775757268109
+    second: ProfCu_Stagger_2048sheet_1
+  - first:
+      213: -7121309732945487217
+    second: ProfCu_Stagger_2048sheet_2
+  - first:
+      213: -5410792034784033319
+    second: ProfCu_Stagger_2048sheet_3
+  - first:
+      213: 4214280118012278644
+    second: ProfCu_Stagger_2048sheet_4
+  - first:
+      213: 3328398666246394658
+    second: ProfCu_Stagger_2048sheet_5
+  - first:
+      213: -7209439416117801710
+    second: ProfCu_Stagger_2048sheet_6
+  - first:
+      213: -7876287098355212060
+    second: ProfCu_Stagger_2048sheet_7
+  - first:
+      213: -1409638112067000503
+    second: ProfCu_Stagger_2048sheet_8
+  - first:
+      213: -590011837087901824
+    second: ProfCu_Stagger_2048sheet_9
+  - first:
+      213: 6850792688473355559
+    second: ProfCu_Stagger_2048sheet_10
+  - first:
+      213: -3475137203358067517
+    second: ProfCu_Stagger_2048sheet_11
+  - first:
+      213: 3440460975787826665
+    second: ProfCu_Stagger_2048sheet_12
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_0
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 6232
+        width: 1369
+        height: 909
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002f21f623b636860800000000000000
+      internalID: 7521973666994909696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_1
+      rect:
+        serializedVersion: 2
+        x: 2433
+        y: 6232
+        width: 1370
+        height: 907
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8462c15bcf829e20800000000000000
+      internalID: 3355902775757268109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_2
+      rect:
+        serializedVersion: 2
+        x: 4470
+        y: 6232
+        width: 1371
+        height: 905
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a904837860c2d90800000000000000
+      internalID: -7121309732945487217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_3
+      rect:
+        serializedVersion: 2
+        x: 6527
+        y: 6232
+        width: 1370
+        height: 906
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d54f2ddf4109e4b0800000000000000
+      internalID: -5410792034784033319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_4
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 4184
+        width: 1369
+        height: 907
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 477fc1a60712c7a30800000000000000
+      internalID: 4214280118012278644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_5
+      rect:
+        serializedVersion: 2
+        x: 2449
+        y: 4184
+        width: 1369
+        height: 908
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 223108cc3f8d03e20800000000000000
+      internalID: 3328398666246394658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_6
+      rect:
+        serializedVersion: 2
+        x: 4496
+        y: 4184
+        width: 1369
+        height: 909
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21d499c5c0de2fb90800000000000000
+      internalID: -7209439416117801710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_7
+      rect:
+        serializedVersion: 2
+        x: 6543
+        y: 4184
+        width: 1369
+        height: 909
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e0ab894d9ec1b290800000000000000
+      internalID: -7876287098355212060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_8
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 2136
+        width: 1369
+        height: 909
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 947e46c0b95ff6ce0800000000000000
+      internalID: -1409638112067000503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_9
+      rect:
+        serializedVersion: 2
+        x: 2445
+        y: 2136
+        width: 1370
+        height: 909
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08799153c5bdfc7f0800000000000000
+      internalID: -590011837087901824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_10
+      rect:
+        serializedVersion: 2
+        x: 4493
+        y: 2136
+        width: 1369
+        height: 909
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7253c4237a7e21f50800000000000000
+      internalID: 6850792688473355559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_11
+      rect:
+        serializedVersion: 2
+        x: 6540
+        y: 2136
+        width: 1369
+        height: 909
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c419182025d5cfc0800000000000000
+      internalID: -3475137203358067517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ProfCu_Stagger_2048sheet_12
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 88
+        width: 1369
+        height: 909
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ed5d657709febf20800000000000000
+      internalID: 3440460975787826665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ProfCu_Stagger_2048sheet_0: 7521973666994909696
+      ProfCu_Stagger_2048sheet_1: 3355902775757268109
+      ProfCu_Stagger_2048sheet_10: 6850792688473355559
+      ProfCu_Stagger_2048sheet_11: -3475137203358067517
+      ProfCu_Stagger_2048sheet_12: 3440460975787826665
+      ProfCu_Stagger_2048sheet_2: -7121309732945487217
+      ProfCu_Stagger_2048sheet_3: -5410792034784033319
+      ProfCu_Stagger_2048sheet_4: 4214280118012278644
+      ProfCu_Stagger_2048sheet_5: 3328398666246394658
+      ProfCu_Stagger_2048sheet_6: -7209439416117801710
+      ProfCu_Stagger_2048sheet_7: -7876287098355212060
+      ProfCu_Stagger_2048sheet_8: -1409638112067000503
+      ProfCu_Stagger_2048sheet_9: -590011837087901824
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -18,5 +18,6 @@ MonoBehaviour:
   description: Permite dar +1 pulo extra no ar.
   intValue: 1
   cooldownValue: 0
-  cardArtwork: {fileID: 21300000, guid: cbb3324f27e196d4396bd17044362bd8, type: 3}
-  icon: {fileID: 21300000, guid: f8a75a806c9c61147a629c03b82fce90, type: 3}
+  player1Icon: {fileID: 1114494580210820238, guid: da6eb9fb76118dc4585ca2a0153dace7, type: 3}
+  player2Icon: {fileID: 2997122351112617747, guid: 77ed5e28472338643a7f9b13ebbc69a4, type: 3}
+  icon: {fileID: 1114494580210820238, guid: da6eb9fb76118dc4585ca2a0153dace7, type: 3}

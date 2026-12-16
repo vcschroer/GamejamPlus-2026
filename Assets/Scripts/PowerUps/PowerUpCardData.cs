@@ -18,11 +18,21 @@ public class PowerUpCardData : ScriptableObject
     [TextArea(2, 4)]
     public string description;
 
-    [Header("Valores de Referência (Para usar depois nos efeitos)")]
+    [Header("Valores de Referência")]
     public int intValue = 1;
     public float cooldownValue = 2f;
 
-    [Header("Visual")]
-    public Sprite cardArtwork;
+    [Header("Ícones por Jogador")]
+    public Sprite player1Icon;
+    public Sprite player2Icon;
+
+    [Header("Ícone Padrão")]
     public Sprite icon;
+
+    public Sprite GetIconForPlayer(int playerNumber)
+    {
+        if (playerNumber == 1 && player1Icon != null) return player1Icon;
+        if (playerNumber == 2 && player2Icon != null) return player2Icon;
+        return icon;
+    }
 }
