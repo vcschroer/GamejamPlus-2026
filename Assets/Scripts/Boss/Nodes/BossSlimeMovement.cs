@@ -7,6 +7,9 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
 {
     private BossCore core;
 
+    [Header("Nomes Exatos dos Estados no Animator")]
+    [SerializeField] private string idleStateName = "Boss Idle";
+
     [Header("Introdução do Slime")]
     [SerializeField] private float introDelay = 2f;
     [SerializeField] private Vector2 startIntroPosition = new Vector2(0f, 10f);
@@ -36,6 +39,9 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     [SerializeField] private float minHopHorizontalDistance = 2.8f;
     [SerializeField] private float maxHopHorizontalDistance = 6.5f;
     [SerializeField] private float hopPropsImpactMultiplier = 0.75f;
+    [Range(0.05f, 0.9f)]
+    [SerializeField] private float hopAirFreezeNormalizedTime = 0.45f;
+    [SerializeField] private float hopLandingAnimDuration = 0.18f;
 
     [Header("Squash & Stretch do Slime")]
     [SerializeField] private Vector2 jumpStretchScale = new Vector2(0.82f, 1.22f);
@@ -81,6 +87,33 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         isHopping = false;
     }
 
+    private void EnsureAnimatorPlaying()
+    {
+        if (core.Animator == null) return;
+        core.Animator.enabled = true;
+        core.Animator.speed = 1f;
+    }
+
+    private void EnterIdle()
+    {
+        EnsureAnimatorPlaying();
+        if (core.Animator == null) return;
+
+        core.Animator.SetBool("IsIdle", true);
+        if (!string.IsNullOrEmpty(idleStateName))
+        {
+            int hash = Animator.StringToHash(idleStateName);
+            if (core.Animator.HasState(0, hash))
+            {
+                AnimatorStateInfo info = core.Animator.GetCurrentAnimatorStateInfo(0);
+                if (info.shortNameHash != hash)
+                {
+                    core.Animator.Play(hash, 0, 0f);
+                }
+            }
+        }
+    }
+
     private int GetRequiredPlayersCount()
     {
         CoopLobbyManager lobby = FindFirstObjectByType<CoopLobbyManager>();
@@ -91,11 +124,10 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     {
         if (core.Animator != null)
         {
-            core.Animator.enabled = true;
-            core.Animator.speed = 1f;
-            core.Animator.SetBool("IsIdle", false);
+            EnsureAnimatorPlaying();
             core.Animator.SetBool("IsRangedAttacking", false);
             core.Animator.SetBool("IsStaggered", false);
+            core.Animator.SetBool("IsIdle", false);
             core.Animator.SetBool("IsStaggerCharging", false);
             core.Animator.SetBool("IsIntro", true);
         }
@@ -133,8 +165,8 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         if (core.Animator != null)
         {
             core.Animator.SetBool("IsIntro", false);
-            core.Animator.SetBool("IsIdle", true);
         }
+        EnterIdle();
 
         core.IsIntroFinished = true;
         ChooseNextFlightTarget();
@@ -146,12 +178,6 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
 
     public void UpdateMovement()
     {
-        if (core.Animator != null)
-        {
-            core.Animator.enabled = true;
-            if (core.Animator.speed <= 0.01f) core.Animator.speed = 1f;
-        }
-
         RecoverVisualScale();
 
         if (!core.IsIntroFinished) return;
@@ -163,17 +189,9 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
                 StopCoroutine(hopRoutineInstance);
                 hopRoutineInstance = null;
                 isHopping = false;
-            }
-            if (core.Animator != null)
-            {
-                core.Animator.SetBool("IsIdle", false);
+                EnsureAnimatorPlaying();
             }
             return;
-        }
-
-        if (core.Animator != null)
-        {
-            core.Animator.SetBool("IsIdle", !isHopping);
         }
 
         Transform nearestPlayer = GetNearestPlayerTransform();
@@ -184,6 +202,11 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
 
         if (!isHopping)
         {
+            if (core.Animator != null && !core.Animator.GetBool("IsIdle"))
+            {
+                EnterIdle();
+            }
+
             hopCooldownTimer -= Time.fixedDeltaTime;
             if (hopCooldownTimer <= 0f)
             {
@@ -197,8 +220,11 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     {
         isHopping = true;
 
+        int previousStateHash = 0;
         if (core.Animator != null)
         {
+            EnsureAnimatorPlaying();
+            previousStateHash = core.Animator.GetCurrentAnimatorStateInfo(0).shortNameHash;
             core.Animator.SetBool("IsIdle", false);
             core.Animator.ResetTrigger("TriggerJump");
             core.Animator.SetTrigger("TriggerJump");
@@ -216,17 +242,36 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         ApplyVisualSquash(jumpStretchScale);
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss meelee");
 
+        bool enteredJumpState = false;
+        bool frozenInAir = false;
+
         float elapsed = 0f;
         while (elapsed < duration)
         {
             if (core.IsStaggered || core.IsActing || core.CurrentHealth <= 0)
             {
+                EnsureAnimatorPlaying();
                 isHopping = false;
                 yield break;
             }
 
             elapsed += Time.fixedDeltaTime;
             float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, duration));
+
+            if (!frozenInAir && core.Animator != null && !core.Animator.IsInTransition(0))
+            {
+                AnimatorStateInfo stateInfo = core.Animator.GetCurrentAnimatorStateInfo(0);
+                if (!enteredJumpState && stateInfo.shortNameHash != previousStateHash)
+                {
+                    enteredJumpState = true;
+                }
+
+                if (enteredJumpState && stateInfo.normalizedTime >= hopAirFreezeNormalizedTime)
+                {
+                    core.Animator.speed = 0f;
+                    frozenInAir = true;
+                }
+            }
 
             Vector2 linearPos = Vector2.Lerp(startPos, targetPos, t);
             float verticalArc = Mathf.Sin(t * Mathf.PI) * arcHeight;
@@ -245,17 +290,21 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         else
             transform.position = targetPos;
 
+        EnsureAnimatorPlaying();
+
         ApplyVisualSquash(landSquashScale);
         if (core.BossEffects != null) core.BossEffects.TriggerImpact();
         if (SlimeArenaPropsEffects.Instance != null) SlimeArenaPropsEffects.Instance.TriggerHeavySlimeImpact(hopPropsImpactMultiplier);
+
+        yield return new WaitForSeconds(Mathf.Max(0.08f, hopLandingAnimDuration));
 
         hopCooldownTimer = Mathf.Lerp(maxHopCooldown, minHopCooldown, rageFactor);
         isHopping = false;
         hopRoutineInstance = null;
 
-        if (!core.IsStaggered && !core.IsActing && core.CurrentHealth > 0 && core.Animator != null)
+        if (!core.IsStaggered && !core.IsActing && core.CurrentHealth > 0)
         {
-            core.Animator.SetBool("IsIdle", true);
+            EnterIdle();
         }
     }
 

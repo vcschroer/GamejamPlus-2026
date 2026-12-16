@@ -198,9 +198,12 @@ MonoBehaviour:
     m_Bits: 128
   wallSlidingSpeed: 3
   wallJumpForce: {x: 14, y: 18}
+  wallJumpControlLockDuration: 0.16
   dashPower: 20
   dashTime: 0.15
   dashCooldown: 0.4
+  hasInvulnerableDash: 0
+  invulnerableDashCooldown: 2.5
   groundCheck: {fileID: 1021828463395090612}
   groundCheckRadius: 0.2
   groundLayer:
