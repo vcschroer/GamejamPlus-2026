@@ -13,6 +13,11 @@ public class CoopLobbyManager : MonoBehaviour
     [Header("Configuração de Tutorial")]
     [SerializeField] private string tutorialSceneName = "Tutorial Game";
 
+    [Header("Debug / Teste")]
+    [SerializeField] private bool allowSinglePlayerTest = false;
+
+    public bool AllowSinglePlayerTest => allowSinglePlayerTest;
+
     private PlayerInputManager inputManager;
     private List<PlayerInput> joinedPlayers = new List<PlayerInput>();
 
@@ -94,7 +99,8 @@ public class CoopLobbyManager : MonoBehaviour
             GameManager.Instance.ApplyPowerUpsToPlayer(playerInput.gameObject);
         }
 
-        if (joinedPlayers.Count >= 2)
+        int requiredPlayers = allowSinglePlayerTest ? 1 : 2;
+        if (joinedPlayers.Count >= requiredPlayers)
         {
             inputManager.DisableJoining();
         }

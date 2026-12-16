@@ -8,11 +8,14 @@ public class WaitPlayersAndFadeOutText : MonoBehaviour
     [SerializeField] private float fadeDuration = 1f;
 
     private bool fadingStarted = false;
+    private CoopLobbyManager lobbyManager;
 
     private void Awake()
     {
         if (textMesh == null)
             textMesh = GetComponent<TextMeshProUGUI>();
+
+        lobbyManager = FindFirstObjectByType<CoopLobbyManager>();
     }
 
     private void Update()
@@ -20,9 +23,13 @@ public class WaitPlayersAndFadeOutText : MonoBehaviour
         if (fadingStarted)
             return;
 
+        if (lobbyManager == null)
+            lobbyManager = FindFirstObjectByType<CoopLobbyManager>();
+
+        int requiredPlayers = (lobbyManager != null && lobbyManager.AllowSinglePlayerTest) ? 1 : 2;
         GameObject[] players = GameObject.FindGameObjectsWithTag("Player");
 
-        if (players.Length >= 2)
+        if (players.Length >= requiredPlayers)
         {
             fadingStarted = true;
             StartCoroutine(FadeOutRoutine());

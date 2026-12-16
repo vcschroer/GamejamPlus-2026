@@ -1270,7 +1270,6 @@ Transform:
   - {fileID: 1293688631}
   - {fileID: 1521415364}
   - {fileID: 541515836}
-  - {fileID: 638663999}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &353230684
@@ -2905,6 +2904,7 @@ MonoBehaviour:
   player1Spawn: {fileID: 541515836}
   player2Spawn: {fileID: 1521415364}
   tutorialSceneName: Tutorial Game
+  allowSinglePlayerTest: 1
 --- !u!114 &638663998
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2958,11 +2958,11 @@ Transform:
   m_GameObject: {fileID: 638663996}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.20593, y: 4.5875, z: 0}
+  m_LocalPosition: {x: 3.15542, y: 1.4743202, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 349884057}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &666583771
 GameObject:
@@ -8195,3 +8195,4 @@ SceneRoots:
   - {fileID: 35829843}
   - {fileID: 48599897}
   - {fileID: 1566363269}
+  - {fileID: 638663999}

@@ -62,8 +62,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] public LayerMask wallLayer;
     [SerializeField] public float wallSlidingSpeed = 3f;
     [SerializeField] public Vector2 wallJumpForce = new Vector2(14f, 16f);
+    [SerializeField] private float wallJumpControlLockDuration = 0.16f;
     private bool isTouchingWall;
     private bool isWallSliding;
+    private float wallJumpLockTimer = 0f;
     private Vector3 wallCheckInitialLocalPosition;
 
     [Header("Dash")]
@@ -72,6 +74,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] public float dashCooldown = 0.4f;
     private bool canDash = true;
     private bool isDashing;
+    private bool hasDashCharge = true;
 
     [Header("Power-Up: Dash Invulnerável")]
     [SerializeField] private bool hasInvulnerableDash = false;
@@ -183,14 +186,30 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
+        if (wallJumpLockTimer > 0f)
+        {
+            wallJumpLockTimer -= Time.deltaTime;
+        }
+
         if (core == null || core.IsDead || isDashing) return;
+
+        bool isAiming = carrier != null && carrier.IsAiming;
+
+        if (isAiming)
+        {
+            horizontalInput = 0f;
+            CheckSurroundings();
+            isWallSliding = false;
+            if (animator != null) animator.SetBool("IsWallSliding", false);
+            return;
+        }
 
         Vector2 moveInput = core.MoveAction != null ? core.MoveAction.ReadValue<Vector2>() : Vector2.zero;
         if (moveInput.sqrMagnitude > 0.01f) tutorialMoved = true;
 
         horizontalInput = Mathf.Round(moveInput.x);
 
-        if (!isKnockbacked)
+        if (!isKnockbacked && wallJumpLockTimer <= 0f)
         {
             if (horizontalInput > 0 && !core.FacingRight) FlipPlayer(true);
             else if (horizontalInput < 0 && core.FacingRight) FlipPlayer(false);
@@ -204,9 +223,25 @@ public class PlayerMovement : MonoBehaviour
     {
         if (core == null || core.IsDead || isDashing) return;
 
+        bool isAiming = carrier != null && carrier.IsAiming;
+
+        if (isAiming)
+        {
+            core.Rb.linearVelocity = new Vector2(0f, core.Rb.linearVelocity.y);
+            if (animator != null) animator.SetFloat("Speed", 0f);
+            return;
+        }
+
         if (isKnockbacked)
         {
             ApplyCustomGravity();
+            return;
+        }
+
+        if (wallJumpLockTimer > 0f)
+        {
+            ApplyCustomGravity();
+            if (animator != null) animator.SetFloat("Speed", Mathf.Abs(core.Rb.linearVelocity.x));
             return;
         }
 
@@ -294,14 +329,26 @@ public class PlayerMovement : MonoBehaviour
             PlayDust();
         }
 
-        if (isGrounded) extraJumps = maxExtraJumps;
+        if (isGrounded)
+        {
+            extraJumps = maxExtraJumps;
+            hasDashCharge = true;
+        }
 
         if (wallCheck != null)
         {
             Vector2 dir = core.FacingRight ? Vector2.right : Vector2.left;
             isTouchingWall = Physics2D.Raycast(wallCheck.position, dir, wallCheckDistance, wallLayer);
         }
-        else { isTouchingWall = false; }
+        else
+        {
+            isTouchingWall = false;
+        }
+
+        if (isTouchingWall)
+        {
+            hasDashCharge = true;
+        }
     }
 
     private void OnJumpPerformed(InputAction.CallbackContext context)
@@ -326,6 +373,7 @@ public class PlayerMovement : MonoBehaviour
             int wallDir = core.FacingRight ? -1 : 1;
             core.Rb.linearVelocity = new Vector2(wallJumpForce.x * wallDir, wallJumpForce.y);
             isWallSliding = false;
+            wallJumpLockTimer = wallJumpControlLockDuration;
             if (animator != null) animator.SetBool("IsWallSliding", false);
             FlipPlayer(!core.FacingRight);
 
@@ -345,16 +393,27 @@ public class PlayerMovement : MonoBehaviour
 
     private void HandleWallSlide()
     {
+        if (wallJumpLockTimer > 0f)
+        {
+            isWallSliding = false;
+            if (animator != null) animator.SetBool("IsWallSliding", false);
+            return;
+        }
+
         bool shouldSlide = isTouchingWall && !isGrounded && !isKnockbacked && !isDashing && core.Rb.linearVelocity.y <= 0f;
         isWallSliding = shouldSlide;
-        if (isWallSliding) extraJumps = maxExtraJumps;
+        if (isWallSliding)
+        {
+            extraJumps = maxExtraJumps;
+            hasDashCharge = true;
+        }
 
         if (animator != null) animator.SetBool("IsWallSliding", isWallSliding);
     }
 
     private void OnDashPerformed(InputAction.CallbackContext context)
     {
-        if (core == null || core.IsDead || isDashing || isKnockbacked || !canDash) return;
+        if (core == null || core.IsDead || isDashing || isKnockbacked || !canDash || !hasDashCharge) return;
         StartCoroutine(PerformDash());
     }
 
@@ -362,6 +421,7 @@ public class PlayerMovement : MonoBehaviour
     {
         tutorialDashed = true;
         canDash = false;
+        hasDashCharge = false;
         isDashing = true;
         isWallSliding = false;
         if (animator != null) animator.SetBool("IsWallSliding", false);
@@ -395,6 +455,12 @@ public class PlayerMovement : MonoBehaviour
 
         core.Rb.gravityScale = originalGrav;
         isDashing = false;
+
+        if (isGrounded || isTouchingWall || isWallSliding)
+        {
+            hasDashCharge = true;
+        }
+
         yield return new WaitForSeconds(dashCooldown);
         canDash = true;
     }

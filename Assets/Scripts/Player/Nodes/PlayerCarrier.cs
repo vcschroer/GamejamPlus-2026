@@ -5,8 +5,9 @@ using UnityEngine.InputSystem;
 public class PlayerCarrier : MonoBehaviour
 {
     private PlayerCore core;
-    private BombCore heldBomb = null; // Alterado de Bomb para BombCore
+    private BombCore heldBomb = null;
     public bool IsHoldingBomb => heldBomb != null;
+    public bool IsAiming => isAiming;
 
     [Header("Mira e Arremesso")]
     [SerializeField] private GameObject aimArrow;
@@ -33,7 +34,7 @@ public class PlayerCarrier : MonoBehaviour
     private void Awake()
     {
         core = GetComponent<PlayerCore>();
-        if (playerEffects == null) playerEffects = GetComponent<PlayerEffects>();
+        if (playerEffects == null) playerEffects = GetComponentInChildren<PlayerEffects>();
         if (aimArrow != null) aimArrow.SetActive(false);
     }
 
@@ -69,6 +70,7 @@ public class PlayerCarrier : MonoBehaviour
         aimTimer = 0f;
         originalGravity = core.Rb.gravityScale;
         currentAimDir = new Vector2(core.FacingRight ? 1f : -1f, 0f);
+        core.Rb.linearVelocity = new Vector2(0f, core.Rb.linearVelocity.y);
 
         if (aimArrow != null)
         {
@@ -86,6 +88,10 @@ public class PlayerCarrier : MonoBehaviour
             core.Rb.gravityScale = aimGravityScale;
             float clampedY = Mathf.Max(core.Rb.linearVelocity.y, -maxAimFallSpeed);
             core.Rb.linearVelocity = new Vector2(0f, clampedY);
+        }
+        else
+        {
+            core.Rb.linearVelocity = new Vector2(0f, core.Rb.linearVelocity.y);
         }
 
         bool isKeyboard = core.PlayerInput != null && core.PlayerInput.currentControlScheme != null &&
@@ -147,7 +153,7 @@ public class PlayerCarrier : MonoBehaviour
         requestKnockbackCallback?.Invoke(knockbackDir, finalForce, knockbackDuration);
     }
 
-    public void HoldBomb(BombCore bomb) 
+    public void HoldBomb(BombCore bomb)
     {
         heldBomb = bomb;
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("Pegar bomba");
@@ -166,6 +172,7 @@ public class PlayerCarrier : MonoBehaviour
 
     public void CancelAimingOnDeath()
     {
+        isAiming = false;
         if (aimArrow != null) aimArrow.SetActive(false);
     }
 }

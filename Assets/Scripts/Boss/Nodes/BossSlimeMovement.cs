@@ -79,11 +79,17 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         isHopping = false;
     }
 
+    private int GetRequiredPlayersCount()
+    {
+        CoopLobbyManager lobby = FindFirstObjectByType<CoopLobbyManager>();
+        return (lobby != null && lobby.AllowSinglePlayerTest) ? 1 : 2;
+    }
+
     private IEnumerator SlimeIntroRoutine()
     {
         if (core.Animator != null) core.Animator.SetBool("IsIntro", true);
 
-        while (FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None).Length < 2)
+        while (FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None).Length < GetRequiredPlayersCount())
         {
             yield return null;
         }

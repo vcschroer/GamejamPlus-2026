@@ -55,11 +55,17 @@ public class BossFlightMovement : MonoBehaviour, IBossMovement
         introRoutineInstance = StartCoroutine(BossIntroRoutine());
     }
 
+    private int GetRequiredPlayersCount()
+    {
+        CoopLobbyManager lobby = FindFirstObjectByType<CoopLobbyManager>();
+        return (lobby != null && lobby.AllowSinglePlayerTest) ? 1 : 2;
+    }
+
     private IEnumerator BossIntroRoutine()
     {
         if (core.Animator != null) core.Animator.SetBool("IsIntro", true);
 
-        while (FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None).Length < 2)
+        while (FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None).Length < GetRequiredPlayersCount())
         {
             yield return null;
         }
