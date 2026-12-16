@@ -7807,7 +7807,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -14.399902, y: 173.4}
+  m_AnchoredPosition: {x: -14.399933, y: 173.4}
   m_SizeDelta: {x: -456.11, y: -356.01}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2039333964
@@ -8089,6 +8089,10 @@ PrefabInstance:
       propertyPath: flightAreaCollider
       value: 
       objectReference: {fileID: 1881601372}
+    - target: {fileID: 71924309223557029, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
+      propertyPath: introScreamDuration
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 933093052283154934, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: m_Name
       value: Murr Sego
@@ -8177,6 +8181,10 @@ PrefabInstance:
       propertyPath: groundPoint
       value: 
       objectReference: {fileID: 1525601569}
+    - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
+      propertyPath: normalAttacksBeforeDash
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

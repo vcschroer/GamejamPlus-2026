@@ -12230,7 +12230,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -14.399963, y: 173.4}
+  m_AnchoredPosition: {x: -14.399933, y: 173.4}
   m_SizeDelta: {x: -456.11, y: -356.01}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2039333964
@@ -12666,6 +12666,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1992045095}
     m_Modifications:
+    - target: {fileID: 1959206298437063692, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2543683038407787527, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.10883279
@@ -12685,6 +12689,10 @@ PrefabInstance:
     - target: {fileID: 2543683038407787527, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3481855212687939872, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3543218665131099689, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_Sprite
@@ -12770,10 +12778,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6922904399585357055, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: groundPoint
       value: 
       objectReference: {fileID: 1525601569}
+    - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: jumpAttackHeight
+      value: 5.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: jumpImpactParticleCount
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9061011106936959891, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

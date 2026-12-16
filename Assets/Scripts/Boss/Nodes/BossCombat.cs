@@ -534,8 +534,6 @@ public class BossCombat : MonoBehaviour, IBossCombat
 
         if (dashTrailRenderer != null) dashTrailRenderer.enabled = false;
 
-        core.SetSpriteMaterial(core.NormalOutlineMaterial);
-
         if (core.BossEffects != null) core.BossEffects.TriggerImpact();
         SpawnImpactParticlesLine(dashImpactParticlesPrefab, dashImpactParticleCount, transform.position, dashParticleVerticalOffset, dashParticleLineSpacing);
 
@@ -545,7 +543,6 @@ public class BossCombat : MonoBehaviour, IBossCombat
             core.Animator.speed = 1f;
             core.Animator.SetBool("IsIdle", false);
             core.Animator.SetBool("IsDashAttacking", false);
-            core.Animator.SetBool("IsStaggered", true);
         }
 
         Vector2 knockbackDir = startFromLeft ? Vector2.right : Vector2.left;
@@ -558,7 +555,11 @@ public class BossCombat : MonoBehaviour, IBossCombat
         float elapsed = 0f;
         while (elapsed < staggerKnockbackDuration)
         {
-            if (core.CurrentHealth <= 0) yield break;
+            if (core.CurrentHealth <= 0)
+            {
+                core.SetSpriteMaterial(core.NormalOutlineMaterial);
+                yield break;
+            }
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, staggerKnockbackDuration));
             Vector3 pos = Vector3.Lerp(initialPos, targetKnockbackPos, Mathf.SmoothStep(0f, 1f, t));
@@ -799,6 +800,7 @@ public class BossCombat : MonoBehaviour, IBossCombat
         {
             core.Animator.SetBool("IsStaggered", false);
             core.Animator.SetBool("IsIdle", true);
+            core.Animator.CrossFade("Idle", 0f);
         }
 
         transform.rotation = Quaternion.identity;
