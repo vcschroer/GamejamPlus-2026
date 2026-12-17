@@ -25,10 +25,10 @@ public class BossHealth : MonoBehaviour
     [SerializeField] private float staggerWobbleAngle = 5f;
     [SerializeField] private float staggerWobbleSpeed = 5f;
 
-    [Header("Animação de Morte (Puxado pelas Cordas)")]
-    [SerializeField] private float deathPullUpDistance = 12f;
+    [Header("Animação de Morte")]
+    [SerializeField] private float deathPullUpDistance = 14f;
     [SerializeField] private float deathPullUpDuration = 1.2f;
-    [SerializeField] private float deathPullUpDelay = 0.15f;
+    [SerializeField] private float deathPullUpDelay = 0.1f;
     [SerializeField] private float deathSwayAngle = 6f;
     [SerializeField] private float deathSwaySpeed = 10f;
 
@@ -172,6 +172,10 @@ public class BossHealth : MonoBehaviour
         if (isDying) return;
         isDying = true;
 
+        core.IsActing = false;
+        core.IsStaggered = false;
+        core.IsIntroFinished = false;
+
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss morte");
 
         if (deathBatParticlesPrefab != null)
@@ -211,10 +215,24 @@ public class BossHealth : MonoBehaviour
         core.SetActiveCollider(null);
         core.SetSpriteMaterial(core.NormalOutlineMaterial);
 
-        if (core.Rb != null) core.Rb.simulated = false;
+        if (core.Rb != null)
+        {
+            core.Rb.linearVelocity = Vector2.zero;
+            core.Rb.angularVelocity = 0f;
+            core.Rb.simulated = false;
+        }
 
-        if (GetComponent<IBossMovement>() is MonoBehaviour moveScript) moveScript.enabled = false;
-        if (GetComponent<IBossCombat>() is MonoBehaviour combatScript) combatScript.enabled = false;
+        if (GetComponent<IBossMovement>() is MonoBehaviour moveScript)
+        {
+            moveScript.StopAllCoroutines();
+            moveScript.enabled = false;
+        }
+
+        if (GetComponent<IBossCombat>() is MonoBehaviour combatScript)
+        {
+            combatScript.StopAllCoroutines();
+            combatScript.enabled = false;
+        }
 
         StopAllCoroutines();
         StartCoroutine(PullUpByStringsRoutine());
@@ -242,7 +260,12 @@ public class BossHealth : MonoBehaviour
     {
         if (deathPullUpDelay > 0f)
         {
-            yield return new WaitForSeconds(deathPullUpDelay);
+            float delayElapsed = 0f;
+            while (delayElapsed < deathPullUpDelay)
+            {
+                delayElapsed += Time.unscaledDeltaTime;
+                yield return null;
+            }
         }
 
         Vector3 startPos = transform.position;
@@ -253,7 +276,7 @@ public class BossHealth : MonoBehaviour
 
         while (elapsed < duration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
             float easedT = t * t;
