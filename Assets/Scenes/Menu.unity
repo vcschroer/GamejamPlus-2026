@@ -5606,10 +5606,26 @@ PrefabInstance:
       propertyPath: m_Name
       value: ScreenTransition
       objectReference: {fileID: 0}
+    - target: {fileID: 4405060100235032505, guid: 715e66203b603ca4586485b04249fc21, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 901.18
+      objectReference: {fileID: 0}
+    - target: {fileID: 4405060100235032505, guid: 715e66203b603ca4586485b04249fc21, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 2.23
+      objectReference: {fileID: 0}
+    - target: {fileID: 4405060100235032505, guid: 715e66203b603ca4586485b04249fc21, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0.11
+      objectReference: {fileID: 0}
     - target: {fileID: 4537725619261092908, guid: 715e66203b603ca4586485b04249fc21, type: 3}
       propertyPath: m_Camera
       value: 
       objectReference: {fileID: 1364607482}
+    - target: {fileID: 6273470118597144469, guid: 715e66203b603ca4586485b04249fc21, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7610005681664678194, guid: 715e66203b603ca4586485b04249fc21, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -5688,6 +5704,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7610005681664678194, guid: 715e66203b603ca4586485b04249fc21, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8356435026512413802, guid: 715e66203b603ca4586485b04249fc21, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 905.26
+      objectReference: {fileID: 0}
+    - target: {fileID: 8356435026512413802, guid: 715e66203b603ca4586485b04249fc21, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -0.95
+      objectReference: {fileID: 0}
+    - target: {fileID: 8356435026512413802, guid: 715e66203b603ca4586485b04249fc21, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -4.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8356435026512413802, guid: 715e66203b603ca4586485b04249fc21, type: 3}
+      propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8384208637204458712, guid: 715e66203b603ca4586485b04249fc21, type: 3}
