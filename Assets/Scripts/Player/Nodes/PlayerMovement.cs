@@ -414,6 +414,7 @@ public class PlayerMovement : MonoBehaviour
     private void OnDashPerformed(InputAction.CallbackContext context)
     {
         if (core == null || core.IsDead || isDashing || isKnockbacked || !canDash || !hasDashCharge) return;
+        if (carrier != null && carrier.IsAiming) return;
         StartCoroutine(PerformDash());
     }
 
@@ -425,6 +426,7 @@ public class PlayerMovement : MonoBehaviour
         isDashing = true;
         isWallSliding = false;
         if (animator != null) animator.SetBool("IsWallSliding", false);
+        if (carrier != null) carrier.NotifyDashState(true);
 
         bool activatedInvulnerability = false;
         if (hasInvulnerableDash && Time.time >= nextInvulnerableDashTime)
@@ -455,6 +457,7 @@ public class PlayerMovement : MonoBehaviour
 
         core.Rb.gravityScale = originalGrav;
         isDashing = false;
+        if (carrier != null) carrier.NotifyDashState(false);
 
         if (isGrounded || isTouchingWall || isWallSliding)
         {

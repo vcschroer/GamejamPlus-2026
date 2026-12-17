@@ -11101,7 +11101,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2182176749508376397, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: maxHealth
-      value: 2
+      value: 999
       objectReference: {fileID: 0}
     - target: {fileID: 2182176749508376397, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: thinOutlineMaterial
@@ -11289,7 +11289,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: maxTimeBetweenAttacks
-      value: 2
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: minTimeBetweenAttacks
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: jumpImpactParticleCount
@@ -11309,6 +11313,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: attacksStage3Of3.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: normalAttacksBeforeRicochet
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}

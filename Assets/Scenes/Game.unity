@@ -9087,7 +9087,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7860126419820089786, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: maxHealth
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7860126419820089786, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: nextSceneAfterBoss
@@ -9115,7 +9115,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: normalAttacksBeforeDash
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9122322660503144840, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: staggerChargeBlinkColor.b

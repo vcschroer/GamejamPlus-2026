@@ -21,6 +21,11 @@ public class PlayerCarrier : MonoBehaviour
     [SerializeField] private float aimGravityScale = 0.2f;
     [SerializeField] private float maxAimFallSpeed = 0.6f;
 
+    [Header("Cooldown Pós-Dash")]
+    [SerializeField] private float postDashAimCooldown = 0.5f;
+    private bool isOwnerDashing = false;
+    private float nextAimAllowedTime = 0f;
+
     private bool isAiming = false;
     private float aimTimer = 0f;
     private float originalGravity;
@@ -43,6 +48,26 @@ public class PlayerCarrier : MonoBehaviour
         requestKnockbackCallback = knockbackCallback;
     }
 
+    public void NotifyDashState(bool dashing)
+    {
+        isOwnerDashing = dashing;
+        if (dashing)
+        {
+            CancelAimingImmediate();
+        }
+        else
+        {
+            nextAimAllowedTime = Time.time + postDashAimCooldown;
+        }
+    }
+
+    private void CancelAimingImmediate()
+    {
+        if (!isAiming) return;
+        isAiming = false;
+        if (aimArrow != null) aimArrow.SetActive(false);
+    }
+
     private void Update()
     {
         if (core.IsDead) return;
@@ -52,6 +77,12 @@ public class PlayerCarrier : MonoBehaviour
     private void HandleBombAiming()
     {
         if (!IsHoldingBomb || core.AttackAction == null) return;
+
+        if (isOwnerDashing || Time.time < nextAimAllowedTime)
+        {
+            if (isAiming) CancelAimingImmediate();
+            return;
+        }
 
         if (core.AttackAction.IsPressed())
         {

@@ -2464,7 +2464,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.18953419, y: 0.21183395}
+  m_Offset: {x: 0.18953419, y: 0.3005948}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -2474,7 +2474,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 16.541792, y: 1.4236679}
+  m_Size: {x: 16.541792, y: 1.6011896}
   m_EdgeRadius: 0
 --- !u!114 &633956529
 MonoBehaviour:
@@ -2490,6 +2490,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoleiFloorHazard
   sideOwner: 0
   damageAmount: 1
+  graceDelay: 0.06
   hitCooldown: 0.8
 --- !u!4 &633956530
 Transform:
@@ -3381,7 +3382,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.18953419, y: 0.1323967}
+  m_Offset: {x: 0.18953419, y: 0.28033066}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -3391,7 +3392,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 16.541792, y: 1.2647934}
+  m_Size: {x: 16.541792, y: 1.5606613}
   m_EdgeRadius: 0
 --- !u!114 &867979432
 MonoBehaviour:
@@ -3407,6 +3408,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::VoleiFloorHazard
   sideOwner: 1
   damageAmount: 1
+  graceDelay: 0.06
   hitCooldown: 0.8
 --- !u!4 &867979433
 Transform:
@@ -6762,7 +6764,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -14.399933, y: 121.09999}
+  m_AnchoredPosition: {x: -14.399963, y: 121.09999}
   m_SizeDelta: {x: -456.11, y: -356.01}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2039333964

@@ -94,6 +94,24 @@ public class BombCore : MonoBehaviour
         }
     }
 
+    public void PlayExplosionFeedback()
+    {
+        if (bombEffects != null)
+            bombEffects.ToggleTrail(false);
+
+        if (explosionParticlesPrefab != null)
+        {
+            for (int i = 0; i < explosionParticleCount; i++)
+            {
+                GameObject explosion = Instantiate(explosionParticlesPrefab, transform.position, Quaternion.identity);
+                if (explosion != null) Destroy(explosion, explosionDestroyDelay);
+            }
+        }
+
+        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("Bomba explode");
+        if (GameEffectsManager.Instance != null) GameEffectsManager.Instance.TriggerBombExplosionEffects(transform.position);
+    }
+
     private IEnumerator RandomizeTargetRoutine()
     {
         isRandomizing = true;
@@ -282,7 +300,19 @@ public class BombCore : MonoBehaviour
 
         BossController boss = collision.GetComponent<BossController>() ?? collision.GetComponentInParent<BossController>();
         if (boss != null && boss.IsStaggered)
+        {
             Explode(boss);
+            return;
+        }
+
+        if (!isThrown) return;
+
+        PlayerMovement hitPlayer = collision.GetComponent<PlayerMovement>() ?? collision.GetComponentInParent<PlayerMovement>();
+        if (hitPlayer != null && hitPlayer.IsDead)
+        {
+            hitPlayer.Revive();
+            PickUp(hitPlayer.transform);
+        }
     }
 
     public void ForceReturnToPlayer(Transform playerTransform)
@@ -422,20 +452,7 @@ public class BombCore : MonoBehaviour
         if (isExploded) return;
         isExploded = true;
 
-        if (bombEffects != null)
-            bombEffects.ToggleTrail(false);
-
-        if (explosionParticlesPrefab != null)
-        {
-            for (int i = 0; i < explosionParticleCount; i++)
-            {
-                GameObject explosion = Instantiate(explosionParticlesPrefab, transform.position, Quaternion.identity);
-                if (explosion != null) Destroy(explosion, explosionDestroyDelay);
-            }
-        }
-
-        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("Bomba explode");
-        if (GameEffectsManager.Instance != null) GameEffectsManager.Instance.TriggerBombExplosionEffects(transform.position);
+        PlayExplosionFeedback();
 
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, 1.5f);
         bool hitBoss = false;
