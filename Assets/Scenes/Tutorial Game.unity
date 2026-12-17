@@ -419,7 +419,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &125601802
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1450,7 +1450,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &396054358
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3371,7 +3371,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &584751541
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4285,7 +4285,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &773452391
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5781,7 +5781,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -4
+  m_SortingOrder: -45
   m_MaskInteraction: 0
   m_Sprite: {fileID: -7313596624541829445, guid: 82ac2ac532844fc4f93a3fc6fca633d2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6206,7 +6206,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1351942572
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7736,7 +7736,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1552670743
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7824,7 +7824,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -39
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1195349171028491279, guid: 72126c808176f7e4394cfd5af35b3814, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -8436,7 +8436,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -1
+  m_SortingOrder: -39
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1195349171028491279, guid: 72126c808176f7e4394cfd5af35b3814, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -9185,7 +9185,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1721646544
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9738,7 +9738,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1840040900
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10319,7 +10319,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: -33
   m_MaskInteraction: 0
   m_Sprite: {fileID: -3637112338318266308, guid: 5213e00e85a52fb48acf697d32eda096, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -10873,7 +10873,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2096649884
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10909,7 +10909,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2102902159
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11225,11 +11225,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6392695972943134089, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.628
+      value: -2.49
       objectReference: {fileID: 0}
     - target: {fileID: 6392695972943134089, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 20.24
+      value: 14.97
       objectReference: {fileID: 0}
     - target: {fileID: 6392695972943134089, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_LocalPosition.z
