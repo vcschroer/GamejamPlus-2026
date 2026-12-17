@@ -20,6 +20,13 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     [SerializeField] private float introShakeIntensity = 0.25f;
     [SerializeField] private float introPropsImpactMultiplier = 1.4f;
 
+    [Header("Aviso de Queda (Exclamações)")]
+    [SerializeField] private GameObject introWarningObject;
+    [SerializeField] private float introWarningYOffset = 0f;
+    [SerializeField] private bool overrideWarningPosition = true;
+    [SerializeField] private float warningFloatAmplitude = 0.25f;
+    [SerializeField] private float warningFloatSpeed = 4.5f;
+
     [Header("Área da Arena & Chão")]
     [SerializeField] private Collider2D arenaAreaCollider;
     [SerializeField] private Transform groundPoint;
@@ -83,6 +90,11 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         forcedTargetPlayer = null;
         transform.position = startIntroPosition;
 
+        if (introWarningObject != null)
+        {
+            introWarningObject.SetActive(false);
+        }
+
         if (introRoutineInstance != null) StopCoroutine(introRoutineInstance);
         introRoutineInstance = StartCoroutine(SlimeIntroRoutine());
     }
@@ -91,6 +103,7 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     {
         if (introRoutineInstance != null) StopCoroutine(introRoutineInstance);
         if (hopRoutineInstance != null) StopCoroutine(hopRoutineInstance);
+        if (introWarningObject != null) introWarningObject.SetActive(false);
         isHopping = false;
     }
 
@@ -220,21 +233,69 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
             yield return null;
         }
 
-        yield return new WaitForSeconds(introDelay);
-
         float landingY = GetGroundYAtX(endIntroPosition.x);
         Vector2 finalIntroPos = new Vector2(endIntroPosition.x, landingY);
+
+        Vector3 warningBasePos = Vector3.zero;
+        if (introWarningObject != null)
+        {
+            if (overrideWarningPosition)
+            {
+                float bottomY = landingY - GetSlimeHalfHeight();
+                warningBasePos = new Vector3(
+                    endIntroPosition.x,
+                    bottomY + introWarningYOffset,
+                    introWarningObject.transform.position.z
+                );
+                introWarningObject.transform.position = warningBasePos;
+            }
+            else
+            {
+                warningBasePos = introWarningObject.transform.position;
+            }
+            introWarningObject.SetActive(true);
+        }
+
+        float floatTime = 0f;
+        float delayElapsed = 0f;
+        while (delayElapsed < introDelay)
+        {
+            delayElapsed += Time.deltaTime;
+            floatTime += Time.deltaTime;
+
+            if (introWarningObject != null)
+            {
+                float yOffset = Mathf.Sin(floatTime * warningFloatSpeed) * warningFloatAmplitude;
+                introWarningObject.transform.position = warningBasePos + Vector3.up * yOffset;
+            }
+
+            yield return null;
+        }
 
         float elapsed = 0f;
         while (elapsed < introDropDuration)
         {
             elapsed += Time.deltaTime;
+            floatTime += Time.deltaTime;
+
+            if (introWarningObject != null)
+            {
+                float yOffset = Mathf.Sin(floatTime * warningFloatSpeed) * warningFloatAmplitude;
+                introWarningObject.transform.position = warningBasePos + Vector3.up * yOffset;
+            }
+
             float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, introDropDuration));
             float fallT = t * t;
             transform.position = Vector2.Lerp(startIntroPosition, finalIntroPos, fallT);
             yield return null;
         }
         transform.position = finalIntroPos;
+
+        if (introWarningObject != null)
+        {
+            introWarningObject.transform.position = warningBasePos;
+            introWarningObject.SetActive(false);
+        }
 
         ApplyVisualSquash(landSquashScale);
 

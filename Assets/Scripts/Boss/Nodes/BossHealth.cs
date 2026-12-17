@@ -25,6 +25,13 @@ public class BossHealth : MonoBehaviour
     [SerializeField] private float staggerWobbleAngle = 5f;
     [SerializeField] private float staggerWobbleSpeed = 5f;
 
+    [Header("Animação de Morte (Puxado pelas Cordas)")]
+    [SerializeField] private float deathPullUpDistance = 12f;
+    [SerializeField] private float deathPullUpDuration = 1.2f;
+    [SerializeField] private float deathPullUpDelay = 0.15f;
+    [SerializeField] private float deathSwayAngle = 6f;
+    [SerializeField] private float deathSwaySpeed = 10f;
+
     private Coroutine healthBlinkCoroutine;
     private Color originalSpriteColor = Color.white;
     private Transform spriteVisualTransform;
@@ -206,7 +213,11 @@ public class BossHealth : MonoBehaviour
 
         if (core.Rb != null) core.Rb.simulated = false;
 
+        if (GetComponent<IBossMovement>() is MonoBehaviour moveScript) moveScript.enabled = false;
+        if (GetComponent<IBossCombat>() is MonoBehaviour combatScript) combatScript.enabled = false;
+
         StopAllCoroutines();
+        StartCoroutine(PullUpByStringsRoutine());
 
         string nextScene = string.IsNullOrEmpty(core.NextSceneAfterBoss) ? "Map" : core.NextSceneAfterBoss;
 
@@ -225,6 +236,39 @@ public class BossHealth : MonoBehaviour
         {
             LoadNextSceneAfterBoss(nextScene);
         }
+    }
+
+    private IEnumerator PullUpByStringsRoutine()
+    {
+        if (deathPullUpDelay > 0f)
+        {
+            yield return new WaitForSeconds(deathPullUpDelay);
+        }
+
+        Vector3 startPos = transform.position;
+        Vector3 endPos = startPos + Vector3.up * deathPullUpDistance;
+
+        float elapsed = 0f;
+        float duration = Mathf.Max(0.05f, deathPullUpDuration);
+
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / duration);
+
+            float easedT = t * t;
+            transform.position = Vector3.Lerp(startPos, endPos, easedT);
+
+            if (spriteVisualTransform != null && spriteVisualTransform != transform)
+            {
+                float sway = Mathf.Sin(elapsed * deathSwaySpeed) * deathSwayAngle * (1f - t * 0.3f);
+                spriteVisualTransform.localRotation = spriteBaseLocalRotation * Quaternion.Euler(0f, 0f, currentLeanAngle + sway);
+            }
+
+            yield return null;
+        }
+
+        transform.position = endPos;
     }
 
     private void LoadNextSceneAfterBoss(string nextScene)

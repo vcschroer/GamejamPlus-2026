@@ -166,11 +166,6 @@ public class PlayerHealth : MonoBehaviour
             PlayerPrefs.SetInt("VoleiWinner", winnerNumber);
             PlayerPrefs.Save();
 
-            if (GameManager.Instance != null)
-            {
-                GameManager.Instance.pendingCardDraftAfterBoss = true;
-            }
-
             SceneTransition transition = SceneTransition.Instance != null
                 ? SceneTransition.Instance
                 : FindFirstObjectByType<SceneTransition>();
@@ -180,13 +175,27 @@ public class PlayerHealth : MonoBehaviour
                 StartCoroutine(transition.PlayOutroAndDoAction(() =>
                 {
                     isReloadingScene = false;
-                    SceneManager.LoadScene(mapSceneName);
+                    if (GameManager.Instance != null)
+                    {
+                        GameManager.Instance.OnBossDefeated(mapSceneName);
+                    }
+                    else
+                    {
+                        SceneManager.LoadScene(mapSceneName);
+                    }
                 }, SceneTransition.TransitionType.Curtains));
             }
             else
             {
                 isReloadingScene = false;
-                SceneManager.LoadScene(mapSceneName);
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.OnBossDefeated(mapSceneName);
+                }
+                else
+                {
+                    SceneManager.LoadScene(mapSceneName);
+                }
             }
             return;
         }
