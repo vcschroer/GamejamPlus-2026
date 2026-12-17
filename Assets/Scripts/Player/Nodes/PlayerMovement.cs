@@ -53,8 +53,9 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] public float fallMultiplier = 2.5f;
     [SerializeField] public float lowJumpMultiplier = 2f;
     private int extraJumps;
-    [SerializeField] public int maxExtraJumps = 1;
+    [SerializeField] public int maxExtraJumps = 2;
     private int baseMaxExtraJumps;
+    private bool baseJumpsInitialized = false;
 
     [Header("Wall Slide & Jump")]
     [SerializeField] public Transform wallCheck;
@@ -100,6 +101,15 @@ public class PlayerMovement : MonoBehaviour
 
     private bool isSubscribed = false;
 
+    private void EnsureBaseJumpsInitialized()
+    {
+        if (!baseJumpsInitialized)
+        {
+            baseMaxExtraJumps = Mathf.Max(1, maxExtraJumps);
+            baseJumpsInitialized = true;
+        }
+    }
+
     private void Awake()
     {
         core = GetComponent<PlayerCore>();
@@ -107,7 +117,7 @@ public class PlayerMovement : MonoBehaviour
         health = GetComponent<PlayerHealth>();
         ghostDeath = GetComponent<PlayerGhostDeath>();
 
-        baseMaxExtraJumps = maxExtraJumps;
+        EnsureBaseJumpsInitialized();
 
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (playerEffects == null) playerEffects = GetComponentInChildren<PlayerEffects>();
@@ -147,6 +157,8 @@ public class PlayerMovement : MonoBehaviour
 
     public void ApplyPowerUpModifiers(int bonusExtraJumps, bool enableInvulnerableDash, float invulnCooldown)
     {
+        EnsureBaseJumpsInitialized();
+
         maxExtraJumps = baseMaxExtraJumps + Mathf.Max(0, bonusExtraJumps);
         extraJumps = maxExtraJumps;
 
