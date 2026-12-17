@@ -73,7 +73,7 @@ public class PlayerCore : MonoBehaviour
         PlayerHealth health = GetComponent<PlayerHealth>();
         if (health != null && PlayerUI.Instance != null)
         {
-            PlayerUI.Instance.UpdateHealth(playerID, health.CurrentHealth);
+            PlayerUI.Instance.UpdateHealth(playerID, health.CurrentHealth, health.MaxHealth);
         }
     }
 

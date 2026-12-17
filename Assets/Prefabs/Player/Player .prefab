@@ -233,6 +233,7 @@ MonoBehaviour:
   scaleKnockbackWithCharge: 1
   aimGravityScale: 0.2
   maxAimFallSpeed: 0.6
+  postDashAimCooldown: 0.5
   playerEffects: {fileID: 3147281079116911758}
 --- !u!114 &5095986112578699369
 MonoBehaviour:
@@ -317,7 +318,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 3
   isTutorialMode: 0
-  lifeIcons: []
+  voleiSceneName: Volei
+  mapSceneName: Map
   invulnerabilityDuration: 1
   bossKnockbackForce: 26
   bossKnockbackDuration: 0.3

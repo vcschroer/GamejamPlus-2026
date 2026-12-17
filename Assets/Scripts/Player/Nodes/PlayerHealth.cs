@@ -1,6 +1,5 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(PlayerCore))]
@@ -15,7 +14,6 @@ public class PlayerHealth : MonoBehaviour
     public int MaxHealth => maxHealth;
 
     public bool isTutorialMode = false;
-    [SerializeField] private Image[] lifeIcons;
 
     [Header("Cena de Vôlei")]
     [SerializeField] private string voleiSceneName = "Volei";
@@ -52,7 +50,6 @@ public class PlayerHealth : MonoBehaviour
 
         baseMaxHealth = maxHealth;
         currentHealth = maxHealth;
-        UpdateLifeUI();
     }
 
     private void Start()
@@ -61,11 +58,21 @@ public class PlayerHealth : MonoBehaviour
         {
             GameManager.Instance.ApplyPowerUpsToPlayer(gameObject);
         }
+
+        NotifyUI();
     }
 
     private void Update()
     {
         UpdateHealthBlink();
+    }
+
+    private void NotifyUI()
+    {
+        if (PlayerUI.Instance != null && core != null)
+        {
+            PlayerUI.Instance.UpdateHealth(core.ID, currentHealth, maxHealth);
+        }
     }
 
     public void ApplyExtraHealthBonus(int bonusHealth)
@@ -74,12 +81,7 @@ public class PlayerHealth : MonoBehaviour
 
         maxHealth = baseMaxHealth + Mathf.Max(0, bonusHealth);
         currentHealth = maxHealth;
-        UpdateLifeUI();
-
-        if (PlayerUI.Instance != null)
-        {
-            PlayerUI.Instance.UpdateHealth(core.ID, currentHealth);
-        }
+        NotifyUI();
     }
 
     public void SetDashInvulnerable(bool active)
@@ -91,9 +93,7 @@ public class PlayerHealth : MonoBehaviour
     {
         maxHealth = health;
         currentHealth = health;
-        UpdateLifeUI();
-        if (PlayerUI.Instance != null)
-            PlayerUI.Instance.UpdateHealth(core.ID, currentHealth);
+        NotifyUI();
     }
 
     public void TakeDamage(int damageAmount)
@@ -136,11 +136,10 @@ public class PlayerHealth : MonoBehaviour
 
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("Player dano");
         if (GameEffectsManager.Instance != null) GameEffectsManager.Instance.TriggerPlayerDamageShake();
-        if (PlayerUI.Instance != null) PlayerUI.Instance.UpdateHealth(core.ID, currentHealth);
 
         healthBlinkTimer = 0f;
         healthBlinkOn = false;
-        UpdateLifeUI();
+        NotifyUI();
 
         if (currentHealth <= 0)
         {
@@ -226,8 +225,7 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = maxHealth;
         healthBlinkTimer = 0f;
         healthBlinkOn = false;
-        UpdateLifeUI();
-        if (PlayerUI.Instance != null) PlayerUI.Instance.UpdateHealth(core.ID, currentHealth);
+        NotifyUI();
         StartInvulnerability(3.5f);
     }
 
@@ -267,14 +265,5 @@ public class PlayerHealth : MonoBehaviour
         Color targetColor = healthBlinkOn ? lowHealthBlinkColor : core.PlayerColor;
         targetColor.a = 1f;
         spriteRenderer.color = Color.Lerp(spriteRenderer.color, targetColor, Time.deltaTime * healthBlinkTransitionSpeed);
-    }
-
-    private void UpdateLifeUI()
-    {
-        if (lifeIcons == null) return;
-        for (int i = 0; i < lifeIcons.Length; i++)
-        {
-            if (lifeIcons[i] != null) lifeIcons[i].gameObject.SetActive(i < currentHealth);
-        }
     }
 }

@@ -354,6 +354,7 @@ public class PlayerMovement : MonoBehaviour
     private void OnJumpPerformed(InputAction.CallbackContext context)
     {
         if (core == null || core.IsDead || isDashing || isKnockbacked) return;
+        if (carrier != null && carrier.IsAiming) return;
         Jump();
     }
 

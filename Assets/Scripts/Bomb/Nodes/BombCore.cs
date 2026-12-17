@@ -417,20 +417,42 @@ public class BombCore : MonoBehaviour
     {
         if (!isHeld || isRandomizing || isExploded) return;
 
-        if (currentHolder != null) lastThrower = currentHolder;
+        Transform holder = currentHolder;
+        if (holder != null) lastThrower = holder;
 
         isHeld = false;
         isThrown = true;
         groundSoundPlayed = false;
         currentHolder = null;
 
+        if (direction == Vector2.zero) direction = Vector2.right;
+        Vector2 normalizedDir = direction.normalized;
+
+        float bombRadius = col != null ? Mathf.Max(col.bounds.extents.x, col.bounds.extents.y) : 0.35f;
+        Vector2 origin = holder != null ? (Vector2)holder.position : (Vector2)transform.position;
+        Vector2 desiredPos = (Vector2)transform.position;
+
+        RaycastHit2D[] hits = Physics2D.RaycastAll(origin, (desiredPos - origin).normalized, (desiredPos - origin).magnitude + bombRadius);
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider == null || hit.collider.isTrigger || hit.collider == col || hit.collider == throwerCol) continue;
+            if (hit.normal.y < -0.5f)
+            {
+                desiredPos.y = hit.point.y - bombRadius - 0.05f;
+                if (normalizedDir.y > 0f) normalizedDir.y = -normalizedDir.y;
+                break;
+            }
+        }
+
+        transform.position = new Vector3(desiredPos.x, desiredPos.y, transform.position.z);
+        Physics2D.SyncTransforms();
+
         rb.simulated = true;
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.gravityScale = bombGravityScale;
         col.isTrigger = false;
 
-        if (direction == Vector2.zero) direction = Vector2.right;
-        rb.linearVelocity = direction.normalized * customSpeed;
+        rb.linearVelocity = normalizedDir * customSpeed;
 
         if (throwerCol != null)
             StartCoroutine(IgnoreThrowerTemporarily(throwerCol));

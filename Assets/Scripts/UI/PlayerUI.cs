@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,21 +7,33 @@ public class PlayerUI : MonoBehaviour
 {
     public static PlayerUI Instance { get; private set; }
 
-    [Header("Bolinhas de Vida do Player 1 (Esquerda)")]
-    [SerializeField] private Image[] p1LifeIcons;
-    [SerializeField] private Color p1Color = new Color(0.2f, 0.6f, 1f);
+    [Header("Prefabs dos Corações")]
+    [SerializeField] private GameObject p1HeartPrefab;
+    [SerializeField] private GameObject p2HeartPrefab;
 
-    [Header("Bolinhas de Vida do Player 2 (Direita)")]
-    [SerializeField] private Image[] p2LifeIcons;
-    [SerializeField] private Color p2Color = new Color(1f, 0.2f, 0.3f);
+    [Header("Pontos/Containers de Spawn")]
+    [SerializeField] private RectTransform p1Container;
+    [SerializeField] private RectTransform p2Container;
+    [SerializeField] private float iconSpacing = 2f;
+
+    [Header("Cores (Opcional - deixe branco se o prefab já tiver cor)")]
+    [SerializeField] private bool overridePrefabColor = false;
+    [SerializeField] private Color p1Color = Color.white;
+    [SerializeField] private Color p2Color = Color.white;
 
     [Header("Configuração da Animação Wave")]
     [SerializeField] private float waveSpeed = 4f;
-    [SerializeField] private float waveHeight = 8f;
+    [SerializeField] private float waveHeight = 0.15f;
     [SerializeField] private float waveFrequency = 0.5f;
 
-    private Vector3[] p1OriginalPositions;
-    private Vector3[] p2OriginalPositions;
+    private List<Image> p1LifeIcons = new List<Image>();
+    private List<Image> p2LifeIcons = new List<Image>();
+    private List<Vector3> p1BasePositions = new List<Vector3>();
+    private List<Vector3> p2BasePositions = new List<Vector3>();
+    private List<Vector3> p1BaseScales = new List<Vector3>();
+    private List<Vector3> p2BaseScales = new List<Vector3>();
+
+    private Dictionary<Transform, Coroutine> activeScaleCoroutines = new Dictionary<Transform, Coroutine>();
 
     private bool p1SpawnPopUpPlayed = false;
     private bool p2SpawnPopUpPlayed = false;
@@ -34,221 +47,175 @@ public class PlayerUI : MonoBehaviour
         else
         {
             Destroy(gameObject);
-            return;
         }
-
-        CacheOriginalPositions();
-    }
-
-    private void Start()
-    {
-        ApplyColors();
-        HideAllIconsInitially();
     }
 
     private void Update()
     {
-        CheckPlayersAndTriggerSpawnPopUps();
         ApplyWaveAnimation();
     }
 
-    private void HideAllIconsInitially()
-    {
-        if (p1LifeIcons != null)
-        {
-            foreach (var img in p1LifeIcons)
-            {
-                if (img != null)
-                {
-                    img.gameObject.SetActive(false);
-                    img.transform.localScale = Vector3.zero;
-                }
-            }
-        }
-
-        if (p2LifeIcons != null)
-        {
-            foreach (var img in p2LifeIcons)
-            {
-                if (img != null)
-                {
-                    img.gameObject.SetActive(false);
-                    img.transform.localScale = Vector3.zero;
-                }
-            }
-        }
-    }
-
-    private void CheckPlayersAndTriggerSpawnPopUps()
-    {
-        PlayerCore[] players = FindObjectsByType<PlayerCore>(FindObjectsSortMode.None);
-
-        foreach (var player in players)
-        {
-            if (player.ID == PlayerCore.PlayerID.Player1 && !p1SpawnPopUpPlayed)
-            {
-                p1SpawnPopUpPlayed = true;
-                StartCoroutine(SpawnPopUpSequence(p1LifeIcons, reverseOrder: false));
-            }
-            else if (player.ID == PlayerCore.PlayerID.Player2 && !p2SpawnPopUpPlayed)
-            {
-                p2SpawnPopUpPlayed = true;
-                StartCoroutine(SpawnPopUpSequence(p2LifeIcons, reverseOrder: true));
-            }
-        }
-    }
-
-    private IEnumerator SpawnPopUpSequence(Image[] icons, bool reverseOrder)
-    {
-        if (icons == null || icons.Length == 0)
-            yield break;
-
-        for (int i = 0; i < icons.Length; i++)
-        {
-            int index = reverseOrder ? (icons.Length - 1 - i) : i;
-
-            if (icons[index] != null)
-            {
-                icons[index].gameObject.SetActive(true);
-                yield return StartCoroutine(PopUpInAnimation(icons[index].transform));
-                yield return new WaitForSeconds(0.08f);
-            }
-        }
-    }
-
-    private void CacheOriginalPositions()
-    {
-        if (p1LifeIcons != null)
-        {
-            p1OriginalPositions = new Vector3[p1LifeIcons.Length];
-            for (int i = 0; i < p1LifeIcons.Length; i++)
-            {
-                if (p1LifeIcons[i] != null)
-                    p1OriginalPositions[i] = p1LifeIcons[i].rectTransform.localPosition;
-            }
-        }
-
-        if (p2LifeIcons != null)
-        {
-            p2OriginalPositions = new Vector3[p2LifeIcons.Length];
-            for (int i = 0; i < p2LifeIcons.Length; i++)
-            {
-                if (p2LifeIcons[i] != null)
-                    p2OriginalPositions[i] = p2LifeIcons[i].rectTransform.localPosition;
-            }
-        }
-    }
-
-    private void ApplyColors()
-    {
-        if (p1LifeIcons != null)
-        {
-            foreach (Image img in p1LifeIcons)
-            {
-                if (img != null) img.color = p1Color;
-            }
-        }
-
-        if (p2LifeIcons != null)
-        {
-            foreach (Image img in p2LifeIcons)
-            {
-                if (img != null) img.color = p2Color;
-            }
-        }
-    }
-
-    public void UpdateHealth(PlayerCore.PlayerID playerID, int currentHealth)
+    public void UpdateHealth(PlayerCore.PlayerID playerID, int currentHealth, int maxHealth)
     {
         if (playerID == PlayerCore.PlayerID.Player1)
         {
-            UpdatePlayer1Icons(currentHealth);
+            EnsureIconCount(p1LifeIcons, p1BasePositions, p1BaseScales, p1HeartPrefab, p1Container, maxHealth, expandLeft: true, p1Color);
+
+            if (!p1SpawnPopUpPlayed)
+            {
+                p1SpawnPopUpPlayed = true;
+                SetActiveImmediate(p1LifeIcons, p1BaseScales, currentHealth);
+                StartCoroutine(SpawnPopUpSequence(p1LifeIcons, p1BaseScales, currentHealth));
+            }
+            else
+            {
+                ApplyHealthVisuals(p1LifeIcons, p1BaseScales, currentHealth);
+            }
         }
         else if (playerID == PlayerCore.PlayerID.Player2)
         {
-            UpdatePlayer2Icons(currentHealth);
+            EnsureIconCount(p2LifeIcons, p2BasePositions, p2BaseScales, p2HeartPrefab, p2Container, maxHealth, expandLeft: false, p2Color);
+
+            if (!p2SpawnPopUpPlayed)
+            {
+                p2SpawnPopUpPlayed = true;
+                SetActiveImmediate(p2LifeIcons, p2BaseScales, currentHealth);
+                StartCoroutine(SpawnPopUpSequence(p2LifeIcons, p2BaseScales, currentHealth));
+            }
+            else
+            {
+                ApplyHealthVisuals(p2LifeIcons, p2BaseScales, currentHealth);
+            }
         }
     }
 
-    private void UpdatePlayer1Icons(int currentHealth)
+    private void EnsureIconCount(
+            List<Image> list,
+            List<Vector3> basePositions,
+            List<Vector3> baseScales,
+            GameObject prefab,
+            RectTransform container,
+            int neededCount,
+            bool expandLeft,
+            Color tintColor)
     {
-        if (p1LifeIcons == null || !p1SpawnPopUpPlayed) return;
+        if (prefab == null || container == null) return;
 
-        for (int i = 0; i < p1LifeIcons.Length; i++)
+        float anchorX = expandLeft ? 1f : 0f;
+        float dir = expandLeft ? -1f : 1f;
+
+        while (list.Count < neededCount)
         {
-            if (p1LifeIcons[i] == null) continue;
+            int index = list.Count;
+            GameObject obj = Instantiate(prefab, container, false);
+            RectTransform rt = obj.GetComponent<RectTransform>();
+
+            rt.anchorMin = new Vector2(anchorX, 0.5f);
+            rt.anchorMax = new Vector2(anchorX, 0.5f);
+            rt.pivot = new Vector2(anchorX, 0.5f);
+            rt.localPosition = Vector3.zero;
+
+            float offset = index * iconSpacing * dir;
+            rt.anchoredPosition = new Vector2(offset, 0f);
+
+            Image img = obj.GetComponent<Image>();
+            if (img == null) img = obj.GetComponentInChildren<Image>();
+            if (img != null)
+            {
+                if (overridePrefabColor) img.color = tintColor;
+                if (img.rectTransform != rt)
+                {
+                    img.rectTransform.localPosition = Vector3.zero;
+                    img.rectTransform.anchoredPosition = Vector2.zero;
+                }
+            }
+
+            Vector3 originalScale = rt.localScale;
+            if (originalScale == Vector3.zero) originalScale = Vector3.one;
+
+            obj.SetActive(true);
+            list.Add(img);
+            basePositions.Add(rt.anchoredPosition);
+            baseScales.Add(originalScale);
+        }
+    }
+
+    private void SetActiveImmediate(List<Image> icons, List<Vector3> baseScales, int currentHealth)
+    {
+        for (int i = 0; i < icons.Count; i++)
+        {
+            if (icons[i] == null) continue;
+            bool shouldBeActive = i < currentHealth;
+            icons[i].gameObject.SetActive(shouldBeActive);
+            icons[i].transform.localScale = shouldBeActive ? baseScales[i] : Vector3.zero;
+        }
+    }
+
+    private IEnumerator SpawnPopUpSequence(List<Image> icons, List<Vector3> baseScales, int currentHealth)
+    {
+        if (icons == null || icons.Count == 0) yield break;
+
+        for (int i = 0; i < icons.Count; i++)
+        {
+            if (icons[i] == null || i >= currentHealth) continue;
+
+            icons[i].gameObject.SetActive(true);
+            StartScaleAnimation(icons[i].transform, PopUpInAnimation(icons[i].transform, baseScales[i]));
+            yield return new WaitForSeconds(0.08f);
+        }
+    }
+
+    private void ApplyHealthVisuals(List<Image> icons, List<Vector3> baseScales, int currentHealth)
+    {
+        for (int i = 0; i < icons.Count; i++)
+        {
+            if (icons[i] == null) continue;
 
             bool shouldBeActive = i < currentHealth;
 
-            if (shouldBeActive && !p1LifeIcons[i].gameObject.activeSelf)
+            if (shouldBeActive && !icons[i].gameObject.activeSelf)
             {
-                p1LifeIcons[i].gameObject.SetActive(true);
-                StartCoroutine(PopUpInAnimation(p1LifeIcons[i].transform));
+                icons[i].gameObject.SetActive(true);
+                StartScaleAnimation(icons[i].transform, PopUpInAnimation(icons[i].transform, baseScales[i]));
             }
-            else if (!shouldBeActive && p1LifeIcons[i].gameObject.activeSelf)
+            else if (!shouldBeActive && icons[i].gameObject.activeSelf)
             {
-                StartCoroutine(PopUpOutAnimation(p1LifeIcons[i].gameObject));
+                StartScaleAnimation(icons[i].transform, PopUpOutAnimation(icons[i].gameObject, baseScales[i]));
             }
         }
     }
 
-    private void UpdatePlayer2Icons(int currentHealth)
+    private void StartScaleAnimation(Transform target, IEnumerator routine)
     {
-        if (p2LifeIcons == null || !p2SpawnPopUpPlayed) return;
-
-        int totalIcons = p2LifeIcons.Length;
-
-        for (int i = 0; i < totalIcons; i++)
+        if (activeScaleCoroutines.TryGetValue(target, out Coroutine running) && running != null)
         {
-            if (p2LifeIcons[i] == null) continue;
-
-            int healthIndex = totalIcons - 1 - i;
-            bool shouldBeActive = healthIndex < currentHealth;
-
-            if (shouldBeActive && !p2LifeIcons[i].gameObject.activeSelf)
-            {
-                p2LifeIcons[i].gameObject.SetActive(true);
-                StartCoroutine(PopUpInAnimation(p2LifeIcons[i].transform));
-            }
-            else if (!shouldBeActive && p2LifeIcons[i].gameObject.activeSelf)
-            {
-                StartCoroutine(PopUpOutAnimation(p2LifeIcons[i].gameObject));
-            }
+            StopCoroutine(running);
         }
+
+        activeScaleCoroutines[target] = StartCoroutine(routine);
     }
 
     private void ApplyWaveAnimation()
     {
-        if (p1LifeIcons != null && p1OriginalPositions != null)
-        {
-            for (int i = 0; i < p1LifeIcons.Length; i++)
-            {
-                if (p1LifeIcons[i] != null && p1LifeIcons[i].gameObject.activeSelf && p1LifeIcons[i].transform.localScale.x > 0.9f)
-                {
-                    float waveOffset = Mathf.Sin((Time.time * waveSpeed) + (i * waveFrequency)) * waveHeight;
-                    Vector3 pos = p1OriginalPositions[i];
-                    pos.y += waveOffset;
-                    p1LifeIcons[i].rectTransform.localPosition = pos;
-                }
-            }
-        }
+        AnimateListWave(p1LifeIcons, p1BasePositions, p1BaseScales);
+        AnimateListWave(p2LifeIcons, p2BasePositions, p2BaseScales);
+    }
 
-        if (p2LifeIcons != null && p2OriginalPositions != null)
+    private void AnimateListWave(List<Image> icons, List<Vector3> basePositions, List<Vector3> baseScales)
+    {
+        for (int i = 0; i < icons.Count; i++)
         {
-            for (int i = 0; i < p2LifeIcons.Length; i++)
+            if (icons[i] != null && icons[i].gameObject.activeSelf && icons[i].transform.localScale.x > baseScales[i].x * 0.9f)
             {
-                if (p2LifeIcons[i] != null && p2LifeIcons[i].gameObject.activeSelf && p2LifeIcons[i].transform.localScale.x > 0.9f)
-                {
-                    float waveOffset = Mathf.Sin((Time.time * waveSpeed) + (i * waveFrequency)) * waveHeight;
-                    Vector3 pos = p2OriginalPositions[i];
-                    pos.y += waveOffset;
-                    p2LifeIcons[i].rectTransform.localPosition = pos;
-                }
+                float waveOffset = Mathf.Sin((Time.time * waveSpeed) + (i * waveFrequency)) * waveHeight;
+                Vector2 pos = basePositions[i];
+                pos.y += waveOffset;
+                icons[i].rectTransform.anchoredPosition = pos;
             }
         }
     }
 
-    private IEnumerator PopUpInAnimation(Transform targetTransform)
+    private IEnumerator PopUpInAnimation(Transform targetTransform, Vector3 baseScale)
     {
         float duration = 0.2f;
         float elapsed = 0f;
@@ -256,16 +223,17 @@ public class PlayerUI : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            float t = elapsed / duration;
-            float scale = Mathf.Lerp(0f, 1.25f, Mathf.Sin(t * Mathf.PI * 0.5f));
-            targetTransform.localScale = Vector3.one * scale;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float scaleMult = Mathf.Lerp(0f, 1.25f, Mathf.Sin(t * Mathf.PI * 0.5f));
+            targetTransform.localScale = baseScale * scaleMult;
             yield return null;
         }
 
-        targetTransform.localScale = Vector3.one;
+        targetTransform.localScale = baseScale;
+        activeScaleCoroutines[targetTransform] = null;
     }
 
-    private IEnumerator PopUpOutAnimation(GameObject targetObj)
+    private IEnumerator PopUpOutAnimation(GameObject targetObj, Vector3 baseScale)
     {
         float duration = 0.2f;
         float elapsed = 0f;
@@ -274,13 +242,14 @@ public class PlayerUI : MonoBehaviour
         while (elapsed < duration)
         {
             elapsed += Time.deltaTime;
-            float t = elapsed / duration;
-            float scale = Mathf.Lerp(1f, 1.4f, Mathf.Sin(t * Mathf.PI));
-            targetTransform.localScale = Vector3.one * (1f - t) * scale;
+            float t = Mathf.Clamp01(elapsed / duration);
+            float scaleMult = Mathf.Lerp(1f, 1.4f, Mathf.Sin(t * Mathf.PI));
+            targetTransform.localScale = baseScale * (1f - t) * scaleMult;
             yield return null;
         }
 
-        targetTransform.localScale = Vector3.one;
+        targetTransform.localScale = baseScale;
         targetObj.SetActive(false);
+        activeScaleCoroutines[targetTransform] = null;
     }
 }
