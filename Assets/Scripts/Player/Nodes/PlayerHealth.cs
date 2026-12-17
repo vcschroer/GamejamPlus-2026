@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(PlayerCore))]
 public class PlayerHealth : MonoBehaviour
@@ -15,6 +16,10 @@ public class PlayerHealth : MonoBehaviour
 
     public bool isTutorialMode = false;
     [SerializeField] private Image[] lifeIcons;
+
+    [Header("Cena de Vôlei")]
+    [SerializeField] private string voleiSceneName = "Volei";
+    [SerializeField] private string mapSceneName = "Map";
 
     [Header("Invulnerabilidade & Dano")]
     [SerializeField] private float invulnerabilityDuration = 1f;
@@ -37,8 +42,11 @@ public class PlayerHealth : MonoBehaviour
     private Coroutine invulnerabilityCoroutine;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
+    private static bool isReloadingScene = false;
+
     private void Awake()
     {
+        isReloadingScene = false;
         core = GetComponent<PlayerCore>();
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
@@ -137,6 +145,79 @@ public class PlayerHealth : MonoBehaviour
         if (currentHealth <= 0)
         {
             GetComponent<PlayerGhostDeath>()?.TriggerDeath();
+            CheckAllPlayersDead();
+        }
+    }
+
+    private void CheckAllPlayersDead()
+    {
+        if (isReloadingScene) return;
+
+        string currentScene = SceneManager.GetActiveScene().name;
+
+        if (currentScene == voleiSceneName)
+        {
+            isReloadingScene = true;
+            int loserNumber = core.ID == PlayerCore.PlayerID.Player1 ? 1 : 2;
+            int winnerNumber = loserNumber == 1 ? 2 : 1;
+
+            PlayerPrefs.SetInt("VoleiWinner", winnerNumber);
+            PlayerPrefs.Save();
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.pendingCardDraftAfterBoss = true;
+            }
+
+            SceneTransition transition = SceneTransition.Instance != null
+                ? SceneTransition.Instance
+                : FindFirstObjectByType<SceneTransition>();
+
+            if (transition != null)
+            {
+                StartCoroutine(transition.PlayOutroAndDoAction(() =>
+                {
+                    isReloadingScene = false;
+                    SceneManager.LoadScene(mapSceneName);
+                }, SceneTransition.TransitionType.Curtains));
+            }
+            else
+            {
+                isReloadingScene = false;
+                SceneManager.LoadScene(mapSceneName);
+            }
+            return;
+        }
+
+        PlayerHealth[] allPlayers = FindObjectsByType<PlayerHealth>(FindObjectsSortMode.None);
+        if (allPlayers.Length == 0) return;
+
+        foreach (PlayerHealth p in allPlayers)
+        {
+            if (p != null && p.CurrentHealth > 0)
+            {
+                return;
+            }
+        }
+
+        isReloadingScene = true;
+
+        SceneTransition normalTransition = SceneTransition.Instance != null
+            ? SceneTransition.Instance
+            : FindFirstObjectByType<SceneTransition>();
+
+        if (normalTransition != null)
+        {
+            StartCoroutine(normalTransition.PlayOutroAndDoAction(() =>
+            {
+                isReloadingScene = false;
+                SceneManager.LoadScene(currentScene);
+            }, SceneTransition.TransitionType.Curtains));
+        }
+        else
+        {
+            isReloadingScene = false;
+            SceneManager.LoadScene(currentScene);
         }
     }
 

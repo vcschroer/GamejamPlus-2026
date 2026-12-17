@@ -37,6 +37,7 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private bool isCompletedAndLocked = false;
 
     private static MapButtonHover activeCardButton;
+    private static bool isEnteringHouse = false;
 
     public string NodeId => nodeId;
     public bool IsCompletedAndLocked => isCompletedAndLocked;
@@ -77,7 +78,15 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     private void Start()
     {
+        isEnteringHouse = false;
         RefreshNodeLockState();
+    }
+
+    private SceneTransition GetTransition()
+    {
+        return SceneTransition.Instance != null
+            ? SceneTransition.Instance
+            : FindFirstObjectByType<SceneTransition>();
     }
 
     public void RefreshNodeLockState()
@@ -107,6 +116,11 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public void EnterHouse()
     {
+        if (isEnteringHouse) return;
+
+        SceneTransition transition = GetTransition();
+        if (transition != null && transition.IsTransitioning) return;
+
         RefreshNodeLockState();
 
         if (isCompletedAndLocked)
@@ -121,13 +135,34 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
             return;
         }
 
-        if (GameManager.Instance != null)
+        isEnteringHouse = true;
+
+        if (transition != null)
         {
-            GameManager.Instance.TryEnterMapNode(nodeId, targetSceneName);
+            StartCoroutine(transition.PlayOutroAndDoAction(() =>
+            {
+                isEnteringHouse = false;
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.TryEnterMapNode(nodeId, targetSceneName);
+                }
+                else
+                {
+                    SceneManager.LoadScene(targetSceneName);
+                }
+            }, SceneTransition.TransitionType.Curtains));
         }
         else
         {
-            SceneManager.LoadScene(targetSceneName);
+            isEnteringHouse = false;
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.TryEnterMapNode(nodeId, targetSceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(targetSceneName);
+            }
         }
     }
 
@@ -160,7 +195,11 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     private void TriggerSelectionAction()
     {
-        if (isCompletedAndLocked) return;
+        if (isCompletedAndLocked || isEnteringHouse) return;
+
+        SceneTransition transition = GetTransition();
+        if (transition != null && transition.IsTransitioning) return;
+
         if (activeCardButton == this) return;
 
         if (activeCardButton != null && activeCardButton != this)

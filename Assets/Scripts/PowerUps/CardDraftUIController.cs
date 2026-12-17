@@ -30,12 +30,14 @@ public class CardDraftUIController : MonoBehaviour
     [Header("Painel Geral")]
     [SerializeField] private GameObject draftPanel;
     [SerializeField] private Image draftBackgroundPanel;
+    [SerializeField] private Image dividerImage;
     [SerializeField] private OverworldPlayer overworldPlayer;
     [SerializeField] private CanvasGroup mapCanvasGroup;
     [SerializeField] private float stickDeadzone = 0.5f;
 
     [Header("Animações de Entrada e Escolha")]
     [SerializeField] private float backgroundFadeDuration = 0.3f;
+    [SerializeField] private float dividerFadeOutDuration = 0.4f;
     [SerializeField] private float cardEntranceDuration = 0.55f;
     [SerializeField] private float cardStaggerDelay = 0.08f;
     [SerializeField] private float boxesEntranceDuration = 0.45f;
@@ -76,8 +78,12 @@ public class CardDraftUIController : MonoBehaviour
 
     private int p1SelectedIndex = 0;
     private int p2SelectedIndex = 0;
+    private int p1ChosenIndex = -1;
+    private int p2ChosenIndex = -1;
     private bool p1HasChosen = false;
     private bool p2HasChosen = false;
+    private bool p1Active = true;
+    private bool p2Active = true;
     private bool isEntering = false;
     private bool isClosing = false;
 
@@ -85,6 +91,7 @@ public class CardDraftUIController : MonoBehaviour
     private bool p2StickNeutral = true;
 
     private float targetBackgroundAlpha = 0.75f;
+    private float targetDividerAlpha = 1f;
     private GameObject savedMapSelectedObject;
     private Coroutine entranceCoroutine;
     private Coroutine p1ConfirmCoroutine;
@@ -123,6 +130,11 @@ public class CardDraftUIController : MonoBehaviour
         if (draftBackgroundPanel != null)
         {
             targetBackgroundAlpha = draftBackgroundPanel.color.a > 0.01f ? draftBackgroundPanel.color.a : 0.75f;
+        }
+
+        if (dividerImage != null)
+        {
+            targetDividerAlpha = dividerImage.color.a > 0.01f ? dividerImage.color.a : 1f;
         }
     }
 
@@ -229,6 +241,29 @@ public class CardDraftUIController : MonoBehaviour
         }
     }
 
+    private void SetPlayerSideActive(int playerNumber, bool active)
+    {
+        GameObject headerObj = playerNumber == 1
+            ? (player1HeaderContainer != null ? player1HeaderContainer : (player1HeaderText != null ? player1HeaderText.gameObject : null))
+            : (player2HeaderContainer != null ? player2HeaderContainer : (player2HeaderText != null ? player2HeaderText.gameObject : null));
+
+        GameObject descObj = playerNumber == 1
+            ? (player1DescriptionContainer != null ? player1DescriptionContainer : (player1SharedDescriptionText != null ? player1SharedDescriptionText.gameObject : null))
+            : (player2DescriptionContainer != null ? player2DescriptionContainer : (player2SharedDescriptionText != null ? player2SharedDescriptionText.gameObject : null));
+
+        if (headerObj != null) headerObj.SetActive(active);
+        if (descObj != null) descObj.SetActive(active);
+
+        if (!active)
+        {
+            List<CardSlotUI> slots = playerNumber == 1 ? player1Slots : player2Slots;
+            for (int i = 0; i < slots.Count; i++)
+            {
+                if (slots[i].rootObject != null) slots[i].rootObject.SetActive(false);
+            }
+        }
+    }
+
     [ContextMenu("Testar Abertura do Draft")]
     public void OpenDraftForBothPlayers()
     {
@@ -243,37 +278,62 @@ public class CardDraftUIController : MonoBehaviour
         if (p2ConfirmCoroutine != null) StopCoroutine(p2ConfirmCoroutine);
         if (closeSequenceCoroutine != null) StopCoroutine(closeSequenceCoroutine);
 
-        p1OfferedCards = GameManager.Instance.DrawRandomCardsForPlayer(1, player1Slots.Count, allowDuplicates: true);
-        p2OfferedCards = GameManager.Instance.DrawRandomCardsForPlayer(2, player2Slots.Count, allowDuplicates: true);
+        int voleiWinner = PlayerPrefs.GetInt("VoleiWinner", 0);
+        p1Active = voleiWinner == 0 || voleiWinner == 1;
+        p2Active = voleiWinner == 0 || voleiWinner == 2;
+
+        p1OfferedCards = p1Active ? GameManager.Instance.DrawRandomCardsForPlayer(1, player1Slots.Count, allowDuplicates: true) : new List<PowerUpCardData>();
+        p2OfferedCards = p2Active ? GameManager.Instance.DrawRandomCardsForPlayer(2, player2Slots.Count, allowDuplicates: true) : new List<PowerUpCardData>();
 
         if (p1OfferedCards.Count == 0 && p2OfferedCards.Count == 0)
         {
+            PlayerPrefs.DeleteKey("VoleiWinner");
             GameManager.Instance.CompleteCardDraft();
             SetMapLocked(false);
             if (draftPanel != null) draftPanel.SetActive(false);
             return;
         }
 
-        p1HasChosen = p1OfferedCards.Count == 0;
-        p2HasChosen = p2OfferedCards.Count == 0;
+        p1HasChosen = !p1Active || p1OfferedCards.Count == 0;
+        p2HasChosen = !p2Active || p2OfferedCards.Count == 0;
         p1SelectedIndex = 0;
         p2SelectedIndex = 0;
+        p1ChosenIndex = -1;
+        p2ChosenIndex = -1;
         isClosing = false;
 
         SetMapLocked(true);
         if (draftPanel != null) draftPanel.SetActive(true);
 
-        SetupBoxInitialState(player1HeaderContainer, player1HeaderText, p1HasChosen ? selectedHeaderString : selectingHeaderString);
-        SetupBoxInitialState(player2HeaderContainer, player2HeaderText, p2HasChosen ? selectedHeaderString : selectingHeaderString);
+        SetPlayerSideActive(1, p1Active);
+        SetPlayerSideActive(2, p2Active);
 
-        PopulateSlots(1, player1Slots, p1OfferedCards);
-        PopulateSlots(2, player2Slots, p2OfferedCards);
+        if (dividerImage != null)
+        {
+            bool showDivider = p1Active && p2Active;
+            dividerImage.gameObject.SetActive(showDivider);
+            dividerImage.enabled = showDivider;
+            if (showDivider)
+            {
+                SetGraphicAlpha(dividerImage, targetDividerAlpha);
+            }
+        }
 
-        UpdateHighlightVisuals(player1Slots, p1SelectedIndex, p1HasChosen);
-        UpdateHighlightVisuals(player2Slots, p2SelectedIndex, p2HasChosen);
+        if (p1Active)
+        {
+            SetupBoxInitialState(player1HeaderContainer, player1HeaderText, p1HasChosen ? selectedHeaderString : selectingHeaderString);
+            PopulateSlots(1, player1Slots, p1OfferedCards);
+            UpdateHighlightVisuals(player1Slots, p1SelectedIndex, p1HasChosen);
+            SetDescriptionBoxImmediate(player1DescriptionContainer, player1SharedDescriptionText, p1OfferedCards, p1SelectedIndex);
+        }
 
-        SetDescriptionBoxImmediate(player1DescriptionContainer, player1SharedDescriptionText, p1OfferedCards, p1SelectedIndex);
-        SetDescriptionBoxImmediate(player2DescriptionContainer, player2SharedDescriptionText, p2OfferedCards, p2SelectedIndex);
+        if (p2Active)
+        {
+            SetupBoxInitialState(player2HeaderContainer, player2HeaderText, p2HasChosen ? selectedHeaderString : selectingHeaderString);
+            PopulateSlots(2, player2Slots, p2OfferedCards);
+            UpdateHighlightVisuals(player2Slots, p2SelectedIndex, p2HasChosen);
+            SetDescriptionBoxImmediate(player2DescriptionContainer, player2SharedDescriptionText, p2OfferedCards, p2SelectedIndex);
+        }
 
         entranceCoroutine = StartCoroutine(PlayEntranceAnimationRoutine());
     }
@@ -324,8 +384,8 @@ public class CardDraftUIController : MonoBehaviour
             SetGraphicAlpha(draftBackgroundPanel, 0f);
         }
 
-        PrepareSlotsOffscreen(player1Slots, p1OfferedCards.Count);
-        PrepareSlotsOffscreen(player2Slots, p2OfferedCards.Count);
+        if (p1Active) PrepareSlotsOffscreen(player1Slots, p1OfferedCards.Count);
+        if (p2Active) PrepareSlotsOffscreen(player2Slots, p2OfferedCards.Count);
         PrepareBoxesOffscreen();
 
         float bgElapsed = 0f;
@@ -350,14 +410,14 @@ public class CardDraftUIController : MonoBehaviour
         while (entranceElapsed < totalEntranceDuration)
         {
             entranceElapsed += Time.unscaledDeltaTime;
-            AnimateSlotsSlideIn(player1Slots, p1OfferedCards.Count, entranceElapsed);
-            AnimateSlotsSlideIn(player2Slots, p2OfferedCards.Count, entranceElapsed);
+            if (p1Active) AnimateSlotsSlideIn(player1Slots, p1OfferedCards.Count, entranceElapsed);
+            if (p2Active) AnimateSlotsSlideIn(player2Slots, p2OfferedCards.Count, entranceElapsed);
             AnimateBoxesSlideIn(entranceElapsed);
             yield return null;
         }
 
-        SnapSlotsToBasePosition(player1Slots, p1OfferedCards.Count);
-        SnapSlotsToBasePosition(player2Slots, p2OfferedCards.Count);
+        if (p1Active) SnapSlotsToBasePosition(player1Slots, p1OfferedCards.Count);
+        if (p2Active) SnapSlotsToBasePosition(player2Slots, p2OfferedCards.Count);
         SnapBoxesToBasePosition();
 
         isEntering = false;
@@ -366,10 +426,10 @@ public class CardDraftUIController : MonoBehaviour
 
     private void PrepareBoxesOffscreen()
     {
-        if (p1HeaderRect != null) p1HeaderRect.anchoredPosition = p1HeaderBasePos + Vector2.up * offscreenTopOffset;
-        if (p2HeaderRect != null) p2HeaderRect.anchoredPosition = p2HeaderBasePos + Vector2.up * offscreenTopOffset;
-        if (p1DescRect != null) p1DescRect.anchoredPosition = p1DescBasePos + Vector2.down * offscreenBottomOffset;
-        if (p2DescRect != null) p2DescRect.anchoredPosition = p2DescBasePos + Vector2.down * offscreenBottomOffset;
+        if (p1Active && p1HeaderRect != null) p1HeaderRect.anchoredPosition = p1HeaderBasePos + Vector2.up * offscreenTopOffset;
+        if (p2Active && p2HeaderRect != null) p2HeaderRect.anchoredPosition = p2HeaderBasePos + Vector2.up * offscreenTopOffset;
+        if (p1Active && p1DescRect != null) p1DescRect.anchoredPosition = p1DescBasePos + Vector2.down * offscreenBottomOffset;
+        if (p2Active && p2DescRect != null) p2DescRect.anchoredPosition = p2DescBasePos + Vector2.down * offscreenBottomOffset;
     }
 
     private void AnimateBoxesSlideIn(float elapsed)
@@ -377,25 +437,25 @@ public class CardDraftUIController : MonoBehaviour
         float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, boxesEntranceDuration));
         float easedT = EaseOutBack(t);
 
-        if (p1HeaderRect != null)
+        if (p1Active && p1HeaderRect != null)
         {
             Vector2 start = p1HeaderBasePos + Vector2.up * offscreenTopOffset;
             p1HeaderRect.anchoredPosition = Vector2.LerpUnclamped(start, p1HeaderBasePos, easedT);
         }
 
-        if (p2HeaderRect != null)
+        if (p2Active && p2HeaderRect != null)
         {
             Vector2 start = p2HeaderBasePos + Vector2.up * offscreenTopOffset;
             p2HeaderRect.anchoredPosition = Vector2.LerpUnclamped(start, p2HeaderBasePos, easedT);
         }
 
-        if (p1DescRect != null)
+        if (p1Active && p1DescRect != null)
         {
             Vector2 start = p1DescBasePos + Vector2.down * offscreenBottomOffset;
             p1DescRect.anchoredPosition = Vector2.LerpUnclamped(start, p1DescBasePos, easedT);
         }
 
-        if (p2DescRect != null)
+        if (p2Active && p2DescRect != null)
         {
             Vector2 start = p2DescBasePos + Vector2.down * offscreenBottomOffset;
             p2DescRect.anchoredPosition = Vector2.LerpUnclamped(start, p2DescBasePos, easedT);
@@ -500,16 +560,16 @@ public class CardDraftUIController : MonoBehaviour
     {
         if (draftPanel == null || !draftPanel.activeSelf || isEntering || isClosing) return;
 
-        if (!p1HasChosen)
+        if (p1Active && !p1HasChosen)
         {
             AnimateHoverScale(player1Slots, p1SelectedIndex, false);
         }
-        if (!p2HasChosen)
+        if (p2Active && !p2HasChosen)
         {
             AnimateHoverScale(player2Slots, p2SelectedIndex, false);
         }
 
-        if (!p1HasChosen && p1OfferedCards.Count > 0)
+        if (p1Active && !p1HasChosen && p1OfferedCards.Count > 0)
         {
             InputDevice p1Device = ResolvePlayerDevice(1);
             HandlePlayerDeviceInput(p1Device, ref p1SelectedIndex, p1OfferedCards.Count, ref p1StickNeutral, () =>
@@ -522,7 +582,7 @@ public class CardDraftUIController : MonoBehaviour
             });
         }
 
-        if (!p2HasChosen && p2OfferedCards.Count > 0)
+        if (p2Active && !p2HasChosen && p2OfferedCards.Count > 0)
         {
             InputDevice p2Device = ResolvePlayerDevice(2);
             HandlePlayerDeviceInput(p2Device, ref p2SelectedIndex, p2OfferedCards.Count, ref p2StickNeutral, () =>
@@ -578,7 +638,7 @@ public class CardDraftUIController : MonoBehaviour
     {
         if (draftPanel == null || !draftPanel.activeSelf || isEntering || isClosing) return;
 
-        if (playerNumber == 1 && !p1HasChosen && slotIndex >= 0 && slotIndex < p1OfferedCards.Count)
+        if (playerNumber == 1 && p1Active && !p1HasChosen && slotIndex >= 0 && slotIndex < p1OfferedCards.Count)
         {
             if (p1SelectedIndex != slotIndex)
             {
@@ -588,7 +648,7 @@ public class CardDraftUIController : MonoBehaviour
                 UpdateSharedDescriptionWithPop(1, player1SharedDescriptionText, p1OfferedCards, p1SelectedIndex);
             }
         }
-        else if (playerNumber == 2 && !p2HasChosen && slotIndex >= 0 && slotIndex < p2OfferedCards.Count)
+        else if (playerNumber == 2 && p2Active && !p2HasChosen && slotIndex >= 0 && slotIndex < p2OfferedCards.Count)
         {
             if (p2SelectedIndex != slotIndex)
             {
@@ -604,13 +664,13 @@ public class CardDraftUIController : MonoBehaviour
     {
         if (draftPanel == null || !draftPanel.activeSelf || isEntering || isClosing) return;
 
-        if (playerNumber == 1 && !p1HasChosen && slotIndex >= 0 && slotIndex < p1OfferedCards.Count)
+        if (playerNumber == 1 && p1Active && !p1HasChosen && slotIndex >= 0 && slotIndex < p1OfferedCards.Count)
         {
             p1SelectedIndex = slotIndex;
             if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("UI_Confirm");
             ConfirmPlayerChoice(1, slotIndex);
         }
-        else if (playerNumber == 2 && !p2HasChosen && slotIndex >= 0 && slotIndex < p2OfferedCards.Count)
+        else if (playerNumber == 2 && p2Active && !p2HasChosen && slotIndex >= 0 && slotIndex < p2OfferedCards.Count)
         {
             p2SelectedIndex = slotIndex;
             if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("UI_Confirm");
@@ -808,6 +868,7 @@ public class CardDraftUIController : MonoBehaviour
             if (p1HasChosen || chosenIndex < 0 || chosenIndex >= p1OfferedCards.Count) return;
 
             p1HasChosen = true;
+            p1ChosenIndex = chosenIndex;
             GameManager.Instance?.SelectPowerUpCardForPlayer(1, p1OfferedCards[chosenIndex]);
 
             if (player1HeaderText != null && player1HeaderText.text != selectedHeaderString)
@@ -830,6 +891,7 @@ public class CardDraftUIController : MonoBehaviour
             if (p2HasChosen || chosenIndex < 0 || chosenIndex >= p2OfferedCards.Count) return;
 
             p2HasChosen = true;
+            p2ChosenIndex = chosenIndex;
             GameManager.Instance?.SelectPowerUpCardForPlayer(2, p2OfferedCards[chosenIndex]);
 
             if (player2HeaderText != null && player2HeaderText.text != selectedHeaderString)
@@ -971,13 +1033,22 @@ public class CardDraftUIController : MonoBehaviour
         Vector2 p1DescCloseStart = p1DescRect != null ? p1DescRect.anchoredPosition : p1DescBasePos;
         Vector2 p2DescCloseStart = p2DescRect != null ? p2DescRect.anchoredPosition : p2DescBasePos;
 
-        float fadeDur = Mathf.Max(0.01f, backgroundFadeDuration * 0.8f);
-        float fadeElapsed = 0f;
+        RectTransform p1ChosenRect = (p1Active && p1ChosenIndex >= 0 && p1ChosenIndex < player1Slots.Count) ? player1Slots[p1ChosenIndex].rectTransform : null;
+        RectTransform p2ChosenRect = (p2Active && p2ChosenIndex >= 0 && p2ChosenIndex < player2Slots.Count) ? player2Slots[p2ChosenIndex].rectTransform : null;
 
-        while (fadeElapsed < fadeDur)
+        Vector2 p1ChosenStartPos = p1ChosenRect != null ? p1ChosenRect.anchoredPosition : Vector2.zero;
+        Vector2 p2ChosenStartPos = p2ChosenRect != null ? p2ChosenRect.anchoredPosition : Vector2.zero;
+
+        float exitDur = Mathf.Max(0.01f, backgroundFadeDuration * 0.8f);
+        float divDur = Mathf.Max(0.01f, dividerFadeOutDuration);
+        float totalDur = Mathf.Max(exitDur, divDur);
+        float elapsed = 0f;
+
+        while (elapsed < totalDur)
         {
-            fadeElapsed += Time.unscaledDeltaTime;
-            float t = Mathf.Clamp01(fadeElapsed / fadeDur);
+            elapsed += Time.unscaledDeltaTime;
+
+            float t = Mathf.Clamp01(elapsed / exitDur);
             float easeOut = t * t;
 
             if (draftBackgroundPanel != null)
@@ -986,19 +1057,39 @@ public class CardDraftUIController : MonoBehaviour
                 SetGraphicAlpha(draftBackgroundPanel, alpha);
             }
 
-            if (p1HeaderRect != null)
+            if (dividerImage != null && p1Active && p2Active)
+            {
+                float divT = Mathf.Clamp01(elapsed / divDur);
+                float divAlpha = Mathf.Lerp(targetDividerAlpha, 0f, Mathf.SmoothStep(0f, 1f, divT));
+                SetGraphicAlpha(dividerImage, divAlpha);
+            }
+
+            if (p1ChosenRect != null)
+                p1ChosenRect.anchoredPosition = Vector2.Lerp(p1ChosenStartPos, p1ChosenStartPos + Vector2.down * offscreenBottomOffset, easeOut);
+            if (p2ChosenRect != null)
+                p2ChosenRect.anchoredPosition = Vector2.Lerp(p2ChosenStartPos, p2ChosenStartPos + Vector2.down * offscreenBottomOffset, easeOut);
+
+            if (p1Active && p1HeaderRect != null)
                 p1HeaderRect.anchoredPosition = Vector2.Lerp(p1HeaderCloseStart, p1HeaderBasePos + Vector2.up * offscreenTopOffset, easeOut);
-            if (p2HeaderRect != null)
+            if (p2Active && p2HeaderRect != null)
                 p2HeaderRect.anchoredPosition = Vector2.Lerp(p2HeaderCloseStart, p2HeaderBasePos + Vector2.up * offscreenTopOffset, easeOut);
-            if (p1DescRect != null)
+            if (p1Active && p1DescRect != null)
                 p1DescRect.anchoredPosition = Vector2.Lerp(p1DescCloseStart, p1DescBasePos + Vector2.down * offscreenBottomOffset, easeOut);
-            if (p2DescRect != null)
+            if (p2Active && p2DescRect != null)
                 p2DescRect.anchoredPosition = Vector2.Lerp(p2DescCloseStart, p2DescBasePos + Vector2.down * offscreenBottomOffset, easeOut);
 
             yield return null;
         }
 
+        if (dividerImage != null)
+        {
+            SetGraphicAlpha(dividerImage, 0f);
+        }
+
         SnapBoxesToBasePosition();
+
+        PlayerPrefs.DeleteKey("VoleiWinner");
+        PlayerPrefs.Save();
 
         GameManager.Instance?.CompleteCardDraft();
         if (draftPanel != null) draftPanel.SetActive(false);

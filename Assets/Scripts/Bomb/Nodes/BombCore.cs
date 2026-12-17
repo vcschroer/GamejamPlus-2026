@@ -285,6 +285,27 @@ public class BombCore : MonoBehaviour
             Explode(boss);
     }
 
+    public void ForceReturnToPlayer(Transform playerTransform)
+    {
+        if (playerTransform == null || isExploded) return;
+
+        isRandomizing = false;
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+        groundSoundPlayed = false;
+
+        currentTimer = bombDuration;
+        PlayCountdownSound();
+
+        if (bombEffects != null)
+        {
+            bombEffects.ResetVisuals();
+        }
+
+        PickUp(playerTransform);
+        transform.position = playerTransform.position + headOffset;
+    }
+
     public void PickUp(Transform playerTransform)
     {
         if (playerTransform == null) return;
@@ -450,7 +471,6 @@ public class BombCore : MonoBehaviour
             StartCoroutine(RespawnAndShuffleRoutine());
             return;
         }
-
 
         if (isHeld && currentHolder != null)
         {

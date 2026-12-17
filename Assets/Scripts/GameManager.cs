@@ -45,7 +45,7 @@ public class GameManager : MonoBehaviour
     [Header("Estado Atual da Run")]
     public SaveData currentSave;
     public string activeBossNodeId { get; private set; }
-    public bool pendingCardDraftAfterBoss { get; private set; } = false;
+    public bool pendingCardDraftAfterBoss { get; set; } = false;
     public string nextSceneAfterCutscene { get; private set; } = "";
 
     public InputDevice Player1Device { get; private set; }

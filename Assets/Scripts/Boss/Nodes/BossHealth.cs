@@ -31,6 +31,7 @@ public class BossHealth : MonoBehaviour
     private Quaternion spriteBaseLocalRotation = Quaternion.identity;
     private float currentLeanAngle;
     private int lastHealthForVisuals = -1;
+    private bool isDying = false;
 
     private void Awake()
     {
@@ -50,6 +51,8 @@ public class BossHealth : MonoBehaviour
 
     public void TakeDamage(int damageAmount)
     {
+        if (isDying) return;
+
         if (!core.IsStaggered)
         {
             Debug.Log("O Boss está protegido! Aguarde o Stagger para causar dano.");
@@ -159,6 +162,9 @@ public class BossHealth : MonoBehaviour
 
     private void Die()
     {
+        if (isDying) return;
+        isDying = true;
+
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss morte");
 
         if (deathBatParticlesPrefab != null)
@@ -204,6 +210,25 @@ public class BossHealth : MonoBehaviour
 
         string nextScene = string.IsNullOrEmpty(core.NextSceneAfterBoss) ? "Map" : core.NextSceneAfterBoss;
 
+        SceneTransition transition = SceneTransition.Instance != null
+            ? SceneTransition.Instance
+            : FindFirstObjectByType<SceneTransition>();
+
+        if (transition != null)
+        {
+            transition.StartCoroutine(transition.PlayOutroAndDoAction(() =>
+            {
+                LoadNextSceneAfterBoss(nextScene);
+            }, SceneTransition.TransitionType.Curtains));
+        }
+        else
+        {
+            LoadNextSceneAfterBoss(nextScene);
+        }
+    }
+
+    private void LoadNextSceneAfterBoss(string nextScene)
+    {
         if (GameManager.Instance != null)
         {
             if (SceneManager.GetActiveScene().name == "Tutorial Game")
