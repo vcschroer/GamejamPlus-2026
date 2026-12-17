@@ -190,7 +190,7 @@ MonoBehaviour:
   baseGravity: 4
   fallMultiplier: 2.5
   lowJumpMultiplier: 2
-  maxExtraJumps: 1
+  maxExtraJumps: 2
   wallCheck: {fileID: 4132684774460633319}
   wallCheckDistance: 0.01
   wallLayer:
