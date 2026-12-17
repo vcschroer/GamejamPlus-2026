@@ -4743,7 +4743,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -61
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5216865557776197225, guid: 1e3ed5c27b35c8e47959835126596594, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -6600,10 +6600,10 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -3
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: -371940057353126610, guid: ae254cb07cd0aa8469673849db052277, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -8964,7 +8964,7 @@ PrefabInstance:
     - target: {fileID: 729547259446150190, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4580717256363946739, guid: cd59108f0f594e843bdb3eb5a3fe0985, type: 3}
+      objectReference: {fileID: -1422687419636561229, guid: 5a6f74b8eedc1ef4fb84d3640b9df15c, type: 3}
     - target: {fileID: 729547259446150190, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -9029,6 +9029,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2590415788243739549, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
+      propertyPath: leanAnglePerString
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 2654092912204597596, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: dashScale.x
       value: 0.95
@@ -9068,7 +9072,7 @@ PrefabInstance:
     - target: {fileID: 3346992364517088642, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4580717256363946739, guid: cd59108f0f594e843bdb3eb5a3fe0985, type: 3}
+      objectReference: {fileID: -1422687419636561229, guid: 5a6f74b8eedc1ef4fb84d3640b9df15c, type: 3}
     - target: {fileID: 3346992364517088642, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -9088,7 +9092,7 @@ PrefabInstance:
     - target: {fileID: 3400376300616778032, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4580717256363946739, guid: cd59108f0f594e843bdb3eb5a3fe0985, type: 3}
+      objectReference: {fileID: -1422687419636561229, guid: 5a6f74b8eedc1ef4fb84d3640b9df15c, type: 3}
     - target: {fileID: 3400376300616778032, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: m_Color.b
       value: 1
@@ -9147,7 +9151,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7860126419820089786, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: maxHealth
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7860126419820089786, guid: 0e099a965b596764d8fd56183e3975d1, type: 3}
       propertyPath: nextSceneAfterBoss

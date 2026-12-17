@@ -14,6 +14,8 @@ public class TutorialManager : MonoBehaviour
 
     [SerializeField] private List<TutorialStage> tutorialStages = new List<TutorialStage>();
     [SerializeField] private float fadeDuration = 0.5f;
+    [SerializeField] private string mapSceneName = "Map";
+    [SerializeField] private float delayBeforeMapTransition = 1f;
 
     [SerializeField] private GameObject bombPrefab;
     [SerializeField] private BossController bossController;
@@ -24,6 +26,7 @@ public class TutorialManager : MonoBehaviour
     private bool bombSpawned = false;
     private bool bombPassed = false;
     private bool bossStaggerHit = false;
+    private bool transitioningToMap = false;
 
     private void Start()
     {
@@ -197,10 +200,10 @@ public class TutorialManager : MonoBehaviour
 
         ResetAllPlayersActionFlags();
 
-        StartCoroutine(TransitionStepRoutine(previousIndex, currentIndex));
+        StartCoroutine(TransitionStepRoutine(previousIndex, currentIndex, nextStep));
     }
 
-    private IEnumerator TransitionStepRoutine(int prevIndex, int currIndex)
+    private IEnumerator TransitionStepRoutine(int prevIndex, int currIndex, TutorialStep targetStep)
     {
         if (prevIndex < tutorialStages.Count && tutorialStages[prevIndex].stageGameObject != null)
         {
@@ -214,6 +217,21 @@ public class TutorialManager : MonoBehaviour
             nextObj.SetActive(true);
             SetObjectAlpha(nextObj, 0f);
             yield return StartCoroutine(FadeObjectAlpha(nextObj, 0f, 1f));
+        }
+
+        if (targetStep == TutorialStep.Completed && !transitioningToMap)
+        {
+            transitioningToMap = true;
+            yield return new WaitForSeconds(delayBeforeMapTransition);
+
+            if (GameManager.Instance != null)
+            {
+                GameManager.Instance.CompleteTutorialAndGoToMap(mapSceneName);
+            }
+            else
+            {
+                SceneManager.LoadScene(mapSceneName);
+            }
         }
     }
 

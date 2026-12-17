@@ -6223,6 +6223,8 @@ MonoBehaviour:
   - stageGameObject: {fileID: 1721646543}
   - stageGameObject: {fileID: 2096649883}
   fadeDuration: 0.5
+  mapSceneName: Map
+  delayBeforeMapTransition: 1
   bombPrefab: {fileID: 6277465724506003048, guid: 2a02cedc197eae44ca6581dc9750506c, type: 3}
   bossController: {fileID: 1164434224894492389}
 --- !u!4 &1302000398
@@ -11173,7 +11175,7 @@ PrefabInstance:
     - target: {fileID: 5944751266203701411, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4580717256363946739, guid: cd59108f0f594e843bdb3eb5a3fe0985, type: 3}
+      objectReference: {fileID: -1422687419636561229, guid: 5a6f74b8eedc1ef4fb84d3640b9df15c, type: 3}
     - target: {fileID: 5951169625764133665, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_Name
       value: Slime Sora
@@ -11233,7 +11235,7 @@ PrefabInstance:
     - target: {fileID: 7303051319992299945, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4580717256363946739, guid: cd59108f0f594e843bdb3eb5a3fe0985, type: 3}
+      objectReference: {fileID: -1422687419636561229, guid: 5a6f74b8eedc1ef4fb84d3640b9df15c, type: 3}
     - target: {fileID: 7423112042058538914, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.17117575
@@ -11299,6 +11301,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9061011106936959891, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: leanAnglePerString
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9061011106936959891, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: leftString.movementSpeed
       value: 1.02
       objectReference: {fileID: 0}
@@ -11325,7 +11331,7 @@ PrefabInstance:
     - target: {fileID: 9216431108242739271, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 4580717256363946739, guid: cd59108f0f594e843bdb3eb5a3fe0985, type: 3}
+      objectReference: {fileID: -1422687419636561229, guid: 5a6f74b8eedc1ef4fb84d3640b9df15c, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -70,6 +70,11 @@ public class PlayerCore : MonoBehaviour
         playerID = newID;
         ApplyVisuals();
 
+        if (GameManager.Instance != null)
+        {
+            GameManager.Instance.ApplyPowerUpsToPlayer(gameObject);
+        }
+
         PlayerHealth health = GetComponent<PlayerHealth>();
         if (health != null && PlayerUI.Instance != null)
         {

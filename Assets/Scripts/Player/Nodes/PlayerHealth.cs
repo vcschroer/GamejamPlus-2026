@@ -48,7 +48,8 @@ public class PlayerHealth : MonoBehaviour
         core = GetComponent<PlayerCore>();
         if (spriteRenderer == null) spriteRenderer = GetComponentInChildren<SpriteRenderer>();
 
-        baseMaxHealth = maxHealth;
+        baseMaxHealth = Mathf.Max(3, maxHealth);
+        maxHealth = baseMaxHealth;
         currentHealth = maxHealth;
     }
 
@@ -58,8 +59,10 @@ public class PlayerHealth : MonoBehaviour
         {
             GameManager.Instance.ApplyPowerUpsToPlayer(gameObject);
         }
-
-        NotifyUI();
+        else
+        {
+            NotifyUI();
+        }
     }
 
     private void Update()

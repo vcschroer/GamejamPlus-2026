@@ -205,5 +205,12 @@ public class PlayerCarrier : MonoBehaviour
     {
         isAiming = false;
         if (aimArrow != null) aimArrow.SetActive(false);
+
+        if (heldBomb != null)
+        {
+            BombCore bombToDrop = heldBomb;
+            heldBomb = null;
+            bombToDrop.DropStraightDown(core.PlayerCollider);
+        }
     }
 }

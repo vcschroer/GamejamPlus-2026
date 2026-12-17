@@ -389,6 +389,31 @@ public class BombCore : MonoBehaviour
         }
     }
 
+    public void DropStraightDown(Collider2D deadPlayerCol)
+    {
+        isHeld = false;
+        isThrown = true;
+        groundSoundPlayed = false;
+        currentHolder = null;
+
+        rb.simulated = true;
+        rb.bodyType = RigidbodyType2D.Dynamic;
+        rb.gravityScale = bombGravityScale;
+        rb.linearVelocity = Vector2.zero;
+        col.isTrigger = false;
+
+        if (bombEffects != null)
+        {
+            bombEffects.SetVisualsActive(true);
+            bombEffects.ToggleTrail(false);
+        }
+
+        if (deadPlayerCol != null)
+        {
+            StartCoroutine(IgnoreThrowerTemporarily(deadPlayerCol));
+        }
+    }
+
     public void DropByDeadPlayerToward(Vector2 throwDirection, float speed)
     {
         isHeld = false;

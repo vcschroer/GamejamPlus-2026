@@ -574,6 +574,15 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
         yield return new WaitForSeconds(Mathf.Max(0.18f, jumpLandingAnimDuration));
 
+        if (targetPlayer != null && slimeMovement != null)
+        {
+            float dist = Vector2.Distance(transform.position, targetPlayer.transform.position);
+            if (dist <= (slimeMovement.GetSlimeHalfWidth() + 0.8f))
+            {
+                slimeMovement.NotifyHitPlayer(targetPlayer.transform);
+            }
+        }
+
         ReturnToIdle();
 
         yield return new WaitForSeconds(jumpAttackRecoveryTime);

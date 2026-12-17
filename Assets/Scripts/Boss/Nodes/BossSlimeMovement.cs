@@ -43,6 +43,9 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     [SerializeField] private float hopAirFreezeNormalizedTime = 0.45f;
     [SerializeField] private float hopLandingAnimDuration = 0.18f;
 
+    [Header("Troca de Alvo ao Acertar Player")]
+    [SerializeField] private float retargetJumpCooldown = 0.35f;
+
     [Header("Squash & Stretch do Slime")]
     [SerializeField] private Vector2 jumpStretchScale = new Vector2(0.82f, 1.22f);
     [SerializeField] private Vector2 landSquashScale = new Vector2(1.28f, 0.74f);
@@ -59,6 +62,9 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     private Coroutine introRoutineInstance;
     private Coroutine hopRoutineInstance;
 
+    private Transform forcedTargetPlayer;
+    private float lastRetargetTime = -10f;
+
     public Collider2D FlightAreaCollider => arenaAreaCollider;
 
     private void Awake()
@@ -74,6 +80,7 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     {
         core.IsIntroFinished = false;
         isHopping = false;
+        forcedTargetPlayer = null;
         transform.position = startIntroPosition;
 
         if (introRoutineInstance != null) StopCoroutine(introRoutineInstance);
@@ -85,6 +92,82 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         if (introRoutineInstance != null) StopCoroutine(introRoutineInstance);
         if (hopRoutineInstance != null) StopCoroutine(hopRoutineInstance);
         isHopping = false;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        HandlePlayerContact(collision.collider);
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        HandlePlayerContact(collision.collider);
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        HandlePlayerContact(other);
+    }
+
+    private void HandlePlayerContact(Collider2D col)
+    {
+        if (col == null || !core.IsIntroFinished || core.IsStaggered || core.CurrentHealth <= 0) return;
+
+        PlayerCore hitPlayer = col.GetComponent<PlayerCore>() ?? col.GetComponentInParent<PlayerCore>();
+        if (hitPlayer != null && !hitPlayer.IsDead)
+        {
+            NotifyHitPlayer(hitPlayer.transform);
+        }
+    }
+
+    public void NotifyHitPlayer(Transform hitPlayer)
+    {
+        if (hitPlayer == null || !core.IsIntroFinished || core.IsStaggered || core.CurrentHealth <= 0) return;
+        if (Time.time - lastRetargetTime < retargetJumpCooldown) return;
+        lastRetargetTime = Time.time;
+
+        List<PlayerMovement> alivePlayers = GetAlivePlayersList();
+        PlayerMovement otherPlayer = null;
+
+        foreach (PlayerMovement p in alivePlayers)
+        {
+            if (p != null && p.transform != hitPlayer)
+            {
+                otherPlayer = p;
+                break;
+            }
+        }
+
+        if (otherPlayer != null)
+        {
+            forcedTargetPlayer = otherPlayer.transform;
+            currentTargetPos = new Vector2(otherPlayer.transform.position.x, GetGroundYAtX(otherPlayer.transform.position.x));
+        }
+        else
+        {
+            forcedTargetPlayer = null;
+            float awayDir = transform.position.x >= hitPlayer.position.x ? 1f : -1f;
+            float escapeX = transform.position.x + awayDir * Mathf.Max(minHopHorizontalDistance, 3.5f);
+            if (arenaAreaCollider != null)
+            {
+                Bounds b = arenaAreaCollider.bounds;
+                float halfW = GetSlimeHalfWidth();
+                escapeX = Mathf.Clamp(escapeX, b.min.x + halfW, b.max.x - halfW);
+            }
+            currentTargetPos = new Vector2(escapeX, GetGroundYAtX(escapeX));
+        }
+
+        if (!core.IsActing)
+        {
+            if (hopRoutineInstance != null)
+            {
+                StopCoroutine(hopRoutineInstance);
+                hopRoutineInstance = null;
+            }
+            isHopping = false;
+            hopCooldownTimer = 0f;
+            hopRoutineInstance = StartCoroutine(SlimeHopRoutine(currentTargetPos));
+        }
     }
 
     private void EnsureAnimatorPlaying()
@@ -332,7 +415,21 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         float chosenDirection = Random.value > 0.5f ? 1f : -1f;
         float stepDistance = Random.Range(minStep, maxStep);
 
-        if (alivePlayers.Count > 0 && Random.value < adjustedChaseChance)
+        if (forcedTargetPlayer != null)
+        {
+            PlayerMovement forcedPm = forcedTargetPlayer.GetComponent<PlayerMovement>();
+            if (forcedPm != null && !forcedPm.IsDead)
+            {
+                float deltaToForced = forcedTargetPlayer.position.x - currentX;
+                chosenDirection = deltaToForced >= 0f ? 1f : -1f;
+                stepDistance = Mathf.Clamp(Mathf.Abs(deltaToForced), minStep, maxStep);
+            }
+            else
+            {
+                forcedTargetPlayer = null;
+            }
+        }
+        else if (alivePlayers.Count > 0 && Random.value < adjustedChaseChance)
         {
             PlayerMovement targetPlayer = GetNearestPlayer();
             if (targetPlayer == null) targetPlayer = alivePlayers[Random.Range(0, alivePlayers.Count)];
@@ -456,6 +553,13 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
 
     public PlayerMovement GetNearestPlayer()
     {
+        if (forcedTargetPlayer != null)
+        {
+            PlayerMovement forcedPm = forcedTargetPlayer.GetComponent<PlayerMovement>();
+            if (forcedPm != null && !forcedPm.IsDead) return forcedPm;
+            forcedTargetPlayer = null;
+        }
+
         List<PlayerMovement> alivePlayers = GetAlivePlayersList();
         if (alivePlayers.Count == 0) return null;
 

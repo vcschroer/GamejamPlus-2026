@@ -906,6 +906,10 @@ PrefabInstance:
       value: 0.1
       objectReference: {fileID: 0}
     - target: {fileID: 7702047612485920989, guid: d86a1020cd31bf845ba71500b6138147, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c54f7c4e610001742a83b9ff746a08be, type: 2}
+    - target: {fileID: 7702047612485920989, guid: d86a1020cd31bf845ba71500b6138147, type: 3}
       propertyPath: m_Parameters.colorGradient.atime0
       value: 386
       objectReference: {fileID: 0}
