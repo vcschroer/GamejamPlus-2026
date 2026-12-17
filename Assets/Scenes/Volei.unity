@@ -6615,7 +6615,7 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0

@@ -364,6 +364,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2127763405364259504, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: c54f7c4e610001742a83b9ff746a08be, type: 2}
+    - target: {fileID: 2127763405364259504, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
       propertyPath: m_Parameters.textureScale.x
       value: 0.1
       objectReference: {fileID: 0}

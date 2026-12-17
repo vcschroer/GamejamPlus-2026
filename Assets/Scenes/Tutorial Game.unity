@@ -419,7 +419,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &125601802
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1044,13 +1044,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -1083,8 +1083,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1325,13 +1325,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -1364,8 +1364,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1450,7 +1450,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &396054358
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1472,7 +1472,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -33.999992}
+  m_AnchoredPosition: {x: 0, y: -129.99998}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &410725908
@@ -1528,13 +1528,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -1567,8 +1567,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1795,13 +1795,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -1834,8 +1834,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3005,13 +3005,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -3044,8 +3044,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3246,13 +3246,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -3285,8 +3285,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -3371,7 +3371,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &584751541
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3389,7 +3389,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -50.999992}
+  m_AnchoredPosition: {x: 0, y: -146.99998}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &600444024
@@ -3760,13 +3760,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -3799,8 +3799,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4045,13 +4045,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -4084,8 +4084,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -4714,13 +4714,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -4753,8 +4753,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5147,13 +5147,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -5187,7 +5187,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -5728,8 +5728,8 @@ Transform:
   m_GameObject: {fileID: 1186177129}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.3038, y: -2.0597, z: 0}
-  m_LocalScale: {x: 1.8747004, y: 1.750994, z: 2.056}
+  m_LocalPosition: {x: 0.1904, y: -2.0313, z: 0}
+  m_LocalScale: {x: 1.933818, y: 1.9137648, z: 2.056}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 853216227}
@@ -6206,7 +6206,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1351942572
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6227,7 +6227,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -76}
+  m_AnchoredPosition: {x: 0, y: -172}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1359080670
@@ -6573,13 +6573,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -6612,8 +6612,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7399,13 +7399,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -7438,8 +7438,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -7736,7 +7736,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1552670743
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7757,7 +7757,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -33.999992}
+  m_AnchoredPosition: {x: 0, y: -129.99998}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1574222820
@@ -8607,13 +8607,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -8646,8 +8646,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -8770,13 +8770,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -8809,8 +8809,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9060,13 +9060,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -9099,8 +9099,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9185,7 +9185,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1721646544
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9206,7 +9206,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -75, y: -33.999992}
+  m_AnchoredPosition: {x: -75, y: -129.99998}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1744538239
@@ -9262,13 +9262,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -9301,8 +9301,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9613,13 +9613,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -9652,8 +9652,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -9738,7 +9738,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1840040900
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9756,7 +9756,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -51}
+  m_AnchoredPosition: {x: 0, y: -147}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1840244052
@@ -10432,13 +10432,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -10595,13 +10595,13 @@ MonoBehaviour:
   usarWobble: 0
   velocidadeWobble: 4
   anguloMaximo: 8
-  usarHoverScale: 1
+  usarHoverScale: 0
   escalaHover: 1.12
   duracaoTransicaoScale: 0.1
   usarSquashNoClique: 0
   squashX: 1.25
   squashY: 0.75
-  usarTextWave: 1
+  usarTextWave: 0
   velocidadeWave: 2
   alturaOnda: 2
   frequenciaOnda: 0.35
@@ -10634,8 +10634,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 1895825407
-  m_fontColor: {r: 1, g: 1, b: 1, a: 0.4392157}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -10873,7 +10873,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2096649884
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10891,7 +10891,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -71, y: -33.999992}
+  m_AnchoredPosition: {x: -71, y: -129.99998}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2102902158
@@ -10909,7 +10909,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2102902159
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10927,7 +10927,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -50.999992}
+  m_AnchoredPosition: {x: 0, y: -146.99998}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2128511817

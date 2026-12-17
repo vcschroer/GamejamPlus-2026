@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -12,8 +13,36 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private GameObject optionsPanel;
     [SerializeField] private float delayBeforeAcceptInput = 1f;
 
+    [Header("Animação do Título")]
+    [SerializeField] private RectTransform titleImage;
+    [SerializeField] private float titleFloatAmplitude = 15f;
+    [SerializeField] private float titleFloatSpeed = 2f;
+
+    [Header("Texto de Clique para Jogar")]
+    [SerializeField] private Graphic pressAnyKeyGraphic;
+    [SerializeField] private float pressAnyKeyFadeDuration = 0.6f;
+
     private bool canPressAnyKey = false;
     private bool isTransitioning = false;
+    private Vector2 titleBasePos;
+    private bool titlePosCached = false;
+    private float targetPressAnyKeyAlpha = 1f;
+    private Coroutine fadeTextCoroutine;
+
+    private void Awake()
+    {
+        if (titleImage != null)
+        {
+            titleBasePos = titleImage.anchoredPosition;
+            titlePosCached = true;
+        }
+
+        if (pressAnyKeyGraphic != null)
+        {
+            targetPressAnyKeyAlpha = pressAnyKeyGraphic.color.a > 0.01f ? pressAnyKeyGraphic.color.a : 1f;
+            SetGraphicAlpha(pressAnyKeyGraphic, 0f);
+        }
+    }
 
     private void Start()
     {
@@ -40,6 +69,12 @@ public class MainMenu : MonoBehaviour
     {
         canPressAnyKey = false;
 
+        if (pressAnyKeyGraphic != null)
+        {
+            if (fadeTextCoroutine != null) StopCoroutine(fadeTextCoroutine);
+            SetGraphicAlpha(pressAnyKeyGraphic, 0f);
+        }
+
         SceneTransition transition = GetTransition();
         if (transition != null)
         {
@@ -48,16 +83,63 @@ public class MainMenu : MonoBehaviour
 
         yield return new WaitForSecondsRealtime(delayBeforeAcceptInput);
         canPressAnyKey = true;
+
+        if (pressAnyKeyGraphic != null)
+        {
+            if (fadeTextCoroutine != null) StopCoroutine(fadeTextCoroutine);
+            fadeTextCoroutine = StartCoroutine(FadeGraphicIn(pressAnyKeyGraphic, targetPressAnyKeyAlpha, pressAnyKeyFadeDuration));
+        }
+    }
+
+    private IEnumerator FadeGraphicIn(Graphic graphic, float targetAlpha, float duration)
+    {
+        float dur = Mathf.Max(0.01f, duration);
+        float elapsed = 0f;
+
+        while (elapsed < dur)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            float t = Mathf.Clamp01(elapsed / dur);
+            SetGraphicAlpha(graphic, Mathf.Lerp(0f, targetAlpha, Mathf.SmoothStep(0f, 1f, t)));
+            yield return null;
+        }
+
+        SetGraphicAlpha(graphic, targetAlpha);
+        fadeTextCoroutine = null;
+    }
+
+    private void SetGraphicAlpha(Graphic graphic, float alpha)
+    {
+        if (graphic == null) return;
+        Color c = graphic.color;
+        c.a = alpha;
+        graphic.color = c;
     }
 
     private void Update()
     {
+        AnimateTitleFloat();
+
         if (!canPressAnyKey || isTransitioning || IsSceneTransitionBusy()) return;
 
         if (mainMenuPanel != null && mainMenuPanel.activeInHierarchy && AnyInputPressed())
         {
             OpenOptionsWithCurtains();
         }
+    }
+
+    private void AnimateTitleFloat()
+    {
+        if (titleImage == null) return;
+
+        if (!titlePosCached)
+        {
+            titleBasePos = titleImage.anchoredPosition;
+            titlePosCached = true;
+        }
+
+        float offsetY = Mathf.Sin(Time.unscaledTime * titleFloatSpeed) * titleFloatAmplitude;
+        titleImage.anchoredPosition = new Vector2(titleBasePos.x, titleBasePos.y + offsetY);
     }
 
     private bool AnyInputPressed()
