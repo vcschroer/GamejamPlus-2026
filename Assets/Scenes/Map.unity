@@ -3578,8 +3578,8 @@ MonoBehaviour:
   - Casa_Tutorial
   isHomeOnlyNode: 1
   houseIconImage: {fileID: 1236576778}
-  unlockedHouseSprite: {fileID: 6847364555287643479, guid: 96da7abff4442364d9817e44a25caf76, type: 3}
-  lockedHouseSprite: {fileID: 1893118384829449028, guid: 6a99fac42c980ff4584b1057377cfea1, type: 3}
+  unlockedHouseSprite: {fileID: 1893118384829449028, guid: 6a99fac42c980ff4584b1057377cfea1, type: 3}
+  lockedHouseSprite: {fileID: 6847364555287643479, guid: 96da7abff4442364d9817e44a25caf76, type: 3}
   padlockObject: {fileID: 1687298512}
   lockedVisualObject: {fileID: 1687298512}
   lockedColor: {r: 1, g: 1, b: 1, a: 1}
@@ -4081,7 +4081,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 2.114, y: -0}
+  m_AnchoredPosition: {x: 2.114, y: 0}
   m_SizeDelta: {x: 22.486, y: 23.15}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1412809470

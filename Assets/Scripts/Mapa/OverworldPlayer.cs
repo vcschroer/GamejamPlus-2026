@@ -39,40 +39,47 @@ public class OverworldPlayer : MonoBehaviour
     {
         yield return null;
         allNodes = FindObjectsByType<MapButtonHover>(FindObjectsSortMode.None);
-        SpawnAtCurrentOrDefaultNode();
+        SpawnAtCurrentOrDefaultNode(allowSelect: !IsBlockedByDraft);
     }
 
-    private void SpawnAtCurrentOrDefaultNode()
+    private GameObject ResolvePreferredNodeObject()
     {
         if (allNodes == null || allNodes.Length == 0)
         {
             allNodes = FindObjectsByType<MapButtonHover>(FindObjectsSortMode.None);
         }
 
-        GameObject initialSelected = null;
-
         if (GameManager.Instance != null && GameManager.Instance.currentSave != null && !string.IsNullOrEmpty(GameManager.Instance.currentSave.currentNodeId))
         {
             string savedNodeId = GameManager.Instance.currentSave.currentNodeId;
             foreach (MapButtonHover node in allNodes)
             {
-                if (node != null && node.NodeId == savedNodeId)
+                if (node != null && node.gameObject.activeInHierarchy && node.NodeId == savedNodeId)
                 {
-                    initialSelected = node.gameObject;
-                    break;
+                    return node.gameObject;
                 }
             }
         }
 
-        if (initialSelected == null && defaultStartNode != null)
+        if (defaultStartNode != null && defaultStartNode.gameObject.activeInHierarchy)
         {
-            initialSelected = defaultStartNode.gameObject;
+            return defaultStartNode.gameObject;
         }
 
-        if (initialSelected == null && allNodes.Length > 0 && allNodes[0] != null)
+        foreach (MapButtonHover node in allNodes)
         {
-            initialSelected = allNodes[0].gameObject;
+            if (node != null && node.gameObject.activeInHierarchy)
+            {
+                return node.gameObject;
+            }
         }
+
+        return null;
+    }
+
+    private void SpawnAtCurrentOrDefaultNode(bool allowSelect)
+    {
+        GameObject initialSelected = ResolvePreferredNodeObject();
 
         if (initialSelected != null)
         {
@@ -88,7 +95,7 @@ public class OverworldPlayer : MonoBehaviour
 
             lastSelectedObject = initialSelected;
 
-            if (EventSystem.current != null && !IsBlockedByDraft)
+            if (allowSelect && EventSystem.current != null)
             {
                 EventSystem.current.sendNavigationEvents = true;
                 EventSystem.current.SetSelectedGameObject(initialSelected);
@@ -120,10 +127,17 @@ public class OverworldPlayer : MonoBehaviour
         }
         else
         {
+            nextMoveInputTime = 0f;
+
+            if (lastSelectedObject == null || !lastSelectedObject.activeInHierarchy)
+            {
+                lastSelectedObject = ResolvePreferredNodeObject();
+            }
+
             if (EventSystem.current != null)
             {
                 EventSystem.current.sendNavigationEvents = true;
-                if (EventSystem.current.currentSelectedGameObject == null && lastSelectedObject != null)
+                if (lastSelectedObject != null)
                 {
                     EventSystem.current.SetSelectedGameObject(lastSelectedObject);
                 }
@@ -212,7 +226,11 @@ public class OverworldPlayer : MonoBehaviour
             allNodes = FindObjectsByType<MapButtonHover>(FindObjectsSortMode.None);
         }
 
-        if (lastSelectedObject == null) return;
+        if (lastSelectedObject == null)
+        {
+            lastSelectedObject = ResolvePreferredNodeObject();
+            if (lastSelectedObject == null) return;
+        }
 
         RectTransform currentRect = lastSelectedObject.GetComponent<RectTransform>();
         if (currentRect == null) return;

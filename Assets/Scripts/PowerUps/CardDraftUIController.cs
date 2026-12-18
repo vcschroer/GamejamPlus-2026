@@ -198,8 +198,8 @@ public class CardDraftUIController : MonoBehaviour
         }
         else
         {
-            SetMapLocked(false);
             if (draftPanel != null) draftPanel.SetActive(false);
+            SetMapLocked(false);
         }
     }
 
@@ -289,8 +289,8 @@ public class CardDraftUIController : MonoBehaviour
         {
             PlayerPrefs.DeleteKey("VoleiWinner");
             GameManager.Instance.CompleteCardDraft();
-            SetMapLocked(false);
             if (draftPanel != null) draftPanel.SetActive(false);
+            SetMapLocked(false);
             return;
         }
 
@@ -302,8 +302,8 @@ public class CardDraftUIController : MonoBehaviour
         p2ChosenIndex = -1;
         isClosing = false;
 
-        SetMapLocked(true);
         if (draftPanel != null) draftPanel.SetActive(true);
+        SetMapLocked(true);
 
         SetPlayerSideActive(1, p1Active);
         SetPlayerSideActive(2, p2Active);
@@ -523,11 +523,6 @@ public class CardDraftUIController : MonoBehaviour
         if (overworldPlayer == null)
             overworldPlayer = FindFirstObjectByType<OverworldPlayer>();
 
-        if (overworldPlayer != null)
-        {
-            overworldPlayer.SetMovementLocked(locked);
-        }
-
         if (mapCanvasGroup != null)
         {
             mapCanvasGroup.interactable = !locked;
@@ -548,11 +543,16 @@ public class CardDraftUIController : MonoBehaviour
             else
             {
                 EventSystem.current.sendNavigationEvents = true;
-                if (savedMapSelectedObject != null)
+                if (savedMapSelectedObject != null && savedMapSelectedObject.activeInHierarchy)
                 {
                     EventSystem.current.SetSelectedGameObject(savedMapSelectedObject);
                 }
             }
+        }
+
+        if (overworldPlayer != null)
+        {
+            overworldPlayer.SetMovementLocked(locked);
         }
     }
 
@@ -1092,9 +1092,9 @@ public class CardDraftUIController : MonoBehaviour
         PlayerPrefs.Save();
 
         GameManager.Instance?.CompleteCardDraft();
-        if (draftPanel != null) draftPanel.SetActive(false);
-        SetMapLocked(false);
         isClosing = false;
         closeSequenceCoroutine = null;
+        if (draftPanel != null) draftPanel.SetActive(false);
+        SetMapLocked(false);
     }
 }
