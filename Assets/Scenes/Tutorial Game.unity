@@ -1714,7 +1714,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 399.999, y: 120.46242}
+  m_AnchoredPosition: {x: 399.99902, y: 120.46242}
   m_SizeDelta: {x: 11.850006, y: 3.38}
   m_Pivot: {x: -0.0000000055879354, y: 0.4999999}
 --- !u!1 &420981606
@@ -11373,7 +11373,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2182176749508376397, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: maxHealth
-      value: 999
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2182176749508376397, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: thinOutlineMaterial
@@ -11576,12 +11576,24 @@ PrefabInstance:
       value: 5.5
       objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: maxJumpAttackDuration
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: maxTimeBetweenAttacks
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: minJumpAttackDuration
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: minTimeBetweenAttacks
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
+      propertyPath: staggerChargeDuration
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: jumpImpactParticleCount
@@ -11609,7 +11621,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: normalAttacksBeforeRicochet
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8653839132876848030, guid: ea824f0bddc34eb4fbf10e9b50aac11a, type: 3}
       propertyPath: ricochetBounceParticlesPrefab

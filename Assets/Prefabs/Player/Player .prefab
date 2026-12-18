@@ -187,7 +187,7 @@ MonoBehaviour:
   visualTransform: {fileID: 6751954671375323930}
   paperFlipDuration: 0.25
   jumpForce: 16
-  baseGravity: 4
+  baseGravity: 3
   fallMultiplier: 2.5
   lowJumpMultiplier: 2
   maxExtraJumps: 1
@@ -324,7 +324,7 @@ MonoBehaviour:
   bossKnockbackForce: 26
   bossKnockbackDuration: 0.3
   bossKnockbackUpward: 0.75
-  playerKnockbackForce: 10
+  playerKnockbackForce: 20
   playerKnockbackDuration: 0.15
   lowHealthBlinkColor: {r: 1, g: 0.8352941, b: 0.8352941, a: 1}
   mediumHealthBlinkInterval: 0.65

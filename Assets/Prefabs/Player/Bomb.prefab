@@ -638,9 +638,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BombCore
   bombDuration: 8
-  bombGravityScale: 4
+  bombGravityScale: 3
   headOffset: {x: 0, y: 1.2, z: 0}
-  groundSlowdownFactor: 0.35
+  groundSlowdownFactor: 0.7
   shuffleCount: 0
   shuffleInterval: 0
   decelerateShuffle: 0
