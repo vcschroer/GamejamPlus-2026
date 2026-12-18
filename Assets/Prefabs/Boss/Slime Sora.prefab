@@ -491,6 +491,12 @@ MonoBehaviour:
   staggerWobbleMultiplier: 1
   staggerWobbleAngle: 5
   staggerWobbleSpeed: 5
+  deathPullUpDistance: 14
+  deathPullUpDuration: 1.2
+  deathPullUpDelay: 0.1
+  deathSwayAngle: 6
+  deathSwaySpeed: 10
+  returnToStartHeight: 1
 --- !u!114 &7797961736475870326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -516,6 +522,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43dcc9565ec76bc4091aeadba475e7a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSlimeCombat
+  idleStateName: Boss Idle
+  rangedStateName: Boss Range
+  staggerChargeStateName: Charging
+  staggerStateName: Stagger
+  jumpAirFreezeNormalizedTime: 0.45
+  jumpLandingAnimDuration: 0.25
   attacksStage3Of3: 0000000001000000
   attacksStage2Of3: 0000000001000000
   attacksStage1Of3: 0000000001000000
@@ -532,6 +544,7 @@ MonoBehaviour:
   minArcProjectiles: 1
   maxArcProjectiles: 3
   arcWindupDuration: 0.45
+  arcAttackAnimHoldTime: 0.75
   arcProjectileGravityScale: 2.2
   minArcFlightTime: 0.75
   maxArcFlightTime: 1.1
@@ -546,6 +559,7 @@ MonoBehaviour:
   jumpImpactParticlesPrefab: {fileID: 4236202958813998823, guid: b5bf3054807f15b4a8d24189f3b99a9b, type: 3}
   jumpImpactParticleCount: 3
   jumpParticleLineSpacing: 0.6
+  jumpImpactPropsMultiplier: 1.3
   minRicochetSpeed: 14
   maxRicochetSpeed: 22
   ricochetArcGravity: 26
@@ -560,6 +574,7 @@ MonoBehaviour:
   ricochetTrailRenderer: {fileID: 0}
   ricochetBounceParticlesPrefab: {fileID: 4236202958813998823, guid: b5bf3054807f15b4a8d24189f3b99a9b, type: 3}
   ricochetFallToGroundDuration: 0.25
+  ricochetFloorPropsMultiplier: 1.1
   groundPoint: {fileID: 0}
   arenaObstacleLayers:
     serializedVersion: 2
@@ -579,6 +594,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e24075cb193baab4c90499c1f7d72bb4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSlimeMovement
+  idleStateName: Boss Idle
   introDelay: 2
   startIntroPosition: {x: 0, y: 18}
   endIntroPosition: {x: 0, y: -4}
@@ -586,6 +602,12 @@ MonoBehaviour:
   introRoarDuration: 1.2
   introShakeDuration: 0.45
   introShakeIntensity: 0.25
+  introPropsImpactMultiplier: 1.4
+  introWarningObject: {fileID: 0}
+  introWarningYOffset: 0
+  overrideWarningPosition: 1
+  warningFloatAmplitude: 0.25
+  warningFloatSpeed: 4.5
   arenaAreaCollider: {fileID: 0}
   groundPoint: {fileID: 0}
   groundLayers:
@@ -603,6 +625,10 @@ MonoBehaviour:
   minHopCooldown: 0.35
   minHopHorizontalDistance: 2.8
   maxHopHorizontalDistance: 6
+  hopPropsImpactMultiplier: 0.75
+  hopAirFreezeNormalizedTime: 0.45
+  hopLandingAnimDuration: 0.18
+  retargetJumpCooldown: 0.35
   jumpStretchScale: {x: 0.82, y: 1.22}
   landSquashScale: {x: 1.28, y: 0.74}
   scaleRecoverySpeed: 12
