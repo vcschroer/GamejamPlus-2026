@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 806442590672840789}
   - component: {fileID: 570528755003271968}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Spot Light 2D
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -103,7 +103,7 @@ GameObject:
   - component: {fileID: 9122322660503144840}
   - component: {fileID: 6195875327544823741}
   - component: {fileID: 1164434225429199631}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Murr Sego
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -459,6 +459,7 @@ MonoBehaviour:
   deathBatParticlesPrefab: {fileID: 8879693362172605645, guid: 72cfccc989639c741b07f8f65bcfc7e5, type: 3}
   deathBatParticleCount: 5
   particleSpawnRadius: 1.5
+  damageCooldown: 0.25
   lowHealthBlinkColor: {r: 1, g: 0.8352941, b: 0.8352941, a: 1}
   mediumHealthBlinkInterval: 0.65
   lowHealthBlinkInterval: 0.15
@@ -466,6 +467,12 @@ MonoBehaviour:
   staggerWobbleMultiplier: 1
   staggerWobbleAngle: 5
   staggerWobbleSpeed: 5
+  deathPullUpDistance: 14
+  deathPullUpDuration: 1.2
+  deathPullUpDelay: 0.1
+  deathSwayAngle: 6
+  deathSwaySpeed: 10
+  returnToStartHeight: 1
 --- !u!114 &1164434225429199631
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -489,7 +496,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4630583612607331419}
   - component: {fileID: 729547259446150190}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: friosgrandes_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -580,7 +587,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8414146775942804459}
   - component: {fileID: 3346992364517088642}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: friosgrandes_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -670,7 +677,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3393960502397449162}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Firepoin
   m_TagString: Untagged
   m_Icon: {fileID: -5487077368411116049, guid: 0000000000000000d000000000000000, type: 0}
@@ -702,7 +709,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4960988358556958196}
   - component: {fileID: 3400376300616778032}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: friosgrandes_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -794,7 +801,7 @@ GameObject:
   - component: {fileID: 2849719097457892915}
   - component: {fileID: 5104063493224198059}
   - component: {fileID: 2775317644069487636}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -980,6 +987,10 @@ PrefabInstance:
     - target: {fileID: 8112577301832105812, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
       propertyPath: m_Name
       value: Trail
+      objectReference: {fileID: 0}
+    - target: {fileID: 8112577301832105812, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
+      propertyPath: m_Layer
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8112577301832105812, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
       propertyPath: m_IsActive

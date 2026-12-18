@@ -62,6 +62,12 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     [Range(0f, 1f)]
     [SerializeField] private float chasePlayerChance = 0.65f;
 
+    [Header("Variação e Volume do Áudio do Slime")]
+    [SerializeField] private Vector2 slimeAudioPitchRange = new Vector2(0.9f, 1.12f);
+    [SerializeField, Min(1)] private int slimeAudioVolumeLayers = 2;
+    [SerializeField, Min(1)] private int slimeAudioRepeatCount = 2;
+    [SerializeField, Min(0f)] private float slimeAudioRepeatDelay = 0.045f;
+
     private Vector2 currentTargetPos;
     private float hopCooldownTimer;
     private bool isHopping = false;
@@ -80,6 +86,45 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         if (core.SpriteRenderer != null)
         {
             baseVisualScale = core.SpriteRenderer.transform.localScale;
+        }
+    }
+
+    private void PlaySlimeSound(string soundName, float minPitchOffset = 0f, float maxPitchOffset = 0f)
+    {
+        if (SoundManager.Instance == null) return;
+        StartCoroutine(PlaySlimeSoundRoutine(soundName, minPitchOffset, maxPitchOffset));
+    }
+
+    private IEnumerator PlaySlimeSoundRoutine(string soundName, float minPitchOffset, float maxPitchOffset)
+    {
+        if (SoundManager.Instance == null) yield break;
+
+        AudioSource src = SoundManager.Instance.GetComponent<AudioSource>();
+        float previousPitch = src != null ? src.pitch : 1f;
+
+        for (int r = 0; r < slimeAudioRepeatCount; r++)
+        {
+            if (src != null)
+            {
+                float minP = Mathf.Max(0.1f, slimeAudioPitchRange.x + minPitchOffset);
+                float maxP = Mathf.Max(minP, slimeAudioPitchRange.y + maxPitchOffset);
+                src.pitch = Random.Range(minP, maxP);
+            }
+
+            for (int l = 0; l < slimeAudioVolumeLayers; l++)
+            {
+                SoundManager.Instance.PlaySound(soundName);
+            }
+
+            if (r < slimeAudioRepeatCount - 1 && slimeAudioRepeatDelay > 0f)
+            {
+                yield return new WaitForSeconds(slimeAudioRepeatDelay);
+            }
+        }
+
+        if (src != null)
+        {
+            src.pitch = previousPitch;
         }
     }
 
@@ -299,7 +344,7 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
 
         ApplyVisualSquash(landSquashScale);
 
-        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss morte");
+        PlaySlimeSound("slime boss morte", -0.07f, -0.02f);
         if (GameEffectsManager.Instance != null) GameEffectsManager.Instance.TriggerCameraShake(introShakeDuration, introShakeIntensity);
         if (core.BossEffects != null) core.BossEffects.TriggerImpact();
         if (SlimeArenaPropsEffects.Instance != null) SlimeArenaPropsEffects.Instance.TriggerHeavySlimeImpact(introPropsImpactMultiplier);
@@ -384,7 +429,7 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         targetPos.y = GetGroundYAtX(targetPos.x);
 
         ApplyVisualSquash(jumpStretchScale);
-        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss meelee");
+        PlaySlimeSound("slime boss meelee", 0f, 0.08f);
 
         bool enteredJumpState = false;
         bool frozenInAir = false;

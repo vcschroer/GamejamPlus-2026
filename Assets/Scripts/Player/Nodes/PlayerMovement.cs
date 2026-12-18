@@ -80,7 +80,11 @@ public class PlayerMovement : MonoBehaviour
     [Header("Power-Up: Dash Invulnerável")]
     [SerializeField] private bool hasInvulnerableDash = false;
     [SerializeField] private float invulnerableDashCooldown = 2.5f;
+    [SerializeField] private string bossLayerName = "Boss";
+    [SerializeField] private float bossCollisionRestoreDelay = 0.5f;
     private float nextInvulnerableDashTime = 0f;
+    private Coroutine restoreBossCollisionCoroutine;
+    private bool isIgnoringBossLayer = false;
 
     public bool IsInvulnerableDashReady => hasInvulnerableDash && Time.time >= nextInvulnerableDashTime;
     public float InvulnerableDashCooldownRemaining => Mathf.Max(0f, nextInvulnerableDashTime - Time.time);
@@ -174,6 +178,7 @@ public class PlayerMovement : MonoBehaviour
     private void OnDisable()
     {
         UnsubscribeInputs();
+        SetBossLayerCollisionIgnored(false);
     }
 
     private void UnsubscribeInputs()
@@ -447,6 +452,13 @@ public class PlayerMovement : MonoBehaviour
             activatedInvulnerability = true;
             nextInvulnerableDashTime = Time.time + invulnerableDashCooldown;
             if (health != null) health.SetDashInvulnerable(true);
+
+            if (restoreBossCollisionCoroutine != null)
+            {
+                StopCoroutine(restoreBossCollisionCoroutine);
+                restoreBossCollisionCoroutine = null;
+            }
+            SetBossLayerCollisionIgnored(true);
         }
 
         float originalGrav = core.Rb.gravityScale;
@@ -463,9 +475,10 @@ public class PlayerMovement : MonoBehaviour
 
         yield return new WaitForSeconds(dashTime);
 
-        if (activatedInvulnerability && health != null)
+        if (activatedInvulnerability)
         {
-            health.SetDashInvulnerable(false);
+            if (health != null) health.SetDashInvulnerable(false);
+            restoreBossCollisionCoroutine = StartCoroutine(RestoreBossLayerCollisionAfterDelay(bossCollisionRestoreDelay));
         }
 
         core.Rb.gravityScale = originalGrav;
@@ -479,6 +492,29 @@ public class PlayerMovement : MonoBehaviour
 
         yield return new WaitForSeconds(dashCooldown);
         canDash = true;
+    }
+
+    private IEnumerator RestoreBossLayerCollisionAfterDelay(float delay)
+    {
+        if (delay > 0f)
+        {
+            yield return new WaitForSeconds(delay);
+        }
+
+        SetBossLayerCollisionIgnored(false);
+        restoreBossCollisionCoroutine = null;
+    }
+
+    private void SetBossLayerCollisionIgnored(bool ignore)
+    {
+        int bossLayer = LayerMask.NameToLayer(bossLayerName);
+        if (bossLayer < 0) return;
+
+        int playerLayer = gameObject.layer;
+        if (ignore == isIgnoringBossLayer) return;
+
+        Physics2D.IgnoreLayerCollision(playerLayer, bossLayer, ignore);
+        isIgnoringBossLayer = ignore;
     }
 
     public void StartKnockback(Vector2 dir, float force, float duration)

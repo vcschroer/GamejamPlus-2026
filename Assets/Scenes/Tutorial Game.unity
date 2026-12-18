@@ -10260,7 +10260,7 @@ MonoBehaviour:
     volume: 1
   - soundName: bomb coutdown
     clip: {fileID: 8300000, guid: 08c4de19537ec104aae1773e07f683ca, type: 3}
-    volume: 1
+    volume: 0.687
   - soundName: ui hover
     clip: {fileID: 8300000, guid: 2f0334dde7d31894985276f439cc67fb, type: 3}
     volume: 1
@@ -10272,6 +10272,15 @@ MonoBehaviour:
     volume: 1
   - soundName: Pulo 3
     clip: {fileID: 8300000, guid: 1607571556af89248baa73f465d05e68, type: 3}
+    volume: 1
+  - soundName: slime boss morte
+    clip: {fileID: 8300000, guid: d5236609d5eae2945886b564d4e980a3, type: 3}
+    volume: 1
+  - soundName: slime projetil boss
+    clip: {fileID: 8300000, guid: d5236609d5eae2945886b564d4e980a3, type: 3}
+    volume: 1
+  - soundName: slime boss meelee
+    clip: {fileID: 8300000, guid: aabc895b566aed84baf4be575e984a29, type: 3}
     volume: 1
 --- !u!4 &1911815554
 Transform:
