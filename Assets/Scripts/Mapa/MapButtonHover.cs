@@ -124,9 +124,12 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
         if (houseIconImage != null)
         {
-            if (isLockedByRequirement && lockedHouseSprite != null)
+            if (isCompletedAndLocked)
             {
-                houseIconImage.sprite = lockedHouseSprite;
+                if (lockedHouseSprite != null)
+                {
+                    houseIconImage.sprite = lockedHouseSprite;
+                }
                 houseIconImage.color = lockedColor;
             }
             else

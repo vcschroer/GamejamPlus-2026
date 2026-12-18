@@ -618,6 +618,28 @@ public class CardDraftUIController : MonoBehaviour
         return null;
     }
 
+    private int GetMouseOwnerPlayerNumber()
+    {
+        if (Mouse.current == null || GameManager.Instance == null) return 0;
+
+        InputDevice p1Device = GameManager.Instance.GetDeviceForPlayer(1);
+        InputDevice p2Device = GameManager.Instance.GetDeviceForPlayer(2);
+
+        bool p1UsesMouse = p1Device is Mouse;
+        bool p2UsesMouse = p2Device is Mouse;
+
+        if (p1UsesMouse && !p2UsesMouse) return 1;
+        if (p2UsesMouse && !p1UsesMouse) return 2;
+
+        return 0;
+    }
+
+    public bool IsMouseAllowedForPlayer(int playerNumber)
+    {
+        int mouseOwner = GetMouseOwnerPlayerNumber();
+        return mouseOwner == playerNumber;
+    }
+
     private void AnimateHoverScale(List<CardSlotUI> slots, int selectedIndex, bool isLocked)
     {
         for (int i = 0; i < slots.Count; i++)
@@ -637,6 +659,7 @@ public class CardDraftUIController : MonoBehaviour
     public void OnCardHoveredByMouse(int playerNumber, int slotIndex)
     {
         if (draftPanel == null || !draftPanel.activeSelf || isEntering || isClosing) return;
+        if (!IsMouseAllowedForPlayer(playerNumber)) return;
 
         if (playerNumber == 1 && p1Active && !p1HasChosen && slotIndex >= 0 && slotIndex < p1OfferedCards.Count)
         {
@@ -663,6 +686,7 @@ public class CardDraftUIController : MonoBehaviour
     public void OnCardClickedByMouse(int playerNumber, int slotIndex)
     {
         if (draftPanel == null || !draftPanel.activeSelf || isEntering || isClosing) return;
+        if (!IsMouseAllowedForPlayer(playerNumber)) return;
 
         if (playerNumber == 1 && p1Active && !p1HasChosen && slotIndex >= 0 && slotIndex < p1OfferedCards.Count)
         {

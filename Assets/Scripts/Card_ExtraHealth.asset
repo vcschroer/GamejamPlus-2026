@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Card_ExtraHealth
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpCardData
   cardID: extra_health
-  cardName: +1 Vida
+  cardName: LIFEPOP
   powerUpType: 0
-  description: "Aumenta sua vida m\xE1xima em +1 ponto."
+  description: Increases your maximum health by +1 point.
   intValue: 1
   cooldownValue: 0
   player1Icon: {fileID: 7204701735097100477, guid: c319d8baecd88804d909a6af4d6af27d, type: 3}

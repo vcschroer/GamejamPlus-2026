@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Card_ExtraJump
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpCardData
   cardID: extra_jump
-  cardName: +1 Pulo
+  cardName: LE'SAPOI
   powerUpType: 1
-  description: Permite dar +1 pulo extra no ar.
+  description: Allows you to perform +1 extra mid-air jump.
   intValue: 1
   cooldownValue: 0
   player1Icon: {fileID: 1114494580210820238, guid: da6eb9fb76118dc4585ca2a0153dace7, type: 3}

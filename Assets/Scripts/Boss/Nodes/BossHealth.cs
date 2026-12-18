@@ -6,6 +6,15 @@ using UnityEngine.SceneManagement;
 public class BossHealth : MonoBehaviour
 {
     private BossCore core;
+    private bool isSlimeBoss;
+    private bool healthNarrationPlayed = false;
+
+    [Header("Narração de Vida")]
+    [SerializeField] private string normalBossLowHealthNarrationId = "LowHealth_1_3";
+    [SerializeField] private string slimeBossMidHealthNarrationId = "SlimeHealth_2_3";
+
+    [Header("Áudio")]
+    [SerializeField, Min(1)] private int audioVolumeLayers = 2;
 
     [Header("Efeito Visual de Dano & Partículas")]
     [SerializeField] private ParticleSystem damageParticleSystemPrefab;
@@ -50,6 +59,7 @@ public class BossHealth : MonoBehaviour
     private void Awake()
     {
         core = GetComponent<BossCore>();
+        isSlimeBoss = GetComponent<BossSlimeCombat>() != null;
         initialSceneY = transform.position.y;
 
         if (core.SpriteRenderer != null)
@@ -63,6 +73,16 @@ public class BossHealth : MonoBehaviour
     private void Start()
     {
         UpdateHealthVisuals(forceUpdate: true);
+    }
+
+    private void PlayBossSound(string soundName)
+    {
+        if (SoundManager.Instance == null || string.IsNullOrEmpty(soundName)) return;
+        int layers = Mathf.Max(1, audioVolumeLayers);
+        for (int i = 0; i < layers; i++)
+        {
+            SoundManager.Instance.PlaySound(soundName);
+        }
     }
 
     public void TakeDamage(int damageAmount)
@@ -82,11 +102,12 @@ public class BossHealth : MonoBehaviour
         core.CurrentHealth = Mathf.Clamp(core.CurrentHealth - damageAmount, 0, core.MaxHealth);
         Debug.Log($"[BossHealth] {name} recebeu {damageAmount} | HP: {beforeHp} -> {core.CurrentHealth}/{core.MaxHealth}");
 
-        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss dano");
+        PlayBossSound("boss dano");
         if (core.BossEffects != null) core.BossEffects.TriggerDamage();
 
         SpawnDamageParticleSystemRandomlyOnSprite();
         UpdateHealthVisuals();
+        CheckHealthNarration();
 
         core.IsStaggered = false;
         if (core.Animator != null) core.Animator.SetBool("IsStaggered", false);
@@ -98,6 +119,30 @@ public class BossHealth : MonoBehaviour
         {
             Debug.LogWarning($"[BossHealth] Die() chamado em {name}\n{System.Environment.StackTrace}");
             Die();
+        }
+    }
+
+    private void CheckHealthNarration()
+    {
+        if (healthNarrationPlayed || core.CurrentHealth <= 0) return;
+
+        float ratio = (float)core.CurrentHealth / Mathf.Max(1, core.MaxHealth);
+
+        if (isSlimeBoss)
+        {
+            if (ratio <= (2f / 3f) && !string.IsNullOrEmpty(slimeBossMidHealthNarrationId))
+            {
+                healthNarrationPlayed = true;
+                NarrationManager.Instance?.PlayNarration(slimeBossMidHealthNarrationId);
+            }
+        }
+        else
+        {
+            if (ratio <= (1f / 3f) && !string.IsNullOrEmpty(normalBossLowHealthNarrationId))
+            {
+                healthNarrationPlayed = true;
+                NarrationManager.Instance?.PlayNarration(normalBossLowHealthNarrationId);
+            }
         }
     }
 
@@ -215,7 +260,7 @@ public class BossHealth : MonoBehaviour
 
         core.NotifyDeath();
 
-        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss morte");
+        PlayBossSound("boss morte");
 
         if (deathBatParticlesPrefab != null)
         {

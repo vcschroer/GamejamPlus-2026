@@ -33,6 +33,20 @@ public class SceneTransition : MonoBehaviour
     [SerializeField] private string curtainsResourcesFolderName = "Transitions";
     [SerializeField] private Sprite[] curtainFramesOverride;
 
+    [Header("Cortinas de Cima")]
+    [SerializeField] private Image[] topCurtainImages;
+    [SerializeField] private SpriteRenderer[] topCurtainRenderers;
+    [SerializeField] private RectTransform topCurtainFadeRect;
+
+    [Header("Transparência quando Player está atrás")]
+    [SerializeField] private bool enableCurtainFadeBehindPlayer = true;
+    [SerializeField] private RectTransform firstCurtainFadeRect;
+    [SerializeField] private RectTransform secondCurtainFadeRect;
+    [Range(0f, 1f)]
+    [SerializeField] private float curtainFadeAlpha = 0.5f;
+    [SerializeField] private float curtainFadeSpeed = 10f;
+    [SerializeField] private string playerTag = "Player";
+
     [Header("Bounce ao Abrir as Cortinas")]
     [SerializeField] private bool enableOpenBounce = true;
     [SerializeField] private float openBounceAngle = 3.5f;
@@ -50,6 +64,9 @@ public class SceneTransition : MonoBehaviour
 
     private Quaternion firstCurtainInitialRotation = Quaternion.identity;
     private Quaternion secondCurtainInitialRotation = Quaternion.identity;
+    private float firstCurtainAlpha = 1f;
+    private float secondCurtainAlpha = 1f;
+    private float topCurtainAlpha = 1f;
 
     private bool isTransitioning = false;
     public bool IsTransitioning => isTransitioning;
@@ -97,6 +114,7 @@ public class SceneTransition : MonoBehaviour
     private void Update()
     {
         AnimateCurtainsWind();
+        UpdateCurtainsFadeForPlayers();
     }
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -178,6 +196,42 @@ public class SceneTransition : MonoBehaviour
         }).ThenBy(sprite => sprite.name).ToArray();
     }
 
+    private void SetCurtainAlphaImmediate(Image curtainImage, ref float alphaField, float alpha)
+    {
+        alphaField = alpha;
+        if (curtainImage == null) return;
+        Color c = curtainImage.color;
+        c.a = alpha;
+        curtainImage.color = c;
+    }
+
+    private void SetTopCurtainsAlphaImmediate(float alpha)
+    {
+        topCurtainAlpha = alpha;
+
+        if (topCurtainImages != null)
+        {
+            for (int i = 0; i < topCurtainImages.Length; i++)
+            {
+                if (topCurtainImages[i] == null) continue;
+                Color c = topCurtainImages[i].color;
+                c.a = alpha;
+                topCurtainImages[i].color = c;
+            }
+        }
+
+        if (topCurtainRenderers != null)
+        {
+            for (int i = 0; i < topCurtainRenderers.Length; i++)
+            {
+                if (topCurtainRenderers[i] == null) continue;
+                Color c = topCurtainRenderers[i].color;
+                c.a = alpha;
+                topCurtainRenderers[i].color = c;
+            }
+        }
+    }
+
     private void SetCurtainsToIdleState()
     {
         Sprite idleSprite = (curtainFrames != null && curtainFrames.Length > 0) ? curtainFrames[0] : null;
@@ -189,6 +243,7 @@ public class SceneTransition : MonoBehaviour
             firstCurtainImage.raycastTarget = false;
             firstCurtainImage.rectTransform.localRotation = firstCurtainInitialRotation;
             if (idleSprite != null) firstCurtainImage.sprite = idleSprite;
+            SetCurtainAlphaImmediate(firstCurtainImage, ref firstCurtainAlpha, 1f);
         }
 
         if (secondCurtainImage != null)
@@ -197,7 +252,10 @@ public class SceneTransition : MonoBehaviour
             secondCurtainImage.raycastTarget = false;
             secondCurtainImage.rectTransform.localRotation = secondCurtainInitialRotation;
             if (idleSprite != null) secondCurtainImage.sprite = idleSprite;
+            SetCurtainAlphaImmediate(secondCurtainImage, ref secondCurtainAlpha, 1f);
         }
+
+        SetTopCurtainsAlphaImmediate(1f);
     }
 
     private void SetCurtainsToClosedState()
@@ -211,6 +269,7 @@ public class SceneTransition : MonoBehaviour
             firstCurtainImage.raycastTarget = true;
             firstCurtainImage.rectTransform.localRotation = firstCurtainInitialRotation;
             if (closedSprite != null) firstCurtainImage.sprite = closedSprite;
+            SetCurtainAlphaImmediate(firstCurtainImage, ref firstCurtainAlpha, 1f);
         }
 
         if (secondCurtainImage != null)
@@ -219,13 +278,151 @@ public class SceneTransition : MonoBehaviour
             secondCurtainImage.raycastTarget = true;
             secondCurtainImage.rectTransform.localRotation = secondCurtainInitialRotation;
             if (closedSprite != null) secondCurtainImage.sprite = closedSprite;
+            SetCurtainAlphaImmediate(secondCurtainImage, ref secondCurtainAlpha, 1f);
         }
+
+        SetTopCurtainsAlphaImmediate(1f);
     }
 
     private bool IsOnFrameZero(Image curtainImage)
     {
         if (curtainImage == null || curtainFrames == null || curtainFrames.Length == 0) return false;
         return curtainImage.sprite == curtainFrames[0];
+    }
+
+    private void UpdateCurtainsFadeForPlayers()
+    {
+        bool canFadeSideCurtains = enableCurtainFadeBehindPlayer
+                                   && !isTransitioning
+                                   && IsOnFrameZero(firstCurtainImage)
+                                   && IsOnFrameZero(secondCurtainImage);
+
+        bool canFadeTopCurtains = enableCurtainFadeBehindPlayer
+                                  && !isTransitioning
+                                  && topCurtainFadeRect != null;
+
+        float firstTarget = 1f;
+        float secondTarget = 1f;
+        float topTarget = 1f;
+
+        RectTransform firstRect = firstCurtainFadeRect != null
+            ? firstCurtainFadeRect
+            : (firstCurtainImage != null ? firstCurtainImage.rectTransform : null);
+
+        RectTransform secondRect = secondCurtainFadeRect != null
+            ? secondCurtainFadeRect
+            : (secondCurtainImage != null ? secondCurtainImage.rectTransform : null);
+
+        if (canFadeSideCurtains || canFadeTopCurtains)
+        {
+            Camera worldCam = Camera.main;
+            if (worldCam != null)
+            {
+                GameObject[] players = FindPlayers();
+                foreach (GameObject player in players)
+                {
+                    if (player == null || !player.activeInHierarchy) continue;
+
+                    Vector3 screenPos = worldCam.WorldToScreenPoint(player.transform.position);
+                    if (screenPos.z < 0f) continue;
+
+                    if (canFadeSideCurtains && firstCurtainImage != null && firstRect != null && IsPointInsideRect(firstCurtainImage, firstRect, screenPos))
+                        firstTarget = curtainFadeAlpha;
+
+                    if (canFadeSideCurtains && secondCurtainImage != null && secondRect != null && IsPointInsideRect(secondCurtainImage, secondRect, screenPos))
+                        secondTarget = curtainFadeAlpha;
+
+                    if (canFadeTopCurtains && IsPointInsideRect(topCurtainFadeRect, screenPos))
+                        topTarget = curtainFadeAlpha;
+                }
+            }
+        }
+
+        if (firstCurtainImage != null)
+        {
+            firstCurtainAlpha = Mathf.Lerp(firstCurtainAlpha, firstTarget, Time.unscaledDeltaTime * curtainFadeSpeed);
+            Color c = firstCurtainImage.color;
+            c.a = firstCurtainAlpha;
+            firstCurtainImage.color = c;
+        }
+
+        if (secondCurtainImage != null)
+        {
+            secondCurtainAlpha = Mathf.Lerp(secondCurtainAlpha, secondTarget, Time.unscaledDeltaTime * curtainFadeSpeed);
+            Color c = secondCurtainImage.color;
+            c.a = secondCurtainAlpha;
+            secondCurtainImage.color = c;
+        }
+
+        topCurtainAlpha = Mathf.Lerp(topCurtainAlpha, topTarget, Time.unscaledDeltaTime * curtainFadeSpeed);
+
+        if (topCurtainImages != null)
+        {
+            for (int i = 0; i < topCurtainImages.Length; i++)
+            {
+                if (topCurtainImages[i] == null) continue;
+                Color c = topCurtainImages[i].color;
+                c.a = topCurtainAlpha;
+                topCurtainImages[i].color = c;
+            }
+        }
+
+        if (topCurtainRenderers != null)
+        {
+            for (int i = 0; i < topCurtainRenderers.Length; i++)
+            {
+                if (topCurtainRenderers[i] == null) continue;
+                Color c = topCurtainRenderers[i].color;
+                c.a = topCurtainAlpha;
+                topCurtainRenderers[i].color = c;
+            }
+        }
+    }
+
+    private GameObject[] FindPlayers()
+    {
+        if (!string.IsNullOrEmpty(playerTag))
+        {
+            try
+            {
+                return GameObject.FindGameObjectsWithTag(playerTag);
+            }
+            catch
+            {
+            }
+        }
+
+        PlayerMovement[] movements = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+        GameObject[] result = new GameObject[movements.Length];
+        for (int i = 0; i < movements.Length; i++)
+        {
+            result[i] = movements[i] != null ? movements[i].gameObject : null;
+        }
+        return result;
+    }
+
+    private bool IsPointInsideRect(Image referenceImage, RectTransform targetRect, Vector2 screenPoint)
+    {
+        if (referenceImage == null || targetRect == null || !referenceImage.gameObject.activeInHierarchy) return false;
+
+        Canvas canvas = referenceImage.canvas;
+        Camera uiCam = (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            ? canvas.worldCamera
+            : null;
+
+        return RectTransformUtility.RectangleContainsScreenPoint(targetRect, screenPoint, uiCam);
+    }
+
+    private bool IsPointInsideRect(RectTransform targetRect, Vector2 screenPoint)
+    {
+        if (targetRect == null || !targetRect.gameObject.activeInHierarchy) return false;
+
+        Canvas canvas = targetRect.GetComponentInParent<Canvas>();
+        Camera uiCam = (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            ? canvas.worldCamera
+            : null;
+
+        return RectTransformUtility.RectangleContainsScreenPoint(targetRect, screenPoint, uiCam);
     }
 
     private void AnimateCurtainsWind()
@@ -351,12 +548,15 @@ public class SceneTransition : MonoBehaviour
         {
             firstCurtainImage.raycastTarget = true;
             firstCurtainImage.rectTransform.localRotation = firstCurtainInitialRotation;
+            SetCurtainAlphaImmediate(firstCurtainImage, ref firstCurtainAlpha, 1f);
         }
         if (secondCurtainImage != null)
         {
             secondCurtainImage.raycastTarget = true;
             secondCurtainImage.rectTransform.localRotation = secondCurtainInitialRotation;
+            SetCurtainAlphaImmediate(secondCurtainImage, ref secondCurtainAlpha, 1f);
         }
+        SetTopCurtainsAlphaImmediate(1f);
 
         if (curtainFrames == null || curtainFrames.Length == 0)
         {

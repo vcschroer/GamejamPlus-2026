@@ -244,6 +244,16 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
             core.IsActing = true;
 
+            if (slimeMovement != null)
+            {
+                while (slimeMovement.IsHopping)
+                {
+                    if (core.IsStaggered || core.CurrentHealth <= 0) break;
+                    yield return null;
+                }
+                slimeMovement.SnapToGroundNow();
+            }
+
             if (normalAttackCounter >= normalAttacksBeforeRicochet)
             {
                 normalAttackCounter = 0;
@@ -286,6 +296,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
                 if (core.CurrentHealth <= 0) yield break;
             }
 
+            slimeMovement?.SnapToGroundNow();
             ReturnToIdle();
             movement?.ChooseNextFlightTarget();
 
@@ -301,6 +312,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
     {
         if (staggerChargeDuration <= 0f) yield break;
 
+        slimeMovement?.SnapToGroundNow();
         EnsureAnimatorPlaying();
         ResetAllBoolStates();
         if (core.Animator != null)
@@ -348,6 +360,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
     private IEnumerator CurvedArcProjectileAttack()
     {
+        slimeMovement?.SnapToGroundNow();
         EnsureAnimatorPlaying();
         ResetAllBoolStates();
 
@@ -364,6 +377,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
         {
             if (core.CurrentHealth <= 0 || core.IsStaggered)
             {
+                slimeMovement?.SnapToGroundNow();
                 ReturnToIdle();
                 yield break;
             }
@@ -388,6 +402,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
         {
             if (core.CurrentHealth <= 0 || core.IsStaggered)
             {
+                slimeMovement?.SnapToGroundNow();
                 ReturnToIdle();
                 yield break;
             }
@@ -396,6 +411,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
             yield return null;
         }
 
+        slimeMovement?.SnapToGroundNow();
         ReturnToIdle();
 
         yield return new WaitForSeconds(arcAttackRecoveryTime);
@@ -480,6 +496,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
     private IEnumerator ChargedPlayerJumpAttack()
     {
+        slimeMovement?.SnapToGroundNow();
         EnsureAnimatorPlaying();
         ResetAllBoolStates();
         if (core.Animator != null)
@@ -499,6 +516,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
             if (core.CurrentHealth <= 0 || core.IsStaggered)
             {
                 if (core.SpriteRenderer != null) core.SpriteRenderer.color = Color.white;
+                slimeMovement?.SnapToGroundNow();
                 ReturnToIdle();
                 yield break;
             }
@@ -569,6 +587,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
         {
             if (core.CurrentHealth <= 0 || core.IsStaggered)
             {
+                slimeMovement?.SnapToGroundNow();
                 ReturnToIdle();
                 yield break;
             }
@@ -628,6 +647,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
             }
         }
 
+        slimeMovement?.SnapToGroundNow();
         ReturnToIdle();
 
         yield return new WaitForSeconds(jumpAttackRecoveryTime);
@@ -941,6 +961,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
     {
         core.IsStaggered = true;
         core.SetSpriteMaterial(core.NormalOutlineMaterial);
+        slimeMovement?.SnapToGroundNow();
 
         EnsureAnimatorPlaying();
         ResetAllBoolStates();
@@ -954,6 +975,7 @@ public class BossSlimeCombat : MonoBehaviour, IBossCombat
 
         core.IsStaggered = false;
 
+        slimeMovement?.SnapToGroundNow();
         ReturnToIdle();
 
         transform.rotation = Quaternion.identity;

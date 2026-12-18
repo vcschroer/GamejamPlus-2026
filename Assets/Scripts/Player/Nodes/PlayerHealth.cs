@@ -23,7 +23,8 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] private float invulnerabilityDuration = 1f;
     [SerializeField] private float bossKnockbackForce = 26f;
     [SerializeField] private float bossKnockbackDuration = 0.3f;
-    [SerializeField] private float bossKnockbackUpward = 0.75f;
+    [SerializeField] private float bossKnockbackUpward = 0.35f;
+    [SerializeField] private float bossCollisionIgnoreDuration = 0.5f;
     [SerializeField] private float playerKnockbackForce = 10f;
     [SerializeField] private float playerKnockbackDuration = 0.15f;
 
@@ -38,6 +39,7 @@ public class PlayerHealth : MonoBehaviour
     private bool isInvulnerable = false;
     private bool isDashInvulnerable = false;
     private Coroutine invulnerabilityCoroutine;
+    private Coroutine ignoreBossCollisionCoroutine;
     [SerializeField] private SpriteRenderer spriteRenderer;
 
     private static bool isReloadingScene = false;
@@ -63,6 +65,11 @@ public class PlayerHealth : MonoBehaviour
         {
             NotifyUI();
         }
+    }
+
+    private void OnDisable()
+    {
+        SetBossCollidersIgnored(false);
     }
 
     private void Update()
@@ -112,14 +119,50 @@ public class PlayerHealth : MonoBehaviour
         ApplyDamage(damageAmount);
         if (core.IsDead) return;
 
-        Vector2 direction = (Vector2)transform.position - bossPos;
-        if (direction.sqrMagnitude < 0.001f) direction = Vector2.right;
-        direction.Normalize();
-        direction.y = Mathf.Max(direction.y, bossKnockbackUpward);
-        direction.Normalize();
+        float dx = transform.position.x - bossPos.x;
+        float sideSign = Mathf.Abs(dx) < 0.05f ? (core.FacingRight ? -1f : 1f) : Mathf.Sign(dx);
+        Vector2 direction = new Vector2(sideSign, bossKnockbackUpward).normalized;
 
+        StartTemporaryBossCollisionIgnore(bossCollisionIgnoreDuration);
         onKnockback?.Invoke(direction, bossKnockbackForce, bossKnockbackDuration);
         StartInvulnerability(invulnerabilityDuration);
+    }
+
+    private void StartTemporaryBossCollisionIgnore(float duration)
+    {
+        if (duration <= 0f) return;
+        if (ignoreBossCollisionCoroutine != null) StopCoroutine(ignoreBossCollisionCoroutine);
+        ignoreBossCollisionCoroutine = StartCoroutine(IgnoreBossCollisionRoutine(duration));
+    }
+
+    private IEnumerator IgnoreBossCollisionRoutine(float duration)
+    {
+        SetBossCollidersIgnored(true);
+        yield return new WaitForSeconds(duration);
+        SetBossCollidersIgnored(false);
+        ignoreBossCollisionCoroutine = null;
+    }
+
+    private void SetBossCollidersIgnored(bool ignore)
+    {
+        Collider2D[] playerCols = GetComponentsInChildren<Collider2D>();
+        BossCore[] bosses = FindObjectsByType<BossCore>(FindObjectsSortMode.None);
+
+        foreach (BossCore boss in bosses)
+        {
+            if (boss == null) continue;
+            Collider2D[] bossCols = boss.GetComponentsInChildren<Collider2D>();
+
+            foreach (Collider2D pCol in playerCols)
+            {
+                if (pCol == null) continue;
+                foreach (Collider2D bCol in bossCols)
+                {
+                    if (bCol == null) continue;
+                    Physics2D.IgnoreCollision(pCol, bCol, ignore);
+                }
+            }
+        }
     }
 
     public void ApplyContactKnockback(Transform otherTransform, System.Action<Vector2, float, float> onKnockback)

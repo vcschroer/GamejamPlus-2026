@@ -125,7 +125,7 @@ public class SaveSlotsUIController : MonoBehaviour
             if (data == null)
             {
                 if (ui.statusText != null)
-                    ui.statusText.text = "SAVE VAZIO";
+                    ui.statusText.text = "EMPTY SAVE";
 
                 if (ui.dateText != null)
                     ui.dateText.text = "";
@@ -146,7 +146,7 @@ public class SaveSlotsUIController : MonoBehaviour
                 int p2Cards = data.player2CardIDs != null ? data.player2CardIDs.Count : 0;
 
                 if (ui.statusText != null)
-                    ui.statusText.text = $"BOSSES DERROTADOS: {bossesCount}                CARTAS P1: {p1Cards} • P2: {p2Cards}";
+                    ui.statusText.text = $"BOSSES DEFEATED: {bossesCount}                CARDS P1: {p1Cards} • P2: {p2Cards}";
 
                 if (ui.dateText != null)
                     ui.dateText.text = data.lastPlayedDate;

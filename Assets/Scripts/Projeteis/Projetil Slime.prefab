@@ -349,7 +349,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   damage: 1
   lifetime: 5
-  explosionParticlesPrefab: {fileID: 8352735103552260299, guid: b5bf3054807f15b4a8d24189f3b99a9b, type: 3}
+  explosionParticlesPrefab: {fileID: 4244726936287776276, guid: 387093a718582e04c9caa9170010ffb6, type: 3}
   explosionDestroyDelay: 2
 --- !u!1001 &4280189285099001347
 PrefabInstance:
@@ -389,7 +389,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2127763405364259504, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
       propertyPath: m_Parameters.colorGradient.ctime1
-      value: 65535
+      value: 64571
       objectReference: {fileID: 0}
     - target: {fileID: 2127763405364259504, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
       propertyPath: m_Parameters.colorGradient.ctime2
@@ -417,15 +417,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2127763405364259504, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.b
-      value: 0.7176471
+      value: 0.7058824
       objectReference: {fileID: 0}
     - target: {fileID: 2127763405364259504, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.g
-      value: 0.9725491
+      value: 0.8588236
       objectReference: {fileID: 0}
     - target: {fileID: 2127763405364259504, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.r
-      value: 0.7137255
+      value: 0.43529415
       objectReference: {fileID: 0}
     - target: {fileID: 2127763405364259504, guid: 7548e4894b241e549b47254a1cf2ba72, type: 3}
       propertyPath: m_Parameters.colorGradient.key2.a

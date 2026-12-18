@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Card_InvulnerableDash
   m_EditorClassIdentifier: Assembly-CSharp::PowerUpCardData
   cardID: invulnerable_dash
-  cardName: "Dash Invulner\xE1vel"
+  cardName: DASHIELD
   powerUpType: 2
-  description: "Fica invulner\xE1vel a danos durante o dash (possui tempo de recarga)."
+  description: Grants damage invulnerability during dash.
   intValue: 1
-  cooldownValue: 2.5
+  cooldownValue: 0
   player1Icon: {fileID: -5874368923108816539, guid: 9eae14bcf1396c2408d523be458ef408, type: 3}
   player2Icon: {fileID: -4515333797722726817, guid: 949ef92a428ff6346b23ea269104cb15, type: 3}
   icon: {fileID: -5874368923108816539, guid: 9eae14bcf1396c2408d523be458ef408, type: 3}

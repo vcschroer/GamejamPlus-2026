@@ -20,6 +20,9 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     [SerializeField] private float introShakeIntensity = 0.25f;
     [SerializeField] private float introPropsImpactMultiplier = 1.4f;
 
+    [Header("Narração")]
+    [SerializeField] private string introNarrationId = "Intro";
+
     [Header("Aviso de Queda (Exclamações)")]
     [SerializeField] private GameObject introWarningObject;
     [SerializeField] private float introWarningYOffset = 0f;
@@ -71,6 +74,7 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     private Vector2 currentTargetPos;
     private float hopCooldownTimer;
     private bool isHopping = false;
+    private bool introNarrationPlayed = false;
     private Vector3 baseVisualScale = Vector3.one;
     private Coroutine introRoutineInstance;
     private Coroutine hopRoutineInstance;
@@ -79,6 +83,7 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     private float lastRetargetTime = -10f;
 
     public Collider2D FlightAreaCollider => arenaAreaCollider;
+    public bool IsHopping => isHopping;
 
     private void Awake()
     {
@@ -131,6 +136,7 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     private void OnEnable()
     {
         core.IsIntroFinished = false;
+        introNarrationPlayed = false;
         isHopping = false;
         forcedTargetPlayer = null;
         transform.position = startIntroPosition;
@@ -150,6 +156,7 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         if (hopRoutineInstance != null) StopCoroutine(hopRoutineInstance);
         if (introWarningObject != null) introWarningObject.SetActive(false);
         isHopping = false;
+        EnsureAnimatorPlaying();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -215,17 +222,25 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
             currentTargetPos = new Vector2(escapeX, GetGroundYAtX(escapeX));
         }
 
-        if (!core.IsActing)
+        if (!core.IsActing && !isHopping)
         {
-            if (hopRoutineInstance != null)
-            {
-                StopCoroutine(hopRoutineInstance);
-                hopRoutineInstance = null;
-            }
-            isHopping = false;
             hopCooldownTimer = 0f;
             hopRoutineInstance = StartCoroutine(SlimeHopRoutine(currentTargetPos));
         }
+    }
+
+    public void SnapToGroundNow()
+    {
+        float x = core.Rb != null ? core.Rb.position.x : transform.position.x;
+        float groundY = GetGroundYAtX(x);
+        Vector2 groundedPos = new Vector2(x, groundY);
+
+        if (core.Rb != null)
+            core.Rb.MovePosition(groundedPos);
+        else
+            transform.position = groundedPos;
+
+        EnsureAnimatorPlaying();
     }
 
     private void EnsureAnimatorPlaying()
@@ -358,6 +373,13 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
         EnterIdle();
 
         core.IsIntroFinished = true;
+
+        if (!introNarrationPlayed && !string.IsNullOrEmpty(introNarrationId))
+        {
+            introNarrationPlayed = true;
+            NarrationManager.Instance?.PlayNarration(introNarrationId);
+        }
+
         ChooseNextFlightTarget();
 
         GetComponent<IBossCombat>()?.StartBehaviorLoop();
@@ -373,13 +395,6 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
 
         if (core.IsStaggered || core.IsActing)
         {
-            if (isHopping && hopRoutineInstance != null)
-            {
-                StopCoroutine(hopRoutineInstance);
-                hopRoutineInstance = null;
-                isHopping = false;
-                EnsureAnimatorPlaying();
-            }
             return;
         }
 
@@ -409,91 +424,94 @@ public class BossSlimeMovement : MonoBehaviour, IBossMovement
     {
         isHopping = true;
 
-        int previousStateHash = 0;
-        if (core.Animator != null)
-        {
-            EnsureAnimatorPlaying();
-            previousStateHash = core.Animator.GetCurrentAnimatorStateInfo(0).shortNameHash;
-            core.Animator.SetBool("IsIdle", false);
-            core.Animator.ResetTrigger("TriggerJump");
-            core.Animator.SetTrigger("TriggerJump");
-        }
-
         float healthRatio = (float)core.CurrentHealth / Mathf.Max(1, core.MaxHealth);
         float rageFactor = 1f - healthRatio;
-
-        float duration = Mathf.Lerp(maxHopDuration, minHopDuration, rageFactor);
-        float arcHeight = Mathf.Lerp(minHopHeight, maxHopHeight, rageFactor);
-
         Vector2 startPos = core.Rb != null ? core.Rb.position : (Vector2)transform.position;
-        targetPos.y = GetGroundYAtX(targetPos.x);
+        Vector2 finalGroundPos = new Vector2(targetPos.x, GetGroundYAtX(targetPos.x));
 
-        ApplyVisualSquash(jumpStretchScale);
-        PlaySlimeSound("slime boss meelee", 0f, 0.08f);
-
-        bool enteredJumpState = false;
-        bool frozenInAir = false;
-
-        float elapsed = 0f;
-        while (elapsed < duration)
+        try
         {
-            if (core.IsStaggered || core.IsActing || core.CurrentHealth <= 0)
+            int previousStateHash = 0;
+            if (core.Animator != null)
             {
                 EnsureAnimatorPlaying();
-                isHopping = false;
-                yield break;
+                previousStateHash = core.Animator.GetCurrentAnimatorStateInfo(0).shortNameHash;
+                core.Animator.SetBool("IsIdle", false);
+                core.Animator.ResetTrigger("TriggerJump");
+                core.Animator.SetTrigger("TriggerJump");
             }
 
-            elapsed += Time.fixedDeltaTime;
-            float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, duration));
+            float duration = Mathf.Lerp(maxHopDuration, minHopDuration, rageFactor);
+            float arcHeight = Mathf.Lerp(minHopHeight, maxHopHeight, rageFactor);
 
-            if (!frozenInAir && core.Animator != null && !core.Animator.IsInTransition(0))
+            ApplyVisualSquash(jumpStretchScale);
+            PlaySlimeSound("slime boss meelee", 0f, 0.08f);
+
+            bool enteredJumpState = false;
+            bool frozenInAir = false;
+
+            float elapsed = 0f;
+            while (elapsed < duration)
             {
-                AnimatorStateInfo stateInfo = core.Animator.GetCurrentAnimatorStateInfo(0);
-                if (!enteredJumpState && stateInfo.shortNameHash != previousStateHash)
+                if (core.CurrentHealth <= 0)
                 {
-                    enteredJumpState = true;
+                    yield break;
                 }
 
-                if (enteredJumpState && stateInfo.normalizedTime >= hopAirFreezeNormalizedTime)
+                elapsed += Time.fixedDeltaTime;
+                float t = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, duration));
+
+                if (!frozenInAir && core.Animator != null && !core.Animator.IsInTransition(0))
                 {
-                    core.Animator.speed = 0f;
-                    frozenInAir = true;
+                    AnimatorStateInfo stateInfo = core.Animator.GetCurrentAnimatorStateInfo(0);
+                    if (!enteredJumpState && stateInfo.shortNameHash != previousStateHash)
+                    {
+                        enteredJumpState = true;
+                    }
+
+                    if (enteredJumpState && stateInfo.normalizedTime >= hopAirFreezeNormalizedTime)
+                    {
+                        core.Animator.speed = 0f;
+                        frozenInAir = true;
+                    }
                 }
+
+                Vector2 linearPos = Vector2.Lerp(startPos, finalGroundPos, t);
+                float verticalArc = Mathf.Sin(t * Mathf.PI) * arcHeight;
+                Vector2 nextPos = new Vector2(linearPos.x, linearPos.y + verticalArc);
+
+                if (core.Rb != null)
+                    core.Rb.MovePosition(nextPos);
+                else
+                    transform.position = nextPos;
+
+                yield return new WaitForFixedUpdate();
             }
-
-            Vector2 linearPos = Vector2.Lerp(startPos, targetPos, t);
-            float verticalArc = Mathf.Sin(t * Mathf.PI) * arcHeight;
-            Vector2 nextPos = new Vector2(linearPos.x, linearPos.y + verticalArc);
 
             if (core.Rb != null)
-                core.Rb.MovePosition(nextPos);
+                core.Rb.MovePosition(finalGroundPos);
             else
-                transform.position = nextPos;
+                transform.position = finalGroundPos;
 
-            yield return new WaitForFixedUpdate();
+            EnsureAnimatorPlaying();
+
+            ApplyVisualSquash(landSquashScale);
+            if (core.BossEffects != null) core.BossEffects.TriggerImpact();
+            if (SlimeArenaPropsEffects.Instance != null) SlimeArenaPropsEffects.Instance.TriggerHeavySlimeImpact(hopPropsImpactMultiplier);
+
+            yield return new WaitForSeconds(Mathf.Max(0.08f, hopLandingAnimDuration));
         }
-
-        if (core.Rb != null)
-            core.Rb.MovePosition(targetPos);
-        else
-            transform.position = targetPos;
-
-        EnsureAnimatorPlaying();
-
-        ApplyVisualSquash(landSquashScale);
-        if (core.BossEffects != null) core.BossEffects.TriggerImpact();
-        if (SlimeArenaPropsEffects.Instance != null) SlimeArenaPropsEffects.Instance.TriggerHeavySlimeImpact(hopPropsImpactMultiplier);
-
-        yield return new WaitForSeconds(Mathf.Max(0.08f, hopLandingAnimDuration));
-
-        hopCooldownTimer = Mathf.Lerp(maxHopCooldown, minHopCooldown, rageFactor);
-        isHopping = false;
-        hopRoutineInstance = null;
-
-        if (!core.IsStaggered && !core.IsActing && core.CurrentHealth > 0)
+        finally
         {
-            EnterIdle();
+            SnapToGroundNow();
+            hopCooldownTimer = Mathf.Lerp(maxHopCooldown, minHopCooldown, rageFactor);
+            isHopping = false;
+            hopRoutineInstance = null;
+
+            if (!core.IsStaggered && !core.IsActing && core.CurrentHealth > 0)
+            {
+                EnterIdle();
+            }
         }
     }
 

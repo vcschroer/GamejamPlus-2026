@@ -16,6 +16,12 @@ public class BossFlightMovement : MonoBehaviour, IBossMovement
     [SerializeField] private float introShakeDuration = 0.4f;
     [SerializeField] private float introShakeIntensity = 0.2f;
 
+    [Header("Narração")]
+    [SerializeField] private string introNarrationId = "Intro";
+
+    [Header("Áudio")]
+    [SerializeField, Min(1)] private int audioVolumeLayers = 2;
+
     [Header("Movimentação & Área de Voo")]
     [SerializeField] private Collider2D flightAreaCollider;
     [SerializeField] private float minFlySpeed = 3f;
@@ -45,6 +51,16 @@ public class BossFlightMovement : MonoBehaviour, IBossMovement
     private void Awake()
     {
         core = GetComponent<BossCore>();
+    }
+
+    private void PlayBossSound(string soundName)
+    {
+        if (SoundManager.Instance == null || string.IsNullOrEmpty(soundName)) return;
+        int layers = Mathf.Max(1, audioVolumeLayers);
+        for (int i = 0; i < layers; i++)
+        {
+            SoundManager.Instance.PlaySound(soundName);
+        }
     }
 
     private void OnEnable()
@@ -89,7 +105,7 @@ public class BossFlightMovement : MonoBehaviour, IBossMovement
             core.Animator.SetBool("IsRangedAttacking", true);
         }
 
-        if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss morte");
+        PlayBossSound("boss morte");
         if (GameEffectsManager.Instance != null) GameEffectsManager.Instance.TriggerCameraShake(introShakeDuration, introShakeIntensity);
         if (core.BossEffects != null) core.BossEffects.TriggerImpact();
 
@@ -113,6 +129,11 @@ public class BossFlightMovement : MonoBehaviour, IBossMovement
         }
 
         core.IsIntroFinished = true;
+
+        if (!string.IsNullOrEmpty(introNarrationId))
+        {
+            NarrationManager.Instance?.PlayNarration(introNarrationId);
+        }
 
         if (flightAreaCollider != null) ChooseNextFlightTarget();
 
