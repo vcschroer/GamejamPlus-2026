@@ -14,6 +14,9 @@ public class BossHealth : MonoBehaviour
     [SerializeField] private int deathBatParticleCount = 5;
     [SerializeField] private float particleSpawnRadius = 1.5f;
 
+    [Header("Anti-Dano Duplo")]
+    [SerializeField] private float damageCooldown = 0.25f;
+
     [Header("Piscar Conforme a Vida")]
     [SerializeField] private Color lowHealthBlinkColor = Color.red;
     [SerializeField, Min(0.01f)] private float mediumHealthBlinkInterval = 0.65f;
@@ -42,6 +45,7 @@ public class BossHealth : MonoBehaviour
     private int lastHealthForVisuals = -1;
     private bool isDying = false;
     private float initialSceneY;
+    private float lastDamageTime = -99f;
 
     private void Awake()
     {
@@ -64,6 +68,7 @@ public class BossHealth : MonoBehaviour
     public void TakeDamage(int damageAmount)
     {
         if (isDying || core.IsDead) return;
+        if (Time.time - lastDamageTime < damageCooldown) return;
 
         if (!core.IsStaggered)
         {
@@ -71,7 +76,11 @@ public class BossHealth : MonoBehaviour
             return;
         }
 
+        lastDamageTime = Time.time;
+
+        int beforeHp = core.CurrentHealth;
         core.CurrentHealth = Mathf.Clamp(core.CurrentHealth - damageAmount, 0, core.MaxHealth);
+        Debug.Log($"[BossHealth] {name} recebeu {damageAmount} | HP: {beforeHp} -> {core.CurrentHealth}/{core.MaxHealth}");
 
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss dano");
         if (core.BossEffects != null) core.BossEffects.TriggerDamage();
@@ -85,7 +94,11 @@ public class BossHealth : MonoBehaviour
         transform.rotation = Quaternion.identity;
         UpdateSpriteRotation();
 
-        if (core.CurrentHealth <= 0) Die();
+        if (core.CurrentHealth <= 0)
+        {
+            Debug.LogWarning($"[BossHealth] Die() chamado em {name}\n{System.Environment.StackTrace}");
+            Die();
+        }
     }
 
     private void SpawnDamageParticleSystemRandomlyOnSprite()

@@ -25,7 +25,7 @@ public class TutorialManager : MonoBehaviour
 
     private bool bombSpawned = false;
     private bool bombPassed = false;
-    private bool bossStaggerHit = false;
+    private bool bossDefeated = false;
     private bool transitioningToMap = false;
     private bool attackTextFadedOut = false;
 
@@ -178,6 +178,16 @@ public class TutorialManager : MonoBehaviour
                     attackTextFadedOut = true;
                     StartCoroutine(FadeOutAttackTextAfterBossIntro());
                 }
+
+                if (!bossDefeated && bossController != null)
+                {
+                    BossCore core = bossController.GetComponent<BossCore>();
+                    if (core != null && (core.IsDead || core.CurrentHealth <= 0))
+                    {
+                        bossDefeated = true;
+                        AdvanceToStep(TutorialStep.Completed);
+                    }
+                }
                 break;
         }
     }
@@ -206,9 +216,12 @@ public class TutorialManager : MonoBehaviour
 
     public void NotifyBossHitByBombInStagger()
     {
-        if (currentStep == TutorialStep.BossStagger && !bossStaggerHit)
+        if (currentStep != TutorialStep.BossStagger || bossDefeated || bossController == null) return;
+
+        BossCore core = bossController.GetComponent<BossCore>();
+        if (core != null && (core.IsDead || core.CurrentHealth <= 0))
         {
-            bossStaggerHit = true;
+            bossDefeated = true;
             AdvanceToStep(TutorialStep.Completed);
         }
     }
