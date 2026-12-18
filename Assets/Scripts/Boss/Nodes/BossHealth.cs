@@ -31,6 +31,7 @@ public class BossHealth : MonoBehaviour
     [SerializeField] private float deathPullUpDelay = 0.1f;
     [SerializeField] private float deathSwayAngle = 6f;
     [SerializeField] private float deathSwaySpeed = 10f;
+    [SerializeField] private bool returnToStartHeight = true;
 
     private Coroutine healthBlinkCoroutine;
     private Color originalSpriteColor = Color.white;
@@ -39,10 +40,13 @@ public class BossHealth : MonoBehaviour
     private float currentLeanAngle;
     private int lastHealthForVisuals = -1;
     private bool isDying = false;
+    private float initialSceneY;
 
     private void Awake()
     {
         core = GetComponent<BossCore>();
+        initialSceneY = transform.position.y;
+
         if (core.SpriteRenderer != null)
         {
             originalSpriteColor = core.SpriteRenderer.color;
@@ -167,6 +171,28 @@ public class BossHealth : MonoBehaviour
         spriteVisualTransform.localRotation = spriteBaseLocalRotation * Quaternion.Euler(0f, 0f, currentLeanAngle + staggerWobble);
     }
 
+    private void DisableAllBossScripts()
+    {
+        MonoBehaviour[] scripts = GetComponentsInChildren<MonoBehaviour>(true);
+        foreach (MonoBehaviour mb in scripts)
+        {
+            if (mb == null) continue;
+            if (mb == this) continue;
+            if (mb == core) continue;
+            if (mb == core.PuppetStrings) continue;
+            if (mb == core.BossEffects) continue;
+
+            mb.StopAllCoroutines();
+            mb.enabled = false;
+        }
+
+        Collider2D[] allCols = GetComponentsInChildren<Collider2D>(true);
+        foreach (Collider2D col in allCols)
+        {
+            if (col != null) col.enabled = false;
+        }
+    }
+
     private void Die()
     {
         if (isDying) return;
@@ -222,19 +248,14 @@ public class BossHealth : MonoBehaviour
             core.Rb.simulated = false;
         }
 
-        if (GetComponent<IBossMovement>() is MonoBehaviour moveScript)
-        {
-            moveScript.StopAllCoroutines();
-            moveScript.enabled = false;
-        }
-
-        if (GetComponent<IBossCombat>() is MonoBehaviour combatScript)
-        {
-            combatScript.StopAllCoroutines();
-            combatScript.enabled = false;
-        }
+        DisableAllBossScripts();
 
         StopAllCoroutines();
+        StartCoroutine(DeathSequenceRoutine());
+    }
+
+    private IEnumerator DeathSequenceRoutine()
+    {
         StartCoroutine(PullUpByStringsRoutine());
 
         string nextScene = string.IsNullOrEmpty(core.NextSceneAfterBoss) ? "Map" : core.NextSceneAfterBoss;
@@ -245,15 +266,23 @@ public class BossHealth : MonoBehaviour
 
         if (transition != null)
         {
+            bool transitionDone = false;
             transition.StartCoroutine(transition.PlayOutroAndDoAction(() =>
             {
-                LoadNextSceneAfterBoss(nextScene);
+                transitionDone = true;
             }, SceneTransition.TransitionType.Curtains));
+
+            while (!transitionDone)
+            {
+                yield return null;
+            }
         }
         else
         {
-            LoadNextSceneAfterBoss(nextScene);
+            yield return new WaitForSecondsRealtime(deathPullUpDelay + deathPullUpDuration);
         }
+
+        LoadNextSceneAfterBoss(nextScene);
     }
 
     private IEnumerator PullUpByStringsRoutine()
@@ -269,7 +298,10 @@ public class BossHealth : MonoBehaviour
         }
 
         Vector3 startPos = transform.position;
-        Vector3 endPos = startPos + Vector3.up * deathPullUpDistance;
+        float targetY = returnToStartHeight
+            ? Mathf.Max(startPos.y + deathPullUpDistance, initialSceneY)
+            : startPos.y + deathPullUpDistance;
+        Vector3 endPos = new Vector3(startPos.x, targetY, startPos.z);
 
         float elapsed = 0f;
         float duration = Mathf.Max(0.05f, deathPullUpDuration);

@@ -1658,6 +1658,7 @@ MonoBehaviour:
   mainMenuSceneName: Menu
   tutorialSceneName: Tutorial Game
   tutorialNodeId: Casa_Tutorial
+  startHomeNodeId: casa_inicio
   defaultMapSceneName: Map
   allAvailableCards:
   - {fileID: 11400000, guid: bb30965bee7fd0d4d908846485005f78, type: 2}

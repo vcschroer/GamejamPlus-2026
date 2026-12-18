@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using System.Collections.Generic;
 
 [RequireComponent(typeof(RectTransform))]
 public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, ISelectHandler, IDeselectHandler, IPointerClickHandler
@@ -10,10 +11,15 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     [Header("Configuração da Fase / Casa")]
     [SerializeField] private string nodeId;
     [SerializeField] private string targetSceneName;
+    [SerializeField] private List<string> requiredCompletedNodeIds = new List<string>();
+    [SerializeField] private bool isHomeOnlyNode = false;
 
-    [Header("Visual de Casa Trancada / Concluída")]
-    [SerializeField] private GameObject lockedVisualObject;
+    [Header("Sprites e Cadeado da Casa")]
     [SerializeField] private Image houseIconImage;
+    [SerializeField] private Sprite unlockedHouseSprite;
+    [SerializeField] private Sprite lockedHouseSprite;
+    [SerializeField] private GameObject padlockObject;
+    [SerializeField] private GameObject lockedVisualObject;
     [SerializeField] private Color lockedColor = new Color(0.55f, 0.55f, 0.55f, 1f);
 
     [Header("Card do Local")]
@@ -55,6 +61,10 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         if (houseIconImage != null)
         {
             initialHouseColor = houseIconImage.color;
+            if (unlockedHouseSprite == null)
+            {
+                unlockedHouseSprite = houseIconImage.sprite;
+            }
         }
 
         if (cachedButton != null)
@@ -91,21 +101,39 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     public void RefreshNodeLockState()
     {
-        isCompletedAndLocked = GameManager.Instance != null && GameManager.Instance.IsNodeCompleted(nodeId);
+        bool isCompleted = GameManager.Instance != null && GameManager.Instance.IsNodeCompleted(nodeId);
+        bool requirementsMet = GameManager.Instance == null || GameManager.Instance.AreAllNodesCompleted(requiredCompletedNodeIds);
+        bool isLockedByRequirement = !requirementsMet;
+
+        isCompletedAndLocked = isHomeOnlyNode || isCompleted || isLockedByRequirement;
 
         if (cachedButton != null)
         {
-            cachedButton.interactable = !isCompletedAndLocked;
+            cachedButton.interactable = true;
+        }
+
+        if (padlockObject != null)
+        {
+            padlockObject.SetActive(isLockedByRequirement);
         }
 
         if (lockedVisualObject != null)
         {
-            lockedVisualObject.SetActive(isCompletedAndLocked);
+            lockedVisualObject.SetActive(isCompleted || isLockedByRequirement);
         }
 
         if (houseIconImage != null)
         {
-            houseIconImage.color = isCompletedAndLocked ? lockedColor : initialHouseColor;
+            if (isLockedByRequirement && lockedHouseSprite != null)
+            {
+                houseIconImage.sprite = lockedHouseSprite;
+            }
+            else if (!isLockedByRequirement && unlockedHouseSprite != null)
+            {
+                houseIconImage.sprite = unlockedHouseSprite;
+            }
+
+            houseIconImage.color = (isCompleted || isLockedByRequirement) ? lockedColor : initialHouseColor;
         }
 
         if (isCompletedAndLocked && activeCardButton == this)
@@ -195,19 +223,10 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
     private void TriggerSelectionAction()
     {
-        if (isCompletedAndLocked || isEnteringHouse) return;
+        if (isEnteringHouse) return;
 
         SceneTransition transition = GetTransition();
         if (transition != null && transition.IsTransitioning) return;
-
-        if (activeCardButton == this) return;
-
-        if (activeCardButton != null && activeCardButton != this)
-        {
-            activeCardButton.ResetVisuals();
-        }
-
-        activeCardButton = this;
 
         OverworldPlayer player = FindFirstObjectByType<OverworldPlayer>();
         if (player != null)
@@ -219,6 +238,24 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         {
             EventSystem.current.SetSelectedGameObject(gameObject);
         }
+
+        if (isCompletedAndLocked)
+        {
+            if (activeCardButton != null && activeCardButton != this)
+            {
+                activeCardButton.ResetVisuals();
+            }
+            return;
+        }
+
+        if (activeCardButton == this) return;
+
+        if (activeCardButton != null && activeCardButton != this)
+        {
+            activeCardButton.ResetVisuals();
+        }
+
+        activeCardButton = this;
 
         ShowCard();
         AnimateScale(initialScale * selectedScale);

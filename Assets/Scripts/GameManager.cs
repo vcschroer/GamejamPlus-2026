@@ -37,6 +37,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] private string mainMenuSceneName;
     [SerializeField] private string tutorialSceneName;
     [SerializeField] private string tutorialNodeId;
+    [SerializeField] private string startHomeNodeId;
     [SerializeField] private string defaultMapSceneName;
 
     [Header("Catálogo de Todas as Cartas do Jogo")]
@@ -193,7 +194,7 @@ public class GameManager : MonoBehaviour
             mapSceneName = defaultMapSceneName,
             lastPlayedDate = DateTime.Now.ToString("dd/MM/yyyy HH:mm"),
             isTutorialCompleted = false,
-            currentNodeId = tutorialNodeId,
+            currentNodeId = startHomeNodeId,
             completedNodes = new List<string>(),
             player1CardIDs = new List<string>(),
             player2CardIDs = new List<string>()
@@ -201,10 +202,10 @@ public class GameManager : MonoBehaviour
 
         pendingCardDraftAfterBoss = false;
         nextSceneAfterCutscene = "";
-        activeBossNodeId = tutorialNodeId;
+        activeBossNodeId = "";
         SaveGame();
 
-        SceneManager.LoadScene(tutorialSceneName);
+        SceneManager.LoadScene(defaultMapSceneName);
     }
 
     public bool LoadGame(int slotIndex)
@@ -220,12 +221,6 @@ public class GameManager : MonoBehaviour
         pendingCardDraftAfterBoss = false;
         nextSceneAfterCutscene = "";
         activeBossNodeId = "";
-
-        if (!currentSave.isTutorialCompleted)
-        {
-            SceneManager.LoadScene(tutorialSceneName);
-            return true;
-        }
 
         string targetMap = string.IsNullOrEmpty(currentSave.mapSceneName) ? defaultMapSceneName : currentSave.mapSceneName;
         SceneManager.LoadScene(targetMap);
@@ -323,6 +318,23 @@ public class GameManager : MonoBehaviour
         return currentSave != null && !string.IsNullOrEmpty(nodeId) && currentSave.completedNodes.Contains(nodeId);
     }
 
+    public bool AreAllNodesCompleted(List<string> nodeIds)
+    {
+        if (nodeIds == null || nodeIds.Count == 0) return true;
+        if (currentSave == null) return false;
+
+        foreach (string id in nodeIds)
+        {
+            if (string.IsNullOrEmpty(id)) continue;
+            if (!currentSave.completedNodes.Contains(id))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public bool TryEnterMapNode(string nodeId, string targetSceneName)
     {
         EnsureFallbackSave();
@@ -345,9 +357,17 @@ public class GameManager : MonoBehaviour
     {
         EnsureFallbackSave();
 
-        if (!string.IsNullOrEmpty(activeBossNodeId) && !currentSave.completedNodes.Contains(activeBossNodeId))
+        if (!string.IsNullOrEmpty(activeBossNodeId))
         {
-            currentSave.completedNodes.Add(activeBossNodeId);
+            currentSave.currentNodeId = activeBossNodeId;
+            if (!currentSave.completedNodes.Contains(activeBossNodeId))
+            {
+                currentSave.completedNodes.Add(activeBossNodeId);
+            }
+            if (activeBossNodeId == tutorialNodeId)
+            {
+                currentSave.isTutorialCompleted = true;
+            }
         }
 
         string targetMap = !string.IsNullOrEmpty(mapSceneAfterCutscene)
