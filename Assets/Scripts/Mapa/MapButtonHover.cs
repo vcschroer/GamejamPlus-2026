@@ -104,6 +104,7 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         bool isCompleted = GameManager.Instance != null && GameManager.Instance.IsNodeCompleted(nodeId);
         bool requirementsMet = GameManager.Instance == null || GameManager.Instance.AreAllNodesCompleted(requiredCompletedNodeIds);
         bool isLockedByRequirement = !requirementsMet;
+        bool useLockedSprite = isCompleted || isLockedByRequirement;
 
         isCompletedAndLocked = isHomeOnlyNode || isCompleted || isLockedByRequirement;
 
@@ -124,16 +125,16 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
         if (houseIconImage != null)
         {
-            if (isLockedByRequirement && lockedHouseSprite != null)
+            if (useLockedSprite && lockedHouseSprite != null)
             {
                 houseIconImage.sprite = lockedHouseSprite;
             }
-            else if (!isLockedByRequirement && unlockedHouseSprite != null)
+            else if (!useLockedSprite && unlockedHouseSprite != null)
             {
                 houseIconImage.sprite = unlockedHouseSprite;
             }
 
-            houseIconImage.color = (isCompleted || isLockedByRequirement) ? lockedColor : initialHouseColor;
+            houseIconImage.color = useLockedSprite ? lockedColor : initialHouseColor;
         }
 
         if (isCompletedAndLocked && activeCardButton == this)
@@ -145,6 +146,7 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     public void EnterHouse()
     {
         if (isEnteringHouse) return;
+        if (CardDraftUIController.Instance != null && CardDraftUIController.Instance.IsDraftOpen) return;
 
         SceneTransition transition = GetTransition();
         if (transition != null && transition.IsTransitioning) return;
@@ -224,6 +226,7 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private void TriggerSelectionAction()
     {
         if (isEnteringHouse) return;
+        if (CardDraftUIController.Instance != null && CardDraftUIController.Instance.IsDraftOpen) return;
 
         SceneTransition transition = GetTransition();
         if (transition != null && transition.IsTransitioning) return;

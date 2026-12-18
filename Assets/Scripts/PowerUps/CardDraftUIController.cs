@@ -90,9 +90,6 @@ public class CardDraftUIController : MonoBehaviour
     private bool p1StickNeutral = true;
     private bool p2StickNeutral = true;
 
-    private InputDevice activeP1Device;
-    private InputDevice activeP2Device;
-
     private float targetBackgroundAlpha = 0.75f;
     private float targetDividerAlpha = 1f;
     private GameObject savedMapSelectedObject;
@@ -282,22 +279,15 @@ public class CardDraftUIController : MonoBehaviour
         if (closeSequenceCoroutine != null) StopCoroutine(closeSequenceCoroutine);
 
         int voleiWinner = PlayerPrefs.GetInt("VoleiWinner", 0);
-        if (PlayerPrefs.HasKey("VoleiWinner"))
-        {
-            PlayerPrefs.DeleteKey("VoleiWinner");
-            PlayerPrefs.Save();
-        }
-
         p1Active = voleiWinner == 0 || voleiWinner == 1;
         p2Active = voleiWinner == 0 || voleiWinner == 2;
-
-        AssignPlayerDevices();
 
         p1OfferedCards = p1Active ? GameManager.Instance.DrawRandomCardsForPlayer(1, player1Slots.Count, allowDuplicates: true) : new List<PowerUpCardData>();
         p2OfferedCards = p2Active ? GameManager.Instance.DrawRandomCardsForPlayer(2, player2Slots.Count, allowDuplicates: true) : new List<PowerUpCardData>();
 
         if (p1OfferedCards.Count == 0 && p2OfferedCards.Count == 0)
         {
+            PlayerPrefs.DeleteKey("VoleiWinner");
             GameManager.Instance.CompleteCardDraft();
             SetMapLocked(false);
             if (draftPanel != null) draftPanel.SetActive(false);
@@ -346,54 +336,6 @@ public class CardDraftUIController : MonoBehaviour
         }
 
         entranceCoroutine = StartCoroutine(PlayEntranceAnimationRoutine());
-    }
-
-    private void AssignPlayerDevices()
-    {
-        InputDevice savedP1 = GameManager.Instance != null ? GameManager.Instance.GetDeviceForPlayer(1) : null;
-        InputDevice savedP2 = GameManager.Instance != null ? GameManager.Instance.GetDeviceForPlayer(2) : null;
-
-        activeP1Device = (savedP1 != null && savedP1.added) ? savedP1 : null;
-        activeP2Device = (savedP2 != null && savedP2.added) ? savedP2 : null;
-
-        if (activeP1Device != null && activeP2Device != null && activeP1Device == activeP2Device)
-        {
-            activeP2Device = null;
-        }
-
-        if (activeP1Device == null)
-        {
-            foreach (var pad in Gamepad.all)
-            {
-                if (pad != null && pad != activeP2Device)
-                {
-                    activeP1Device = pad;
-                    break;
-                }
-            }
-        }
-
-        if (activeP2Device == null)
-        {
-            foreach (var pad in Gamepad.all)
-            {
-                if (pad != null && pad != activeP1Device)
-                {
-                    activeP2Device = pad;
-                    break;
-                }
-            }
-        }
-
-        if (activeP1Device == null && Keyboard.current != null && activeP2Device != Keyboard.current)
-        {
-            activeP1Device = Keyboard.current;
-        }
-
-        if (activeP2Device == null && Keyboard.current != null && activeP1Device != Keyboard.current)
-        {
-            activeP2Device = Keyboard.current;
-        }
     }
 
     private void SetupBoxInitialState(GameObject container, TMP_Text targetText, string content)
@@ -618,11 +560,6 @@ public class CardDraftUIController : MonoBehaviour
     {
         if (draftPanel == null || !draftPanel.activeSelf || isEntering || isClosing) return;
 
-        if (activeP1Device == null || !activeP1Device.added || activeP2Device == null || !activeP2Device.added || activeP1Device == activeP2Device)
-        {
-            AssignPlayerDevices();
-        }
-
         if (p1Active && !p1HasChosen)
         {
             AnimateHoverScale(player1Slots, p1SelectedIndex, false);
@@ -634,7 +571,8 @@ public class CardDraftUIController : MonoBehaviour
 
         if (p1Active && !p1HasChosen && p1OfferedCards.Count > 0)
         {
-            HandlePlayerDeviceInput(activeP1Device, ref p1SelectedIndex, p1OfferedCards.Count, ref p1StickNeutral, () =>
+            InputDevice p1Device = ResolvePlayerDevice(1);
+            HandlePlayerDeviceInput(p1Device, ref p1SelectedIndex, p1OfferedCards.Count, ref p1StickNeutral, () =>
             {
                 ConfirmPlayerChoice(1, p1SelectedIndex);
             }, () =>
@@ -646,7 +584,8 @@ public class CardDraftUIController : MonoBehaviour
 
         if (p2Active && !p2HasChosen && p2OfferedCards.Count > 0)
         {
-            HandlePlayerDeviceInput(activeP2Device, ref p2SelectedIndex, p2OfferedCards.Count, ref p2StickNeutral, () =>
+            InputDevice p2Device = ResolvePlayerDevice(2);
+            HandlePlayerDeviceInput(p2Device, ref p2SelectedIndex, p2OfferedCards.Count, ref p2StickNeutral, () =>
             {
                 ConfirmPlayerChoice(2, p2SelectedIndex);
             }, () =>
@@ -655,6 +594,28 @@ public class CardDraftUIController : MonoBehaviour
                 UpdateSharedDescriptionWithPop(2, player2SharedDescriptionText, p2OfferedCards, p2SelectedIndex);
             });
         }
+    }
+
+    private InputDevice ResolvePlayerDevice(int playerNumber)
+    {
+        if (GameManager.Instance != null)
+        {
+            InputDevice saved = GameManager.Instance.GetDeviceForPlayer(playerNumber);
+            if (saved != null) return saved;
+        }
+
+        if (playerNumber == 1)
+        {
+            if (Keyboard.current != null) return Keyboard.current;
+            if (Gamepad.all.Count > 0) return Gamepad.all[0];
+        }
+        else if (playerNumber == 2)
+        {
+            if (Gamepad.all.Count > 1) return Gamepad.all[1];
+            if (Gamepad.all.Count > 0) return Gamepad.all[0];
+        }
+
+        return null;
     }
 
     private void AnimateHoverScale(List<CardSlotUI> slots, int selectedIndex, bool isLocked)
@@ -1126,6 +1087,9 @@ public class CardDraftUIController : MonoBehaviour
         }
 
         SnapBoxesToBasePosition();
+
+        PlayerPrefs.DeleteKey("VoleiWinner");
+        PlayerPrefs.Save();
 
         GameManager.Instance?.CompleteCardDraft();
         if (draftPanel != null) draftPanel.SetActive(false);

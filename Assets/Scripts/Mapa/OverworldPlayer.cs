@@ -25,7 +25,10 @@ public class OverworldPlayer : MonoBehaviour
     private bool isMovementLocked = false;
     private float nextMoveInputTime = 0f;
     private MapButtonHover[] allNodes;
-    private float nextBlockLogTime = 0f;
+
+    private bool IsBlockedByDraft =>
+        isMovementLocked ||
+        (CardDraftUIController.Instance != null && CardDraftUIController.Instance.IsDraftOpen);
 
     private void Awake()
     {
@@ -35,16 +38,22 @@ public class OverworldPlayer : MonoBehaviour
     private IEnumerator Start()
     {
         yield return null;
-
         allNodes = FindObjectsByType<MapButtonHover>(FindObjectsSortMode.None);
-        Debug.Log($"[OverworldPlayer] Start | Nodes encontrados: {allNodes.Length} | Gamepad.current: {(Gamepad.current != null ? Gamepad.current.displayName : "NULL")} | Gamepads conectados: {Gamepad.all.Count}");
+        SpawnAtCurrentOrDefaultNode();
+    }
+
+    private void SpawnAtCurrentOrDefaultNode()
+    {
+        if (allNodes == null || allNodes.Length == 0)
+        {
+            allNodes = FindObjectsByType<MapButtonHover>(FindObjectsSortMode.None);
+        }
 
         GameObject initialSelected = null;
 
         if (GameManager.Instance != null && GameManager.Instance.currentSave != null && !string.IsNullOrEmpty(GameManager.Instance.currentSave.currentNodeId))
         {
             string savedNodeId = GameManager.Instance.currentSave.currentNodeId;
-            Debug.Log($"[OverworldPlayer] Tentando spawnar no NodeId salvo: '{savedNodeId}'");
             foreach (MapButtonHover node in allNodes)
             {
                 if (node != null && node.NodeId == savedNodeId)
@@ -57,13 +66,11 @@ public class OverworldPlayer : MonoBehaviour
 
         if (initialSelected == null && defaultStartNode != null)
         {
-            Debug.Log($"[OverworldPlayer] Usando defaultStartNode: {defaultStartNode.name}");
             initialSelected = defaultStartNode.gameObject;
         }
 
         if (initialSelected == null && allNodes.Length > 0 && allNodes[0] != null)
         {
-            Debug.Log($"[OverworldPlayer] Usando primeiro node encontrado: {allNodes[0].name}");
             initialSelected = allNodes[0].gameObject;
         }
 
@@ -77,19 +84,15 @@ public class OverworldPlayer : MonoBehaviour
                 Vector3 finalPos = localTarget + randomOffset;
                 finalPos.z = rectTransform.localPosition.z;
                 rectTransform.localPosition = finalPos;
-                Debug.Log($"[OverworldPlayer] Spawnou em '{initialSelected.name}' | localPos: {finalPos}");
             }
 
             lastSelectedObject = initialSelected;
 
-            if (EventSystem.current != null)
+            if (EventSystem.current != null && !IsBlockedByDraft)
             {
+                EventSystem.current.sendNavigationEvents = true;
                 EventSystem.current.SetSelectedGameObject(initialSelected);
             }
-        }
-        else
-        {
-            Debug.LogError("[OverworldPlayer] Nenhum node inicial encontrado!");
         }
     }
 
@@ -106,27 +109,36 @@ public class OverworldPlayer : MonoBehaviour
     public void SetMovementLocked(bool locked)
     {
         isMovementLocked = locked;
-        Debug.Log($"[OverworldPlayer] SetMovementLocked({locked}) chamado por:\n{System.Environment.StackTrace}");
+
+        if (locked)
+        {
+            if (moveRoutine != null)
+            {
+                StopCoroutine(moveRoutine);
+                moveRoutine = null;
+            }
+        }
+        else
+        {
+            if (EventSystem.current != null)
+            {
+                EventSystem.current.sendNavigationEvents = true;
+                if (EventSystem.current.currentSelectedGameObject == null && lastSelectedObject != null)
+                {
+                    EventSystem.current.SetSelectedGameObject(lastSelectedObject);
+                }
+            }
+        }
     }
 
     private void Update()
     {
-        if (isMovementLocked)
+        if (IsBlockedByDraft)
         {
-            if (Time.unscaledTime >= nextBlockLogTime)
+            if (moveRoutine != null)
             {
-                Debug.LogWarning("[OverworldPlayer] Update bloqueado: isMovementLocked == true");
-                nextBlockLogTime = Time.unscaledTime + 1f;
-            }
-            return;
-        }
-
-        if (CardDraftUIController.Instance != null && CardDraftUIController.Instance.IsDraftOpen)
-        {
-            if (Time.unscaledTime >= nextBlockLogTime)
-            {
-                Debug.LogWarning("[OverworldPlayer] Update bloqueado: CardDraftUIController.Instance.IsDraftOpen == true");
-                nextBlockLogTime = Time.unscaledTime + 1f;
+                StopCoroutine(moveRoutine);
+                moveRoutine = null;
             }
             return;
         }
@@ -137,7 +149,6 @@ public class OverworldPlayer : MonoBehaviour
 
         if (currentSelected != null && currentSelected != lastSelectedObject)
         {
-            Debug.Log($"[OverworldPlayer] EventSystem mudou selecao para: {currentSelected.name}");
             RectTransform targetRect = currentSelected.GetComponent<RectTransform>();
             if (targetRect != null)
             {
@@ -157,7 +168,6 @@ public class OverworldPlayer : MonoBehaviour
 
         if (submitPressed && lastSelectedObject != null)
         {
-            Debug.Log($"[OverworldPlayer] Submit pressionado em: {lastSelectedObject.name}");
             MapButtonHover hover = lastSelectedObject.GetComponent<MapButtonHover>();
             if (hover != null)
             {
@@ -196,18 +206,13 @@ public class OverworldPlayer : MonoBehaviour
         if (dir.sqrMagnitude < inputDeadzone * inputDeadzone) return;
 
         dir.Normalize();
-        Debug.Log($"[OverworldPlayer] Input de direcao detectado: {dir}");
 
         if (allNodes == null || allNodes.Length == 0)
         {
             allNodes = FindObjectsByType<MapButtonHover>(FindObjectsSortMode.None);
         }
 
-        if (lastSelectedObject == null)
-        {
-            Debug.LogWarning("[OverworldPlayer] lastSelectedObject e NULL!");
-            return;
-        }
+        if (lastSelectedObject == null) return;
 
         RectTransform currentRect = lastSelectedObject.GetComponent<RectTransform>();
         if (currentRect == null) return;
@@ -241,7 +246,6 @@ public class OverworldPlayer : MonoBehaviour
 
         if (bestNode != null)
         {
-            Debug.Log($"[OverworldPlayer] Indo para '{bestNode.name}' (score: {bestScore:F1})");
             nextMoveInputTime = Time.unscaledTime + navigationCooldown;
             if (EventSystem.current != null)
             {
@@ -249,16 +253,11 @@ public class OverworldPlayer : MonoBehaviour
             }
             MoveToTarget(bestNode.GetComponent<RectTransform>());
         }
-        else
-        {
-            Debug.LogWarning($"[OverworldPlayer] Nenhum node encontrado na direcao {dir} a partir de '{lastSelectedObject.name}'");
-        }
     }
 
     public void MoveToTarget(RectTransform targetRect)
     {
-        if (isMovementLocked || targetRect == null) return;
-        if (CardDraftUIController.Instance != null && CardDraftUIController.Instance.IsDraftOpen) return;
+        if (IsBlockedByDraft || targetRect == null) return;
 
         lastSelectedObject = targetRect.gameObject;
 
@@ -267,8 +266,6 @@ public class OverworldPlayer : MonoBehaviour
         float randomDist = Random.Range(minRadius, maxRadius);
         Vector3 finalTargetPos = localTarget + (randomDirection * randomDist);
         finalTargetPos.z = rectTransform.localPosition.z;
-
-        Debug.Log($"[OverworldPlayer] MoveToTarget '{targetRect.name}' | de {rectTransform.localPosition} para {finalTargetPos} | moveSpeed: {moveSpeed}");
 
         if (moveRoutine != null) StopCoroutine(moveRoutine);
         moveRoutine = StartCoroutine(MoveToPositionInArc(rectTransform.localPosition, finalTargetPos));
@@ -288,6 +285,12 @@ public class OverworldPlayer : MonoBehaviour
 
         while (elapsed < duration)
         {
+            if (IsBlockedByDraft)
+            {
+                moveRoutine = null;
+                yield break;
+            }
+
             elapsed += Time.deltaTime;
             float t = Mathf.Clamp01(elapsed / duration);
 
