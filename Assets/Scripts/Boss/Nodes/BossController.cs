@@ -39,7 +39,7 @@ public class BossController : MonoBehaviour
     {
         movement?.UpdateMovement();
 
-        if (core != null && !core.IsPaperFlipping)
+        if (core != null && !core.IsDead && !core.IsPaperFlipping)
         {
             health.UpdateSpriteRotation();
         }
@@ -47,7 +47,7 @@ public class BossController : MonoBehaviour
 
     public void OnBombBounce()
     {
-        if (core.BossEffects != null)
+        if (core != null && core.IsDead) return;
             core.BossEffects.TriggerImpact();
     }
 

@@ -27,6 +27,7 @@ public class TutorialManager : MonoBehaviour
     private bool bombPassed = false;
     private bool bossStaggerHit = false;
     private bool transitioningToMap = false;
+    private bool attackTextFadedOut = false;
 
     private void Start()
     {
@@ -171,7 +172,27 @@ public class TutorialManager : MonoBehaviour
                 {
                     bossController.gameObject.SetActive(true);
                 }
+
+                if (!attackTextFadedOut && bossController != null && bossController.IsIntroFinished)
+                {
+                    attackTextFadedOut = true;
+                    StartCoroutine(FadeOutAttackTextAfterBossIntro());
+                }
                 break;
+        }
+    }
+
+    private IEnumerator FadeOutAttackTextAfterBossIntro()
+    {
+        int attackIndex = (int)TutorialStep.BossStagger;
+        if (attackIndex < tutorialStages.Count && tutorialStages[attackIndex].stageGameObject != null)
+        {
+            GameObject attackObj = tutorialStages[attackIndex].stageGameObject;
+            if (attackObj.activeSelf)
+            {
+                yield return StartCoroutine(FadeObjectAlpha(attackObj, 1f, 0f));
+                attackObj.SetActive(false);
+            }
         }
     }
 
@@ -207,8 +228,12 @@ public class TutorialManager : MonoBehaviour
     {
         if (prevIndex < tutorialStages.Count && tutorialStages[prevIndex].stageGameObject != null)
         {
-            yield return StartCoroutine(FadeObjectAlpha(tutorialStages[prevIndex].stageGameObject, 1f, 0f));
-            tutorialStages[prevIndex].stageGameObject.SetActive(false);
+            GameObject prevObj = tutorialStages[prevIndex].stageGameObject;
+            if (prevObj.activeSelf)
+            {
+                yield return StartCoroutine(FadeObjectAlpha(prevObj, 1f, 0f));
+                prevObj.SetActive(false);
+            }
         }
 
         if (currIndex < tutorialStages.Count && tutorialStages[currIndex].stageGameObject != null)

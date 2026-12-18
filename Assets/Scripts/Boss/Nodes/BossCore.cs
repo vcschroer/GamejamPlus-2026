@@ -34,6 +34,7 @@ public class BossCore : MonoBehaviour
     public bool IsStaggered { get; set; } = false;
     public bool IsActing { get; set; } = false;
     public bool IsPaperFlipping { get; set; } = false;
+    public bool IsDead { get; private set; } = false;
 
     [Header("Configurações de Vida")]
     [SerializeField] private int maxHealth = 10;
@@ -72,6 +73,15 @@ public class BossCore : MonoBehaviour
 
         currentHealth = maxHealth;
         SetActiveCollider(defaultCollider);
+    }
+
+    public void NotifyDeath()
+    {
+        IsDead = true;
+        IsIntroFinished = false;
+        IsStaggered = false;
+        IsActing = false;
+        IsPaperFlipping = false;
     }
 
     public void SetActiveCollider(Collider2D targetCollider)

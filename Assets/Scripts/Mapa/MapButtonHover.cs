@@ -104,7 +104,6 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         bool isCompleted = GameManager.Instance != null && GameManager.Instance.IsNodeCompleted(nodeId);
         bool requirementsMet = GameManager.Instance == null || GameManager.Instance.AreAllNodesCompleted(requiredCompletedNodeIds);
         bool isLockedByRequirement = !requirementsMet;
-        bool useLockedSprite = isCompleted || isLockedByRequirement;
 
         isCompletedAndLocked = isHomeOnlyNode || isCompleted || isLockedByRequirement;
 
@@ -125,16 +124,19 @@ public class MapButtonHover : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 
         if (houseIconImage != null)
         {
-            if (useLockedSprite && lockedHouseSprite != null)
+            if (isLockedByRequirement && lockedHouseSprite != null)
             {
                 houseIconImage.sprite = lockedHouseSprite;
+                houseIconImage.color = lockedColor;
             }
-            else if (!useLockedSprite && unlockedHouseSprite != null)
+            else
             {
-                houseIconImage.sprite = unlockedHouseSprite;
+                if (unlockedHouseSprite != null)
+                {
+                    houseIconImage.sprite = unlockedHouseSprite;
+                }
+                houseIconImage.color = initialHouseColor;
             }
-
-            houseIconImage.color = useLockedSprite ? lockedColor : initialHouseColor;
         }
 
         if (isCompletedAndLocked && activeCardButton == this)

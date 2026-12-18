@@ -34,6 +34,7 @@ public class BossHealth : MonoBehaviour
     [SerializeField] private bool returnToStartHeight = true;
 
     private Coroutine healthBlinkCoroutine;
+    private Coroutine deathSequenceCoroutine;
     private Color originalSpriteColor = Color.white;
     private Transform spriteVisualTransform;
     private Quaternion spriteBaseLocalRotation = Quaternion.identity;
@@ -62,7 +63,7 @@ public class BossHealth : MonoBehaviour
 
     public void TakeDamage(int damageAmount)
     {
-        if (isDying) return;
+        if (isDying || core.IsDead) return;
 
         if (!core.IsStaggered)
         {
@@ -146,7 +147,7 @@ public class BossHealth : MonoBehaviour
         float interval = ratio > (1f / 3f) ? mediumHealthBlinkInterval : lowHealthBlinkInterval;
         bool useBlinkColor = false;
 
-        while (core.CurrentHealth > 0)
+        while (core.CurrentHealth > 0 && !core.IsDead)
         {
             if (core.SpriteRenderer != null)
             {
@@ -162,6 +163,7 @@ public class BossHealth : MonoBehaviour
 
     public void UpdateSpriteRotation()
     {
+        if (core.IsDead) return;
         if (spriteVisualTransform == null || spriteVisualTransform == transform) return;
 
         float staggerWobble = core.IsStaggered
@@ -198,9 +200,7 @@ public class BossHealth : MonoBehaviour
         if (isDying) return;
         isDying = true;
 
-        core.IsActing = false;
-        core.IsStaggered = false;
-        core.IsIntroFinished = false;
+        core.NotifyDeath();
 
         if (SoundManager.Instance != null) SoundManager.Instance.PlaySound("boss morte");
 
@@ -250,13 +250,13 @@ public class BossHealth : MonoBehaviour
 
         DisableAllBossScripts();
 
-        StopAllCoroutines();
-        StartCoroutine(DeathSequenceRoutine());
+        if (deathSequenceCoroutine != null) StopCoroutine(deathSequenceCoroutine);
+        deathSequenceCoroutine = StartCoroutine(DeathSequenceRoutine());
     }
 
     private IEnumerator DeathSequenceRoutine()
     {
-        StartCoroutine(PullUpByStringsRoutine());
+        Coroutine pullCoroutine = StartCoroutine(PullUpByStringsRoutine());
 
         string nextScene = string.IsNullOrEmpty(core.NextSceneAfterBoss) ? "Map" : core.NextSceneAfterBoss;
 
@@ -279,7 +279,7 @@ public class BossHealth : MonoBehaviour
         }
         else
         {
-            yield return new WaitForSecondsRealtime(deathPullUpDelay + deathPullUpDuration);
+            yield return pullCoroutine;
         }
 
         LoadNextSceneAfterBoss(nextScene);
@@ -299,7 +299,7 @@ public class BossHealth : MonoBehaviour
 
         Vector3 startPos = transform.position;
         float targetY = returnToStartHeight
-            ? Mathf.Max(startPos.y + deathPullUpDistance, initialSceneY)
+            ? Mathf.Max(startPos.y + deathPullUpDistance, initialSceneY + deathPullUpDistance)
             : startPos.y + deathPullUpDistance;
         Vector3 endPos = new Vector3(startPos.x, targetY, startPos.z);
 
